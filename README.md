@@ -70,6 +70,9 @@ expand **GWToolbox: hero team**:
   variant (`a`/`b`, `B-05`…), hero or behaviour per slot, or untick slots (at most 8: you + 7 heroes).
 - **Your heroes** (in the export dialog): untick heroes you haven't unlocked, and set the profession
   of Razah and your mercenary heroes. Slots with no free hero are left out.
+- **Add N teams that fit your heroes** (in the export dialog) adds every team in one go where each
+  slot gets one of your heroes, with at least 3 heroes and at most 8 slots. It follows the sidebar
+  filter, so type e.g. `DOA` first to add only those.
 - **Add to export list**, then **GWToolbox → Update herobuilds.json…** and pick
   `Documents\GWToolboxpp\<PC name>\configs\default\herobuilds.json`. Close the Hero Builds window in
   game first: it writes the file when it closes and reads it again when it opens. Teams with the same
