@@ -1,0 +1,568 @@
+"use strict";
+/* =========================================================================================
+   GW Toolbox export: turn a team folder into a team for GW Toolbox's "Hero Builds" window.
+
+   - herobuilds.json (GW Toolbox 8.34+): Documents\GWToolboxpp\<PC name>\configs\default\.
+     Schema: GWToolboxpp GWToolboxdll/Windows/HeroBuildsWindow.h (HeroBuildsFile). The window
+     reads the file when it opens and writes it when it closes.
+   - "/heroteam <party code>": party-loadout code read by TeamBuildEncoder::DaybreakToTeamBuild
+     (GWToolboxdll/Utils/TeamBuildEncoder.cpp). Only usable while it fits GW's 120-character chat box.
+
+   Loaded after app.js (uses S, T, t, esc, $, load, save, profHtml, toast, B64).
+   ========================================================================================= */
+
+Object.assign(T.en, {
+  tbOpen: "GW Toolbox", tbTitle: "GW Toolbox: hero team",
+  tbIntro: "Slot 01 is you; every other slot gets a free hero of the build's profession. Change anything below, then add the team to the export list.",
+  tbYourHeroes: "Your heroes", tbSlot: "Slot", tbBuild: "Build", tbHero: "Hero", tbBehavior: "Behaviour",
+  tbPlayer: "You (player)", tbNone: "— no hero —", tbFight: "Fight", tbGuard: "Guard", tbAvoid: "Avoid combat",
+  tbNoHero: "No free {p} hero", tbWrongProf: "{h} is not a {p}", tbMax: "At most 8 slots: you and 7 heroes.",
+  tbAdd: "Add to export list", tbRemove: "Remove from export list", tbInList: "In export list",
+  tbExport: "Export…", tbCmd: "Copy /heroteam command",
+  tbCmdHelp: "Paste it into chat in an outpost: GW Toolbox kicks your heroes, adds these and loads every build.",
+  tbCmdLong: "Too long for the chat box ({n}/120 characters), so use herobuilds.json for this team.",
+  tbDlgTitle: "Export to GW Toolbox",
+  tbStep1: "In game, close GW Toolbox's Hero Builds window. It saves its list to herobuilds.json when it closes and reads the file again when it opens.",
+  tbStep2: "Click “Update herobuilds.json” and pick this file:",
+  tbPath: "Documents\\GWToolboxpp\\<PC name>\\configs\\default\\herobuilds.json",
+  tbStep3: "Open Hero Builds again. The teams are grouped by channel, and /heroteam <team name> loads one.",
+  tbUpdate: "Update herobuilds.json…", tbDownloadNew: "Download new herobuilds.json", tbClear: "Clear list",
+  tbEmpty: "No teams yet. Open a team folder and click “Add to export list”.",
+  tbMergeNote: "Teams with the same name and group are replaced; everything else in the file stays. Browsers that can't write files directly (Firefox, Safari) download the updated file instead: save it over the original.",
+  tbNewNote: "A new file holds only these teams and replaces all your saved hero teams.",
+  tbSaved: "Updated herobuilds.json: {n} teams in the file, {a} from this list.",
+  tbDownloaded: "Downloaded herobuilds.json with {n} teams. Save it over the original.",
+  tbBadFile: "That isn't a herobuilds.json file.", tbBuildsN: "{n} builds", tbSkipped: "{n} slots without a hero left out",
+  tbHeroesIntro: "Untick heroes you haven't unlocked. Razah and mercenary heroes have whatever profession you gave them.",
+  tbRazah: "Razah's profession", tbMerc: "Mercenary {i}", tbUnused: "not used", tbClose: "Close",
+});
+Object.assign(T.de, {
+  tbOpen: "GW Toolbox", tbTitle: "GW Toolbox: Heldenteam",
+  tbIntro: "Slot 01 bist du, jeder andere Slot bekommt einen freien Helden mit dem Beruf des Builds. Passe unten alles an und füge das Team dann der Exportliste hinzu.",
+  tbYourHeroes: "Deine Helden", tbSlot: "Slot", tbBuild: "Build", tbHero: "Held", tbBehavior: "Verhalten",
+  tbPlayer: "Du (Spieler)", tbNone: "— kein Held —", tbFight: "Kämpfen", tbGuard: "Bewachen", tbAvoid: "Kampf vermeiden",
+  tbNoHero: "Kein freier Held: {p}", tbWrongProf: "{h} ist kein {p}", tbMax: "Höchstens 8 Slots: du und 7 Helden.",
+  tbAdd: "Zur Exportliste hinzufügen", tbRemove: "Aus der Exportliste entfernen", tbInList: "In der Exportliste",
+  tbExport: "Exportieren…", tbCmd: "/heroteam-Befehl kopieren",
+  tbCmdHelp: "In einem Außenposten in den Chat einfügen: GW Toolbox entlässt deine Helden, fügt diese hinzu und lädt alle Builds.",
+  tbCmdLong: "Zu lang für das Chatfeld ({n}/120 Zeichen), nutze für dieses Team herobuilds.json.",
+  tbDlgTitle: "Nach GW Toolbox exportieren",
+  tbStep1: "Schließe im Spiel das Fenster „Hero Builds“ von GW Toolbox. Beim Schließen speichert es seine Liste in herobuilds.json, beim Öffnen liest es die Datei neu ein.",
+  tbStep2: "Klicke auf „herobuilds.json aktualisieren“ und wähle diese Datei:",
+  tbPath: "Dokumente\\GWToolboxpp\\<PC-Name>\\configs\\default\\herobuilds.json",
+  tbStep3: "Öffne „Hero Builds“ wieder. Die Teams sind nach Kanal gruppiert, /heroteam <Teamname> lädt eines.",
+  tbUpdate: "herobuilds.json aktualisieren…", tbDownloadNew: "Neue herobuilds.json herunterladen", tbClear: "Liste leeren",
+  tbEmpty: "Noch keine Teams. Öffne einen Team-Ordner und klicke „Zur Exportliste hinzufügen“.",
+  tbMergeNote: "Teams mit gleichem Namen und gleicher Gruppe werden ersetzt, alles andere in der Datei bleibt. Browser, die Dateien nicht direkt schreiben können (Firefox, Safari), laden stattdessen die aktualisierte Datei herunter: speichere sie über das Original.",
+  tbNewNote: "Eine neue Datei enthält nur diese Teams und ersetzt alle gespeicherten Heldenteams.",
+  tbSaved: "herobuilds.json aktualisiert: {n} Teams in der Datei, {a} aus dieser Liste.",
+  tbDownloaded: "herobuilds.json mit {n} Teams heruntergeladen. Speichere sie über das Original.",
+  tbBadFile: "Das ist keine herobuilds.json-Datei.", tbBuildsN: "{n} Builds", tbSkipped: "{n} Slots ohne Held weggelassen",
+  tbHeroesIntro: "Entferne den Haken bei Helden, die du nicht freigeschaltet hast. Razah und Söldnerhelden haben den Beruf, den du ihnen gegeben hast.",
+  tbRazah: "Razahs Beruf", tbMerc: "Söldner {i}", tbUnused: "nicht genutzt", tbClose: "Schließen",
+});
+const fmt = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k] ?? "");
+
+/* ===================================================================== heroes */
+// GW Toolbox hero IDs (GWCA HeroID) with their fixed primary profession, in the in-game hero panel
+// order. Razah and the mercenary heroes come last: their profession is whatever the player set.
+const RAZAH = 15, MERC1 = 28, GUARD = 1, MAX_SLOTS = 8, CHAT_MAX = 120;
+const HEROES = [
+  [2, "Goren", 1], [6, "Koss", 1], [18, "Jora", 1], [38, "Devona", 1],
+  [5, "Acolyte Jin", 2], [12, "Margrid the Sly", 2], [19, "Pyre Fierceshot", 2],
+  [3, "Tahlkora", 3], [7, "Dunkoro", 3], [27, "Ogden Stonehealer", 3],
+  [4, "Master of Whispers", 4], [14, "Olias", 4], [21, "Livia", 4],
+  [1, "Norgu", 5], [24, "Gwen", 5], [39, "Ghost of Althea", 5],
+  [8, "Acolyte Sousuke", 6], [10, "Zhed Shadowhoof", 6], [26, "Vekk", 6],
+  [13, "Zenmai", 7], [20, "Anton", 7], [36, "Miku", 7],
+  [25, "Xandra", 8], [37, "Zei Ri", 8],
+  [11, "General Morgahn", 9], [17, "Keiran Thackeray", 9], [22, "Hayda", 9],
+  [9, "Melonni", 10], [16, "M.O.X.", 10], [23, "Kahmu", 10],
+  [RAZAH, "Razah", 0],
+  ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => [MERC1 + i, "Mercenary " + (i + 1), 0]),
+].map(([id, name, prof]) => ({ id, name, prof }));
+const HERO = Object.fromEntries(HEROES.map((h) => [h.id, h]));
+const isMerc = (id) => id >= MERC1 && id < MERC1 + 8;
+
+function loadJson(k, d, ok) {
+  try { const v = JSON.parse(load(k, "")); return ok(v) ? v : d; } catch { return d; }
+}
+const isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+const TB = {
+  cfg: loadJson("toolbox.cfg", {}, isObj),          // folder path → {rowKey: {inc, opt, hero, beh}}
+  list: loadJson("toolbox.list", [], Array.isArray), // folder paths in the export list
+  heroes: loadJson("toolbox.heroes", {}, isObj),     // {razah: prof, mercs: [prof ×8], missing: [hero id]}
+  open: load("toolbox.open", "0") === "1",
+  heroesOpen: false,
+};
+function saveTb() {
+  save("toolbox.cfg", JSON.stringify(TB.cfg));
+  save("toolbox.list", JSON.stringify(TB.list));
+  save("toolbox.heroes", JSON.stringify(TB.heroes));
+}
+
+function heroProf(id) {
+  if (id === RAZAH) return TB.heroes.razah ?? 5;   // most players keep Razah as a Mesmer
+  if (isMerc(id)) return TB.heroes.mercs?.[id - MERC1] ?? 0;
+  return HERO[id]?.prof ?? 0;
+}
+const heroOwned = (id) => !(TB.heroes.missing || []).includes(id);
+const profName = (p) => S.db.professions[p]?.[S.lang] ?? "?";
+
+/* ===================================================================== slots → team */
+// Files are "<slot> [a/b/c] <Prim-Sec> [note]", optionally with a section prefix ("B-05" = another
+// version of slot 05) or an "x" for extra options. Every file of one slot number is a variant of that row.
+function tbRows(folder) {
+  const rows = new Map();
+  folder.files.forEach((file, i) => {
+    const m = /^(?:[A-Z]-)?(x?)(\d+)/.exec(file.name);
+    const key = m ? m[1] + Number(m[2]) : "?" + i;
+    if (!rows.has(key)) {
+      rows.set(key, { key, extra: !m || m[1] === "x", num: m ? Number(m[2]) : 1e9, label: m ? m[1] + m[2] : "–", files: [] });
+    }
+    rows.get(key).files.push(file);
+  });
+  return [...rows.values()].sort((a, b) => a.extra - b.extra || a.num - b.num);
+}
+
+function tbState(folder) {
+  const cfg = TB.cfg[folder.path] || {};
+  const rows = tbRows(folder);
+  let defaults = 0, count = 0;
+  for (const r of rows) {
+    const c = cfg[r.key] || {};
+    r.opt = Math.min(Math.max(0, c.opt | 0), r.files.length - 1);
+    r.file = r.files[r.opt];
+    r.tpl = r.file.tpl;
+    r.beh = [0, 1, 2].includes(c.beh) ? c.beh : GUARD;
+    const def = !r.extra && !!r.tpl && defaults < MAX_SLOTS;   // first 8 regular slots
+    if (def) defaults++;
+    r.inc = !!r.tpl && (typeof c.inc === "boolean" ? c.inc : def) && count < MAX_SLOTS;
+    if (r.inc) count++;
+    r.hero = undefined;
+  }
+  const inc = rows.filter((r) => r.inc);
+  const used = new Set();
+  let player = null;
+  for (const r of inc) {                    // explicit choices first
+    const h = cfg[r.key]?.hero;
+    if (h === 0 && !player) { r.hero = 0; player = r; }
+    else if (h > 0 && HERO[h] && heroOwned(h) && !used.has(h)) { r.hero = h; used.add(h); }
+  }
+  if (!player) {                            // slot 01 is the player unless set otherwise
+    const p = inc.find((r) => r.hero === undefined && r.num === 1 && !r.extra && cfg[r.key]?.hero == null);
+    if (p) p.hero = 0;
+  }
+  for (const r of inc) {                    // the rest: first free hero of the build's profession
+    if (r.hero !== undefined) continue;
+    const h = HEROES.find((x) => heroProf(x.id) === r.tpl.primary && heroOwned(x.id) && !used.has(x.id));
+    r.hero = h ? h.id : null;
+    if (h) used.add(h.id);
+  }
+  return { rows, inc };
+}
+
+function tbBuildName(file) {
+  const elite = (file.tpl?.skills ?? []).map((s) => S.db.skills[s]).find((sk) => sk?.elite);
+  return (elite ? `${file.name} · ${elite.name}` : file.name).slice(0, 120);
+}
+
+function tbTeam(folder) {
+  const st = tbState(folder);
+  const parts = folder.path.split("/");
+  const rows = st.inc.filter((r) => r.hero != null);
+  return {
+    path: folder.path,
+    name: parts[parts.length - 1],
+    group: parts.length > 1 ? parts[parts.length - 2] : "",
+    rows,
+    st,
+    skipped: st.inc.length - rows.length,
+    builds: rows.map((r) => ({
+      name: tbBuildName(r.file), code: r.file.code, hero_id: r.hero,
+      show_panel: false, behavior: r.hero === 0 ? GUARD : r.beh, disabled_skills: 0,
+    })),
+  };
+}
+
+/* ===================================================================== party code (/heroteam) */
+// Bit layout read by TeamBuildEncoder::DaybreakToTeamBuild, LSB first: header 15 (4), type 1 (4),
+// count (4); per build: hero id (8), prof code (2), primary + secondary (4 each), attribute count (4),
+// attribute code (4) with id (code+4) + rank (4) each, skill code (4) with 8 skill ids (code+8 each).
+// The field widths are written like GW's own skill templates do, so skill ids above 511 survive.
+function partyCode(entries) {
+  const bits = [];
+  const w = (v, n) => { for (let i = 0; i < n; i++) bits.push((v >>> i) & 1); };
+  const extra = (max, base) => Math.max(0, (max > 0 ? 32 - Math.clz32(max) : 0) - base);
+  w(15, 4); w(1, 4); w(entries.length, 4);
+  for (const { hero, tpl } of entries) {
+    w(hero, 8);
+    w(0, 2); w(tpl.primary, 4); w(tpl.secondary, 4);
+    w(tpl.attrs.length, 4);
+    const ac = extra(Math.max(0, ...tpl.attrs.map((a) => a.id)), 4);
+    w(ac, 4);
+    for (const a of tpl.attrs) { w(a.id, ac + 4); w(a.rank, 4); }
+    const sc = extra(Math.max(0, ...tpl.skills), 8);
+    w(sc, 4);
+    for (const s of tpl.skills) w(s, sc + 8);
+  }
+  while (bits.length % 8) bits.push(0);   // GW Toolbox packs whole bytes into 6-bit characters
+  let out = "";
+  for (let i = 0; i < bits.length; i += 6) {
+    let v = 0;
+    for (let j = 0; j < 6 && i + j < bits.length; j++) v |= bits[i + j] << j;
+    out += B64[v];
+  }
+  return out;
+}
+
+/* ===================================================================== herobuilds.json */
+function tbParse(text) {
+  let file;
+  try { file = JSON.parse(String(text).replace(/^﻿/, "")); } catch { file = null; }
+  if (!isObj(file) || ("teambuilds" in file && !Array.isArray(file.teambuilds))) throw new Error(t("tbBadFile"));
+  return file;
+}
+
+// Adds the teams to a parsed herobuilds.json (or a new one). A team with the same name and group is
+// replaced in place (keeping its ui_id and mode); every other entry and key in the file is kept.
+function tbMerge(file, teams) {
+  file = isObj(file) ? file : {};
+  if (!Array.isArray(file.teambuilds)) file.teambuilds = [];
+  if (!Array.isArray(file.groups)) file.groups = [];
+  let maxId = 0;
+  for (const tb of file.teambuilds) if (/^\d+$/.test(tb?.ui_id ?? "")) maxId = Math.max(maxId, +tb.ui_id);
+  let maxOrder = Math.max(-1, ...file.groups.map((g) => +g?.sort_order || 0));
+  for (const team of teams) {
+    const entry = { name: team.name, ui_id: "", mode: 0, group: team.group, builds: team.builds };
+    const i = file.teambuilds.findIndex((tb) => tb?.name === team.name && (tb.group || "") === team.group);
+    if (i >= 0) {
+      entry.ui_id = file.teambuilds[i].ui_id || String(++maxId);
+      entry.mode = file.teambuilds[i].mode ?? 0;
+      file.teambuilds[i] = entry;
+    } else {
+      entry.ui_id = String(++maxId);
+      file.teambuilds.push(entry);
+    }
+    if (team.group && !file.groups.some((g) => g?.name === team.group)) {
+      file.groups.push({ name: team.group, sort_order: ++maxOrder });
+    }
+  }
+  return file;
+}
+const tbStringify = (file) => JSON.stringify(file, null, 3);
+
+function tbListTeams() {
+  return TB.list.map((p) => S.folders.find((f) => f.path === p)).filter(Boolean).map(tbTeam);
+}
+
+/* ===================================================================== panel */
+function tbHeroOptions(r, usedBy) {
+  const opts = [];
+  if (r.hero == null) opts.push(`<option value="" selected>${esc(t("tbNone"))}</option>`);
+  opts.push(`<option value="0"${r.hero === 0 ? " selected" : ""}>${esc(t("tbPlayer"))}</option>`);
+  const list = HEROES.filter((h) => heroOwned(h.id) && heroProf(h.id) === r.tpl.primary);
+  if (r.hero > 0 && !list.includes(HERO[r.hero])) list.unshift(HERO[r.hero]);
+  for (const h of list) {
+    const other = usedBy.get(h.id);
+    const note = other && other !== r ? ` (${other.label})` : "";
+    opts.push(`<option value="${h.id}"${r.hero === h.id ? " selected" : ""}>${esc(h.name + note)}</option>`);
+  }
+  return opts.join("");
+}
+
+function tbRowHtml(r, full, usedBy) {
+  if (!r.tpl) {
+    return `<tr class="off"><td></td><td class="tb-slot">${esc(r.label)}</td>
+      <td colspan="2">${esc(r.file.name)}: ${esc(t("invalid"))}</td></tr>`;
+  }
+  let warn = "";
+  if (r.inc && r.hero === null) warn = fmt(t("tbNoHero"), { p: profName(r.tpl.primary) });
+  else if (r.inc && r.hero > 0 && heroProf(r.hero) !== r.tpl.primary) {
+    warn = fmt(t("tbWrongProf"), { h: HERO[r.hero].name, p: profName(r.tpl.primary) });
+  }
+  const variant = r.files.length > 1
+    ? `<select data-tb="opt" title="${esc(r.file.name)}">${r.files.map((f, i) =>
+        `<option value="${i}"${i === r.opt ? " selected" : ""}>${esc(f.name)}</option>`).join("")}</select>`
+    : `<span class="tb-file" title="${esc(r.file.name)}">${esc(r.file.name)}</span>`;
+  const beh = ["tbFight", "tbGuard", "tbAvoid"].map((k, i) =>
+    `<option value="${i}"${i === r.beh ? " selected" : ""}>${esc(t(k))}</option>`).join("");
+  return `<tr data-row="${esc(r.key)}" class="${r.inc ? "" : "off"}">
+    <td><input type="checkbox" data-tb="inc"${r.inc ? " checked" : ""}${!r.inc && full ? " disabled" : ""}
+      aria-label="${esc(t("tbSlot") + " " + r.label)}"></td>
+    <td class="tb-slot">${esc(r.label)}</td>
+    <td><div class="tb-build"><span class="profs">${profHtml(r.tpl.primary)}${profHtml(r.tpl.secondary)}</span>${variant}</div></td>
+    <td>${r.inc ? `<div class="tb-hero"><select data-tb="hero" aria-label="${esc(t("tbHero"))}">${tbHeroOptions(r, usedBy)}</select>${
+        r.hero > 0 ? `<select data-tb="beh" aria-label="${esc(t("tbBehavior"))}">${beh}</select>` : ""}</div>` : ""}
+      ${warn ? `<div class="tb-warn">${esc(warn)}</div>` : ""}</td>
+  </tr>`;
+}
+
+function tbPanelHtml(folder) {
+  if (!folder || !folder.files.some((f) => f.tpl)) return "";
+  const team = tbTeam(folder);
+  const { rows, inc } = team.st;
+  const full = inc.length >= MAX_SLOTS;
+  const usedBy = new Map(inc.filter((r) => r.hero > 0).map((r) => [r.hero, r]));
+  const inList = TB.list.includes(folder.path);
+  let cmd = "";
+  if (team.rows.length) {
+    const line = "/heroteam " + partyCode(team.rows.map((r) => ({ hero: r.hero, tpl: r.tpl })));
+    cmd = line.length <= CHAT_MAX
+      ? `<button type="button" data-copy="${esc(line)}">${esc(t("tbCmd"))}</button>
+         <span class="tb-note">${esc(t("tbCmdHelp"))}</span>`
+      : `<span class="tb-note">${esc(fmt(t("tbCmdLong"), { n: line.length }))}</span>`;
+  }
+  return `
+  <details class="tb"${TB.open ? " open" : ""}>
+    <summary>${esc(t("tbTitle"))}${inList ? `<span class="tb-ok">✓ ${esc(t("tbInList"))}</span>` : ""}</summary>
+    <div class="tb-body">
+      <p class="tb-note">${esc(t("tbIntro"))} <button type="button" class="linkish" data-tbact="heroes">${esc(t("tbYourHeroes"))}</button></p>
+      <div class="tb-scroll"><table class="tb-table">
+        <thead><tr><th></th><th>${esc(t("tbSlot"))}</th><th>${esc(t("tbBuild"))}</th><th>${esc(t("tbHero"))} · ${esc(t("tbBehavior"))}</th></tr></thead>
+        <tbody>${rows.map((r) => tbRowHtml(r, full, usedBy)).join("")}</tbody>
+      </table></div>
+      ${full && rows.length > MAX_SLOTS ? `<p class="tb-note">${esc(t("tbMax"))}</p>` : ""}
+      <div class="tb-actions">
+        <button type="button" class="${inList ? "" : "primary"}" data-tbact="${inList ? "remove" : "add"}"${team.rows.length || inList ? "" : " disabled"}>${esc(t(inList ? "tbRemove" : "tbAdd"))}</button>
+        <button type="button" data-tbact="dialog">${esc(t("tbExport"))}</button>
+      </div>
+      <div class="tb-actions">${cmd}</div>
+    </div>
+  </details>`;
+}
+
+function tbRefreshPanel(focus) {
+  const main = $("#main"), old = $(".tb", main);
+  if (!old || !main._folder) return;
+  const top = main.scrollTop;
+  old.outerHTML = tbPanelHtml(main._folder);
+  main.scrollTop = top;
+  if (focus) $(`.tb tr[data-row="${CSS.escape(focus.row)}"] [data-tb="${focus.field}"]`, main)?.focus();
+}
+
+function tbUpdateBadge() {
+  const n = TB.list.filter((p) => S.folders.some((f) => f.path === p)).length;
+  $("#tb-count").textContent = n ? String(n) : "";
+}
+
+function tbOnPanelChange(e) {
+  const el = e.target.closest(".tb [data-tb]");
+  const tr = el?.closest("tr[data-row]");
+  const folder = $("#main")._folder;
+  if (!tr || !folder) return;
+  const key = tr.dataset.row, field = el.dataset.tb;
+  const cfg = (TB.cfg[folder.path] ||= {});
+  const c = (cfg[key] ||= {});
+  if (field === "inc") c.inc = el.checked;
+  else if (field === "opt") c.opt = +el.value;
+  else if (field === "beh") c.beh = +el.value;
+  else if (field === "hero") {
+    if (el.value === "") delete c.hero;
+    else {
+      // A hero (or the player) taken from another row: that row falls back to automatic choice.
+      const id = +el.value;
+      for (const [k, other] of Object.entries(cfg)) if (k !== key && other.hero === id) delete other.hero;
+      c.hero = id;
+    }
+  }
+  for (const [k, other] of Object.entries(cfg)) if (!Object.keys(other).length) delete cfg[k];
+  if (!Object.keys(cfg).length) delete TB.cfg[folder.path];
+  saveTb();
+  tbRefreshPanel({ row: key, field });
+  tbRenderDialog();
+}
+
+function tbOnPanelClick(e) {
+  const b = e.target.closest(".tb [data-tbact]");
+  const folder = $("#main")._folder;
+  if (!b || !folder) return;
+  const act = b.dataset.tbact;
+  if (act === "add" && !TB.list.includes(folder.path)) TB.list.push(folder.path);
+  if (act === "remove") TB.list = TB.list.filter((p) => p !== folder.path);
+  if (act === "add" || act === "remove") { saveTb(); tbUpdateBadge(); tbRefreshPanel(); return; }
+  if (act === "heroes") TB.heroesOpen = true;
+  tbOpenDialog();
+}
+
+/* ===================================================================== export dialog */
+function tbProfOptions(sel, allowNone) {
+  const opts = allowNone ? [`<option value="0"${!sel ? " selected" : ""}>${esc(t("tbUnused"))}</option>`] : [];
+  for (let p = 1; p <= 10; p++) opts.push(`<option value="${p}"${p === sel ? " selected" : ""}>${esc(profName(p))}</option>`);
+  return opts.join("");
+}
+
+function tbHeroesHtml() {
+  const profs = [];
+  for (let p = 1; p <= 10; p++) {
+    const hs = HEROES.filter((h) => h.prof === p).map((h) =>
+      `<label><input type="checkbox" data-tbhero="${h.id}"${heroOwned(h.id) ? " checked" : ""}> ${esc(h.name)}</label>`).join("");
+    profs.push(`<div class="tb-prof"><span class="profs">${profHtml(p)}</span>${hs}</div>`);
+  }
+  const mercs = [0, 1, 2, 3, 4, 5, 6, 7].map((i) =>
+    `<label>${esc(fmt(t("tbMerc"), { i: i + 1 }))} <select data-tbmerc="${i}">${tbProfOptions(TB.heroes.mercs?.[i] ?? 0, true)}</select></label>`).join("");
+  return `<details class="tb-heroes"${TB.heroesOpen ? " open" : ""}>
+    <summary>${esc(t("tbYourHeroes"))}</summary>
+    <p class="tb-note">${esc(t("tbHeroesIntro"))}</p>
+    <div class="tb-hero-grid">${profs.join("")}</div>
+    <div class="tb-flex">
+      <label>${esc(t("tbRazah"))} <select data-tbrazah>${tbProfOptions(TB.heroes.razah ?? 5, true)}</select></label>
+      ${mercs}
+    </div>
+  </details>`;
+}
+
+function tbRenderDialog(status) {
+  const dlg = $("#tb-dialog");
+  if (!dlg.open) return;
+  const teams = tbListTeams();
+  const prev = $(".tb-status", dlg)?.innerHTML ?? "";
+  const items = teams.length
+    ? teams.map((tm) => `<div class="tb-item">
+        <div class="name">${esc(tm.name)}<small>${esc(tm.group)}</small></div>
+        <span class="tb-note">${esc(fmt(t("tbBuildsN"), { n: tm.builds.length }))}${tm.skipped ? `<span class="tb-warn"> · ${esc(fmt(t("tbSkipped"), { n: tm.skipped }))}</span>` : ""}</span>
+        <button type="button" class="tb-x" data-tbrm="${esc(tm.path)}" aria-label="${esc(t("tbRemove"))}" title="${esc(t("tbRemove"))}">✕</button>
+      </div>`).join("")
+    : `<p class="empty">${esc(t("tbEmpty"))}</p>`;
+  const off = teams.some((tm) => tm.builds.length) ? "" : " disabled";
+  dlg.innerHTML = `
+    <div class="tb-dlg-head"><h2>${esc(t("tbDlgTitle"))}</h2>
+      <button type="button" class="tb-x" data-tbdlg="close" aria-label="${esc(t("tbClose"))}" title="${esc(t("tbClose"))}">✕</button></div>
+    <ol class="tb-steps">
+      <li>${esc(t("tbStep1"))}</li>
+      <li>${esc(t("tbStep2"))} <code>${esc(t("tbPath"))}</code></li>
+      <li>${esc(t("tbStep3"))}</li>
+    </ol>
+    <div class="tb-list">${items}</div>
+    <div class="tb-actions">
+      <button type="button" class="primary" data-tbdlg="update"${off}>${esc(t("tbUpdate"))}</button>
+      <button type="button" data-tbdlg="new"${off}>${esc(t("tbDownloadNew"))}</button>
+      <button type="button" data-tbdlg="clear"${teams.length ? "" : " disabled"}>${esc(t("tbClear"))}</button>
+    </div>
+    <p class="tb-status" role="status">${status ?? prev}</p>
+    <p class="tb-note">${esc(t("tbMergeNote"))}</p>
+    <p class="tb-note">${esc(t("tbNewNote"))}</p>
+    ${tbHeroesHtml()}
+    <input type="file" id="tb-file" accept=".json,application/json" hidden>`;
+}
+
+function tbOpenDialog() {
+  const dlg = $("#tb-dialog");
+  if (!dlg.open) dlg.showModal();
+  tbRenderDialog("");
+}
+
+function tbDownload(text) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+  a.download = "herobuilds.json";
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+const tbExportable = () => tbListTeams().filter((tm) => tm.builds.length);
+const tbStatus = (msg, bad) => tbRenderDialog(`<span class="${bad ? "error" : "ok"}">${esc(msg)}</span>`);
+
+async function tbUpdateFile() {
+  const teams = tbExportable();
+  if (!teams.length) return;
+  if (!window.showOpenFilePicker) { $("#tb-file").click(); return; }
+  let handle;
+  try {
+    [handle] = await window.showOpenFilePicker({
+      id: "gwtoolbox-herobuilds",
+      types: [{ description: "herobuilds.json", accept: { "application/json": [".json"] } }],
+    });
+  } catch (err) {
+    if (err.name === "AbortError") return;
+    $("#tb-file").click();                     // e.g. not allowed in this frame: fall back to a download
+    return;
+  }
+  try {
+    if ((await handle.requestPermission({ mode: "readwrite" })) !== "granted") return;
+    const file = tbMerge(tbParse(await (await handle.getFile()).text()), teams);
+    const w = await handle.createWritable();
+    await w.write(tbStringify(file));
+    await w.close();
+    tbStatus(fmt(t("tbSaved"), { n: file.teambuilds.length, a: teams.length }));
+  } catch (err) {
+    tbStatus(err.message, true);
+  }
+}
+
+async function tbOnFilePicked(input) {
+  const f = input.files?.[0];
+  if (!f) return;
+  try {
+    const file = tbMerge(tbParse(await f.text()), tbExportable());
+    tbDownload(tbStringify(file));
+    tbStatus(fmt(t("tbDownloaded"), { n: file.teambuilds.length }));
+  } catch (err) {
+    tbStatus(err.message, true);
+  }
+}
+
+function tbOnDialogClick(e) {
+  const dlg = $("#tb-dialog");
+  if (e.target === dlg) {                                  // the backdrop, not the dialog's own padding
+    const r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+    return;
+  }
+  const rm = e.target.closest("[data-tbrm]");
+  if (rm) {
+    TB.list = TB.list.filter((p) => p !== rm.dataset.tbrm);
+    saveTb(); tbUpdateBadge(); tbRefreshPanel(); tbRenderDialog();
+    return;
+  }
+  const act = e.target.closest("[data-tbdlg]")?.dataset.tbdlg;
+  if (act === "close") dlg.close();
+  else if (act === "update") tbUpdateFile();
+  else if (act === "new") {
+    const file = tbMerge(null, tbExportable());
+    tbDownload(tbStringify(file));
+    tbStatus(fmt(t("tbDownloaded"), { n: file.teambuilds.length }));
+  } else if (act === "clear") {
+    TB.list = [];
+    saveTb(); tbUpdateBadge(); tbRefreshPanel(); tbRenderDialog("");
+  }
+}
+
+function tbOnDialogChange(e) {
+  const el = e.target;
+  if (el.id === "tb-file") { tbOnFilePicked(el); return; }
+  if (el.dataset.tbhero) {
+    const id = +el.dataset.tbhero;
+    const missing = new Set(TB.heroes.missing || []);
+    el.checked ? missing.delete(id) : missing.add(id);
+    TB.heroes.missing = [...missing];
+  } else if (el.dataset.tbmerc) {
+    const mercs = TB.heroes.mercs?.slice() ?? Array(8).fill(0);
+    mercs[+el.dataset.tbmerc] = +el.value;
+    TB.heroes.mercs = mercs;
+  } else if ("tbrazah" in el.dataset) {
+    TB.heroes.razah = +el.value;
+  } else return;
+  saveTb();
+  tbRefreshPanel();
+  tbRenderDialog();
+}
+
+function tbInit() {
+  const main = $("#main"), dlg = $("#tb-dialog");
+  main.addEventListener("change", tbOnPanelChange);
+  main.addEventListener("click", tbOnPanelClick);
+  main.addEventListener("toggle", (e) => {
+    if (!e.target.matches?.("details.tb")) return;
+    TB.open = e.target.open;
+    save("toolbox.open", TB.open ? "1" : "0");
+  }, true);
+  $("#tb-open").addEventListener("click", tbOpenDialog);
+  dlg.addEventListener("click", tbOnDialogClick);
+  dlg.addEventListener("change", tbOnDialogChange);
+  dlg.addEventListener("toggle", (e) => { if (e.target.matches?.(".tb-heroes")) TB.heroesOpen = e.target.open; }, true);
+  $("#lang-toggle").addEventListener("click", () => tbRenderDialog());
+  tbUpdateBadge();
+}

@@ -14,6 +14,7 @@ import http.server
 import json
 import re
 import shutil
+import sys
 import threading
 import webbrowser
 from functools import partial
@@ -128,6 +129,10 @@ def main():
     ap.add_argument("--no-browser", action="store_true")
     ap.add_argument("--export", type=Path, metavar="DIR", help="write a static site to DIR and exit")
     args = ap.parse_args()
+    # Windows pipes default to cp1252, which can't print "→" or non-Latin folder names.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
     if not (ROOT / "resources" / "skills.json").exists():
         raise SystemExit("resources/skills.json missing – run tools/fetch_wikis.py and tools/build_resources.py")
     if args.export:
