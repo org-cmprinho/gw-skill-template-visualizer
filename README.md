@@ -74,10 +74,12 @@ expand **GWToolbox: hero team**:
   slot gets one of your heroes, with at least 3 heroes and at most 8 slots. It follows the sidebar
   filter, so type e.g. `DOA` first to add only those.
 - **Add to export list**, then **GWToolbox → Update herobuilds.json…** and pick
-  `Documents\GWToolboxpp\<PC name>\configs\default\herobuilds.json`. Close the Hero Builds window in
-  game first: it writes the file when it closes and reads it again when it opens. Teams with the same
-  name and group are replaced; everything else in the file stays. Chrome and Edge write the file in
-  place; Firefox and Safari download the updated file to save over the original.
+  `Documents\GWToolboxpp\<PC name>\configs\default\herobuilds.json`. Safest with Guild Wars closed:
+  GWToolbox writes its own hero list to that file whenever it saves its settings or the Hero Builds
+  window closes, which would undo the update. If the game keeps running, keep Hero Builds closed and
+  open it right after updating (opening it reads the file). Teams with the same name and group are
+  replaced; everything else in the file stays. Chrome and Edge write the file in place; Firefox and
+  Safari download the updated file to save over the original.
 - **Copy chat link** copies a `[TB;…]` link, the same kind GWToolbox's own Copy button makes. Paste
   it into any chat in game: anyone with GWToolbox (you included) can click it, then **Load All**
   loads the team in an outpost and **Add to My Builds** saves it to Hero Builds. The link format
