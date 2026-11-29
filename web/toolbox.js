@@ -52,7 +52,7 @@ Object.assign(T.en, {
   tbFlexHeroes: "Razah and mercenary heroes: profession",
   tbBulk: "Add {n} teams that fit your heroes", tbBulkAll: "All {n} teams that fit your heroes are in the list",
   tbBulkNone: "No team fits your heroes", tbBulkAdded: "Added {n} teams to the list.",
-  tbBulkHelp: "A team fits when every slot gets one of your heroes (see “Your heroes” below), with at least 3 heroes and at most 8 slots.",
+  tbBulkHelp: "A team fits when every slot gets one of your heroes (see “Your heroes” below), with at least 3 heroes, builds of at least two professions and at most 8 slots.",
   tbBulkFilter: "Only teams matching the sidebar filter “{q}”.",
 });
 Object.assign(T.de, {
@@ -96,7 +96,7 @@ Object.assign(T.de, {
   tbFlexHeroes: "Razah und Söldnerhelden: Beruf",
   tbBulk: "{n} Teams hinzufügen, die zu deinen Helden passen", tbBulkAll: "Alle {n} Teams, die zu deinen Helden passen, sind in der Liste",
   tbBulkNone: "Kein Team passt zu deinen Helden", tbBulkAdded: "{n} Teams zur Liste hinzugefügt.",
-  tbBulkHelp: "Ein Team passt, wenn jeder Slot einen deiner Helden bekommt (siehe „Deine Helden“ unten), mit mindestens 3 Helden und höchstens 8 Slots.",
+  tbBulkHelp: "Ein Team passt, wenn jeder Slot einen deiner Helden bekommt (siehe „Deine Helden“ unten), mit mindestens 3 Helden, Builds aus mindestens zwei Berufen und höchstens 8 Slots.",
   tbBulkFilter: "Nur Teams, die zum Filter „{q}“ in der Seitenleiste passen.",
 });
 const fmt = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k] ?? "");
