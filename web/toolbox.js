@@ -28,13 +28,14 @@ Object.assign(T.en, {
   tbLinkUnsure: "May arrive as a different skill, check after loading: {s}",
   tbHowLink: "Quicker to share: click “Copy chat link”, paste it into chat in game and click the link. “Add to My Builds” saves the team to Hero Builds, and everyone else with GWToolbox can click it too.",
   tbDlgTitle: "Export to GWToolbox",
-  tbStep1: "In game, close GWToolbox's Hero Builds window. It saves its list to herobuilds.json when it closes and reads the file again when it opens.",
+  tbStep1: "Safest: close Guild Wars first. GWToolbox writes its own hero list to herobuilds.json whenever it saves its settings or the Hero Builds window closes, which would undo the update. If the game keeps running, keep Hero Builds closed and open it right after step 2: opening it reads the file.",
+  tbHowAmbiguous: "Another team's name starts the same way, so this may load that team: use Load in Hero Builds instead.",
   tbStep2: "Click “Update herobuilds.json” and pick this file:",
   tbPath: "Documents\\GWToolboxpp\\<PC name>\\configs\\default\\herobuilds.json",
   tbStep3: "In game, go to an outpost and open Hero Builds (Toolbox → Hero Builds, or type /show herobuilds). Click Load next to a team, or type /heroteam <team name> in chat. Teams are grouped by channel.",
   tbHowTitle: "How to load it in game",
   tbHow1: "Install GWToolbox 8.34 or newer and start it with Guild Wars.",
-  tbHow2: "Click “Add to export list”, then “Export…” and update your herobuilds.json. Keep the Hero Builds window closed while you do this.",
+  tbHow2: "Click “Add to export list”, then “Export…” and update your herobuilds.json, best with Guild Wars closed (the export dialog explains why).",
   tbHow3: "In game, go to an outpost and open Hero Builds (Toolbox → Hero Builds, or type /show herobuilds).",
   tbHow4: "Click Load next to the team, or type {c} in chat. GWToolbox kicks your current heroes, adds this team's heroes with their builds and behaviour, and loads your own build if the team has a player slot.",
   tbHowChat: "Small teams can skip the file: in an outpost, paste the copied /heroteam command into chat. It loads the team once and saves nothing.",
@@ -71,13 +72,14 @@ Object.assign(T.de, {
   tbLinkUnsure: "Kommt eventuell als andere Fertigkeit an, nach dem Laden prüfen: {s}",
   tbHowLink: "Schneller zum Teilen: klicke „Chat-Link kopieren“, füge ihn im Spiel in den Chat ein und klicke den Link. „Add to My Builds“ speichert das Team in den Hero Builds, und alle anderen mit GWToolbox können ihn auch anklicken.",
   tbDlgTitle: "Nach GWToolbox exportieren",
-  tbStep1: "Schließe im Spiel das Fenster „Hero Builds“ von GWToolbox. Beim Schließen speichert es seine Liste in herobuilds.json, beim Öffnen liest es die Datei neu ein.",
+  tbStep1: "Am sichersten: schließe zuerst Guild Wars. GWToolbox schreibt seine eigene Heldenliste in herobuilds.json, sobald es seine Einstellungen speichert oder das Fenster „Hero Builds“ schließt, und würde die Aktualisierung damit rückgängig machen. Läuft das Spiel weiter, lass „Hero Builds“ geschlossen und öffne es direkt nach Schritt 2: beim Öffnen liest es die Datei.",
+  tbHowAmbiguous: "Der Name eines anderen Teams beginnt genauso, daher lädt der Befehl eventuell jenes Team: nutze stattdessen „Load“ in den Hero Builds.",
   tbStep2: "Klicke auf „herobuilds.json aktualisieren“ und wähle diese Datei:",
   tbPath: "Dokumente\\GWToolboxpp\\<PC-Name>\\configs\\default\\herobuilds.json",
   tbStep3: "Geh im Spiel in einen Außenposten und öffne „Hero Builds“ (Toolbox → Hero Builds oder /show herobuilds). Klicke neben einem Team auf „Load“ oder tippe /heroteam <Teamname> in den Chat. Die Teams sind nach Kanal gruppiert.",
   tbHowTitle: "So lädst du es im Spiel",
   tbHow1: "Installiere GWToolbox ab Version 8.34 und starte es mit Guild Wars.",
-  tbHow2: "Klicke „Zur Exportliste hinzufügen“, dann „Exportieren…“ und aktualisiere deine herobuilds.json. Lass das Fenster „Hero Builds“ dabei geschlossen.",
+  tbHow2: "Klicke „Zur Exportliste hinzufügen“, dann „Exportieren…“ und aktualisiere deine herobuilds.json, am besten bei geschlossenem Guild Wars (der Exportdialog erklärt warum).",
   tbHow3: "Geh im Spiel in einen Außenposten und öffne „Hero Builds“ (Toolbox → Hero Builds oder /show herobuilds).",
   tbHow4: "Klicke neben dem Team auf „Load“ oder tippe {c} in den Chat. GWToolbox entlässt deine Helden, fügt die Helden dieses Teams mit ihren Builds und ihrem Verhalten hinzu und lädt deinen eigenen Build, wenn das Team einen Spieler-Slot hat.",
   tbHowChat: "Kleine Teams gehen auch ohne Datei: füge den kopierten /heroteam-Befehl in einem Außenposten in den Chat ein. Er lädt das Team einmal und speichert nichts.",
@@ -197,11 +199,20 @@ function tbState(folder) {
     if (h) used.add(h.id);
   }
   // A party is you plus at most 7 heroes: without a player slot only 7 rows fit.
-  const limit = inc.some((r) => r.hero === 0) ? MAX_SLOTS : MAX_SLOTS - 1;
+  const hasPlayer = inc.some((r) => r.hero === 0);
+  const limit = hasPlayer ? MAX_SLOTS : MAX_SLOTS - 1;
   while (inc.length > limit) {
     const r = inc.pop();
     r.inc = false;
     r.hero = undefined;
+  }
+  // An unticked row may still be ticked if there is room, or if it would become the player slot (which
+  // raises the limit back to 8): set to "You", or slot 01 left on automatic.
+  for (const r of rows) {
+    if (r.inc || !r.tpl) continue;
+    const h = cfg[r.key]?.hero;
+    const wouldBePlayer = !hasPlayer && (h === 0 || (h == null && r.num === 1 && !r.extra));
+    r.canAdd = inc.length < (wouldBePlayer ? MAX_SLOTS : limit);
   }
   return { rows, inc, full: inc.length >= limit };
 }
@@ -373,27 +384,52 @@ function chatLink(entries) {
   return { link: `[TB;${out}]`, dropped, unsure };
 }
 
-// "/heroteam <name>": GWToolbox first tries the argument as a team code, judging only by its first
-// character (IsEncodedTeamBuild: table value & 0xF is 0xE or 0xD), so names starting with e.g. "b", "r",
-// "A" or "-" fail with "Failed to decode team build code". Name matching ignores case and punctuation,
-// so flip the case of such a first letter, or drop such a leading punctuation mark.
-function tbCmdName(name) {
-  const looksLikeCode = (s) => {
-    const cp = s.codePointAt(0);
+// "/heroteam <name>": before looking a name up, GWToolbox (CmdHeroTeamBuild) tries the argument as a code:
+// - IsEncodedTeamBuild: the first character's value in the Western or Asian table has low nibble 0xE or
+//   0xD (names starting with e.g. "b", "r", "A", "-" or "Ä");
+// - IsDaybreakTeamBuild: the leading base64 characters of the first 6 decode to a first byte of 0x1F
+//   (names like "fow…" or "for…").
+// Either way the name fails with "Failed to decode team build code". The lookup itself compares
+// ToLower(RemovePunctuation()) prefixes (ASCII case, ASCII punctuation), so flip the case of an ASCII first
+// letter, or else put a "!" in front (punctuation, and no code starts with it).
+const TB_ASIAN_LAST = [0xFF01, 33];   // the Asian table swaps the last range for halfwidth forms
+function tbLooksLikeCode(s) {
+  const cp = s.codePointAt(0);
+  for (const table of [TB_CHARS, [...TB_CHARS.slice(0, -1), TB_ASIAN_LAST]]) {
     let off = 0;
-    for (const [base, size] of TB_CHARS) {
-      if (cp >= base && cp < base + size) return [0xE, 0xD].includes((off + cp - base) & 0xF);
+    for (const [base, size] of table) {
+      if (cp >= base && cp < base + size) {
+        if ([0xE, 0xD].includes((off + cp - base) & 0xF)) return true;
+        break;
+      }
       off += size;
     }
-    return false;
-  };
-  let s = name;
-  while (s && looksLikeCode(s)) {
-    const c = s[0], flipped = c === c.toLowerCase() ? c.toUpperCase() : c.toLowerCase();
-    if (flipped !== c) return flipped + s.slice(1);
-    s = s.slice(1).trimStart();
   }
-  return s || name;
+  let byte = 0, bit = 0;
+  for (const c of s.slice(0, 6)) {
+    const v = B64.indexOf(c);
+    if (v < 0) break;
+    for (let i = 0; i < 6 && bit < 8; i++, bit++) byte |= ((v >> i) & 1) << bit;
+  }
+  return bit > 0 && byte === 0x1F;
+}
+
+function tbCmdName(name) {
+  if (!tbLooksLikeCode(name)) return name;
+  const c = name[0];
+  if (/[A-Za-z]/.test(c)) {
+    const flipped = (c === c.toLowerCase() ? c.toUpperCase() : c.toLowerCase()) + name.slice(1);
+    if (!tbLooksLikeCode(flipped)) return flipped;
+  }
+  return "!" + name;
+}
+
+// GWToolbox's /heroteam takes the first team whose name starts with the typed one (GetTeambuildByName), so
+// a name that is the start of another team's name (or the same name in another channel) is ambiguous.
+const tbNameKey = (s) => s.replace(/[!-\/:-@\[-`{-~]/g, "").replace(/[A-Z]/g, (c) => c.toLowerCase());
+function tbNameAmbiguous(folder) {
+  const own = tbNameKey(folder.path.split("/").pop());
+  return S.folders.some((f) => f !== folder && tbNameKey(f.path.split("/").pop()).startsWith(own));
 }
 
 /* ===================================================================== herobuilds.json */
@@ -485,7 +521,7 @@ function tbRowHtml(r, full, usedBy) {
   const beh = ["tbFight", "tbGuard", "tbAvoid"].map((k, i) =>
     `<option value="${i}"${i === r.beh ? " selected" : ""}>${esc(t(k))}</option>`).join("");
   return `<tr data-row="${esc(r.key)}" class="${r.inc ? "" : "off"}">
-    <td><input type="checkbox" data-tb="inc"${r.inc ? " checked" : ""}${!r.inc && full ? " disabled" : ""}
+    <td><input type="checkbox" data-tb="inc"${r.inc ? " checked" : ""}${!r.inc && !r.canAdd ? " disabled" : ""}
       aria-label="${esc(t("tbSlot") + " " + r.label)}"></td>
     <td class="tb-slot">${esc(r.label)}</td>
     <td><div class="tb-build"><span class="profs">${profHtml(r.tpl.primary)}${profHtml(r.tpl.secondary)}</span>${variant}</div></td>
@@ -530,7 +566,7 @@ function tbPanelHtml(folder) {
     <summary>${esc(t("tbTitle"))}${inList ? `<span class="tb-ok">✓ ${esc(t("tbInList"))}</span>` : ""}</summary>
     <div class="tb-body">
       <p class="tb-note">${esc(t("tbIntro"))} <button type="button" class="linkish" data-tbact="heroes">${esc(t("tbYourHeroes"))}</button></p>
-      ${tbHowHtml(team.name, fits)}
+      ${tbHowHtml(team.name, fits, tbNameAmbiguous(folder))}
       <div class="tb-scroll"><table class="tb-table">
         <thead><tr><th></th><th>${esc(t("tbSlot"))}</th><th>${esc(t("tbBuild"))}</th><th>${esc(t("tbHero"))} · ${esc(t("tbBehavior"))}</th></tr></thead>
         <tbody>${rows.map((r) => tbRowHtml(r, full, usedBy)).join("")}</tbody>
@@ -552,8 +588,9 @@ const tbLinkify = (html) =>
 
 // Short in-game guide; `name` is the team as GWToolbox will list it, `chat` whether the
 // /heroteam party-code button is offered for this team.
-function tbHowHtml(name, chat) {
-  const step4 = esc(t("tbHow4")).replace("{c}", () => `<code>/heroteam ${esc(tbCmdName(name))}</code>`);
+function tbHowHtml(name, chat, ambiguous) {
+  const step4 = esc(t("tbHow4")).replace("{c}", () => `<code>/heroteam ${esc(tbCmdName(name))}</code>`)
+    + (ambiguous ? ` <span class="tb-warn">${esc(t("tbHowAmbiguous"))}</span>` : "");
   return `<details class="tb-help"${TB.helpOpen ? " open" : ""}>
     <summary>${esc(t("tbHowTitle"))}</summary>
     <ol>
