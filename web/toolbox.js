@@ -49,6 +49,10 @@ Object.assign(T.en, {
   tbHeroesIntro: "Untick heroes you haven't unlocked. Razah and mercenary heroes have whatever profession you gave them.",
   tbRazah: "Razah's profession", tbMerc: "Mercenary {i}", tbUnused: "not used", tbClose: "Close",
   tbFlexHeroes: "Razah and mercenary heroes: profession",
+  tbBulk: "Add {n} teams that fit your heroes", tbBulkAll: "All {n} teams that fit your heroes are in the list",
+  tbBulkNone: "No team fits your heroes", tbBulkAdded: "Added {n} teams to the list.",
+  tbBulkHelp: "A team fits when every slot gets one of your heroes (see “Your heroes” below), with at least 3 heroes and at most 8 slots.",
+  tbBulkFilter: "Only teams matching the sidebar filter “{q}”.",
 });
 Object.assign(T.de, {
   tbOpen: "GWToolbox", tbTitle: "GWToolbox: Heldenteam",
@@ -88,6 +92,10 @@ Object.assign(T.de, {
   tbHeroesIntro: "Entferne den Haken bei Helden, die du nicht freigeschaltet hast. Razah und Söldnerhelden haben den Beruf, den du ihnen gegeben hast.",
   tbRazah: "Razahs Beruf", tbMerc: "Söldner {i}", tbUnused: "nicht genutzt", tbClose: "Schließen",
   tbFlexHeroes: "Razah und Söldnerhelden: Beruf",
+  tbBulk: "{n} Teams hinzufügen, die zu deinen Helden passen", tbBulkAll: "Alle {n} Teams, die zu deinen Helden passen, sind in der Liste",
+  tbBulkNone: "Kein Team passt zu deinen Helden", tbBulkAdded: "{n} Teams zur Liste hinzugefügt.",
+  tbBulkHelp: "Ein Team passt, wenn jeder Slot einen deiner Helden bekommt (siehe „Deine Helden“ unten), mit mindestens 3 Helden und höchstens 8 Slots.",
+  tbBulkFilter: "Nur Teams, die zum Filter „{q}“ in der Seitenleiste passen.",
 });
 const fmt = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k] ?? "");
 
@@ -428,6 +436,23 @@ function tbListTeams() {
   return TB.list.map((p) => S.folders.find((f) => f.path === p)).filter(Boolean).map(tbTeam);
 }
 
+// Folders that work as a hero team with the player's heroes: every slot gets a hero (or is the player),
+// at least 3 heroes and 2 professions (leaves out guide fragments and one-profession build sets), and no
+// more regular slots than fit a party (leaves out 12-player teams). Only folders matching the sidebar filter.
+function tbFittingTeams() {
+  const q = S.filter.trim().toLowerCase();
+  return S.folders.filter((f) => {
+    if (q && !folderMatches(f, q)) return false;
+    const tm = tbTeam(f);
+    const regular = tm.st.rows.filter((r) => !r.extra && r.tpl).length;
+    const hasPlayer = tm.builds.some((b) => b.hero_id === 0);
+    return tm.skipped === 0
+      && tm.builds.filter((b) => b.hero_id > 0).length >= 3
+      && new Set(tm.rows.map((r) => r.tpl.primary)).size >= 2
+      && regular <= (hasPlayer ? MAX_SLOTS : MAX_SLOTS - 1);
+  });
+}
+
 /* ===================================================================== panel */
 function tbHeroOptions(r, usedBy) {
   const opts = [];
@@ -639,6 +664,9 @@ function tbRenderDialog(status) {
       </div>`).join("")
     : `<p class="empty">${esc(t("tbEmpty"))}</p>`;
   const off = teams.some((tm) => tm.builds.length) ? "" : " disabled";
+  const fitting = tbFittingTeams(), fresh = fitting.filter((f) => !TB.list.includes(f.path)).length;
+  const q = S.filter.trim();
+  const bulkLabel = fresh ? fmt(t("tbBulk"), { n: fresh }) : fitting.length ? fmt(t("tbBulkAll"), { n: fitting.length }) : t("tbBulkNone");
   dlg.innerHTML = `
     <div class="tb-dlg-head"><h2>${tbLinkify(esc(t("tbDlgTitle")))}</h2>
       <button type="button" class="tb-x" data-tbdlg="close" aria-label="${esc(t("tbClose"))}" title="${esc(t("tbClose"))}">✕</button></div>
@@ -648,6 +676,10 @@ function tbRenderDialog(status) {
       <li>${esc(t("tbStep3"))}</li>
     </ol>
     <p class="tb-note">${esc(t("tbHowNote"))}</p>
+    <div class="tb-actions tb-bulk">
+      <button type="button" data-tbdlg="bulk"${fresh ? "" : " disabled"}>${esc(bulkLabel)}</button>
+      <span class="tb-note">${esc(t("tbBulkHelp"))}${q ? " " + esc(fmt(t("tbBulkFilter"), { q })) : ""}</span>
+    </div>
     <div class="tb-list">${items}</div>
     <div class="tb-actions">
       <button type="button" class="primary" data-tbdlg="update"${off}>${esc(t("tbUpdate"))}</button>
@@ -742,6 +774,11 @@ function tbOnDialogClick(e) {
   } else if (act === "clear") {
     TB.list = [];
     saveTb(); tbUpdateBadge(); tbRefreshPanel(); tbRenderDialog("");
+  } else if (act === "bulk") {
+    const fresh = tbFittingTeams().map((f) => f.path).filter((p) => !TB.list.includes(p));
+    TB.list.push(...fresh);
+    saveTb(); tbUpdateBadge(); tbRefreshPanel();
+    tbStatus(fmt(t("tbBulkAdded"), { n: fresh.length }));
   }
 }
 
