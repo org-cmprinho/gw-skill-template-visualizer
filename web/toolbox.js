@@ -208,11 +208,13 @@ function tbState(folder, cfg = TB.cfg[folder.path] || {}) {
   return { rows, inc, full: inc.length >= limit };
 }
 
-// Whether ticking an unticked row would really include it: run the slot logic with the tick applied
-// (it can become the player slot and raise the limit, or be pushed out by earlier rows).
-function tbCanAdd(folder, key) {
+// Whether ticking an unticked row would include it without pushing out a row that is ticked now: run the
+// slot logic with the tick applied (the row can become the player slot and raise the limit, be pushed
+// out by earlier rows, or push out a later one).
+function tbCanAdd(folder, key, current) {
   const cfg = TB.cfg[folder.path] || {};
-  return tbState(folder, { ...cfg, [key]: { ...cfg[key], inc: true } }).inc.some((r) => r.key === key);
+  const sim = new Set(tbState(folder, { ...cfg, [key]: { ...cfg[key], inc: true } }).inc.map((r) => r.key));
+  return sim.has(key) && current.every((r) => sim.has(r.key));
 }
 
 function tbBuildName(file) {
@@ -533,7 +535,7 @@ function tbPanelHtml(folder) {
   if (!folder || !folder.files.some((f) => f.tpl)) return "";
   const team = tbTeam(folder);
   const { rows, inc, full } = team.st;
-  for (const r of rows) if (!r.inc && r.tpl) r.canAdd = tbCanAdd(folder, r.key);
+  for (const r of rows) if (!r.inc && r.tpl) r.canAdd = tbCanAdd(folder, r.key, inc);
   const usedBy = new Map(inc.filter((r) => r.hero > 0).map((r) => [r.hero, r]));
   const inList = TB.list.includes(folder.path);
   let cmd = "", fits = false;
