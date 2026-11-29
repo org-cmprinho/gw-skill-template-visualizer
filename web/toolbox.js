@@ -1,8 +1,8 @@
 "use strict";
 /* =========================================================================================
-   GW Toolbox export: turn a team folder into a team for GW Toolbox's "Hero Builds" window.
+   GWToolbox export: turn a team folder into a team for GWToolbox's "Hero Builds" window.
 
-   - herobuilds.json (GW Toolbox 8.34+): Documents\GWToolboxpp\<PC name>\configs\default\.
+   - herobuilds.json (GWToolbox 8.34+): Documents\GWToolboxpp\<PC name>\configs\default\.
      Schema: GWToolboxpp GWToolboxdll/Windows/HeroBuildsWindow.h (HeroBuildsFile). The window
      reads the file when it opens and writes it when it closes.
    - "/heroteam <party code>": party-loadout code read by TeamBuildEncoder::DaybreakToTeamBuild
@@ -12,25 +12,31 @@
    ========================================================================================= */
 
 Object.assign(T.en, {
-  tbOpen: "GW Toolbox", tbTitle: "GW Toolbox: hero team",
+  tbOpen: "GWToolbox", tbTitle: "GWToolbox: hero team",
   tbIntro: "Slot 01 is you; every other slot gets a free hero of the build's profession. Change anything below, then add the team to the export list.",
   tbYourHeroes: "Your heroes", tbSlot: "Slot", tbBuild: "Build", tbHero: "Hero", tbBehavior: "Behaviour",
   tbPlayer: "You (player)", tbNone: "— no hero —", tbFight: "Fight", tbGuard: "Guard", tbAvoid: "Avoid combat",
   tbNoHero: "No free {p} hero", tbWrongProf: "{h} is not a {p}", tbMax: "At most 8 slots: you and 7 heroes.",
   tbAdd: "Add to export list", tbRemove: "Remove from export list", tbInList: "In export list",
   tbExport: "Export…", tbCmd: "Copy /heroteam command",
-  tbCmdHelp: "Paste it into chat in an outpost: GW Toolbox kicks your heroes, adds these and loads every build.",
-  tbCmdLong: "Too long for the chat box ({n}/120 characters), so use herobuilds.json for this team.",
-  tbDlgTitle: "Export to GW Toolbox",
-  tbStep1: "In game, close GW Toolbox's Hero Builds window. It saves its list to herobuilds.json when it closes and reads the file again when it opens.",
+  tbCmdHelp: "Paste it into chat in an outpost: GWToolbox kicks your heroes, adds these and loads every build.",
+  tbCmdLong: "The /heroteam command is too long for the chat box ({n}/120 characters); use the chat link or herobuilds.json.",
+  tbLink: "Copy chat link",
+  tbLinkHelp: "Paste it into any chat in game. Anyone with GWToolbox, you included, can click it: “Load All” loads the team in an outpost, “Add to My Builds” saves it to Hero Builds.",
+  tbLinkLong: "The chat link is too long for the chat box ({n}/120 characters).",
+  tbLinkDropped: "Not in the chat link, because GWToolbox's link format leaves out PvE-only skills on heroes and skills without a profession (herobuilds.json keeps them): {s}",
+  tbLinkUnsure: "May arrive as a different skill, check after loading: {s}",
+  tbHowLink: "Quicker to share: click “Copy chat link”, paste it into chat in game and click the link. “Add to My Builds” saves the team to Hero Builds, and everyone else with GWToolbox can click it too.",
+  tbDlgTitle: "Export to GWToolbox",
+  tbStep1: "In game, close GWToolbox's Hero Builds window. It saves its list to herobuilds.json when it closes and reads the file again when it opens.",
   tbStep2: "Click “Update herobuilds.json” and pick this file:",
   tbPath: "Documents\\GWToolboxpp\\<PC name>\\configs\\default\\herobuilds.json",
   tbStep3: "In game, go to an outpost and open Hero Builds (Toolbox → Hero Builds, or type /show herobuilds). Click Load next to a team, or type /heroteam <team name> in chat. Teams are grouped by channel.",
   tbHowTitle: "How to load it in game",
-  tbHow1: "Install GW Toolbox 8.34 or newer and start it with Guild Wars.",
+  tbHow1: "Install GWToolbox 8.34 or newer and start it with Guild Wars.",
   tbHow2: "Click “Add to export list”, then “Export…” and update your herobuilds.json. Keep the Hero Builds window closed while you do this.",
   tbHow3: "In game, go to an outpost and open Hero Builds (Toolbox → Hero Builds, or type /show herobuilds).",
-  tbHow4: "Click Load next to the team, or type {c} in chat. GW Toolbox kicks your current heroes, adds this team's heroes with their builds and behaviour, and loads your own build if the team has a player slot.",
+  tbHow4: "Click Load next to the team, or type {c} in chat. GWToolbox kicks your current heroes, adds this team's heroes with their builds and behaviour, and loads your own build if the team has a player slot.",
   tbHowChat: "Small teams can skip the file: in an outpost, paste the copied /heroteam command into chat. It loads the team once and saves nothing.",
   tbHowNote: "Your own bar only loads if your primary profession matches the player slot. Heroes only get skills your account has unlocked, and Razah or mercenary heroes need the profession set under “Your heroes”.",
   tbUpdate: "Update herobuilds.json…", tbDownloadNew: "Download new herobuilds.json", tbClear: "Clear list",
@@ -45,25 +51,31 @@ Object.assign(T.en, {
   tbFlexHeroes: "Razah and mercenary heroes: profession",
 });
 Object.assign(T.de, {
-  tbOpen: "GW Toolbox", tbTitle: "GW Toolbox: Heldenteam",
+  tbOpen: "GWToolbox", tbTitle: "GWToolbox: Heldenteam",
   tbIntro: "Slot 01 bist du, jeder andere Slot bekommt einen freien Helden mit dem Beruf des Builds. Passe unten alles an und füge das Team dann der Exportliste hinzu.",
   tbYourHeroes: "Deine Helden", tbSlot: "Slot", tbBuild: "Build", tbHero: "Held", tbBehavior: "Verhalten",
   tbPlayer: "Du (Spieler)", tbNone: "— kein Held —", tbFight: "Kämpfen", tbGuard: "Bewachen", tbAvoid: "Kampf vermeiden",
   tbNoHero: "Kein freier Held: {p}", tbWrongProf: "{h} ist kein {p}", tbMax: "Höchstens 8 Slots: du und 7 Helden.",
   tbAdd: "Zur Exportliste hinzufügen", tbRemove: "Aus der Exportliste entfernen", tbInList: "In der Exportliste",
   tbExport: "Exportieren…", tbCmd: "/heroteam-Befehl kopieren",
-  tbCmdHelp: "In einem Außenposten in den Chat einfügen: GW Toolbox entlässt deine Helden, fügt diese hinzu und lädt alle Builds.",
-  tbCmdLong: "Zu lang für das Chatfeld ({n}/120 Zeichen), nutze für dieses Team herobuilds.json.",
-  tbDlgTitle: "Nach GW Toolbox exportieren",
-  tbStep1: "Schließe im Spiel das Fenster „Hero Builds“ von GW Toolbox. Beim Schließen speichert es seine Liste in herobuilds.json, beim Öffnen liest es die Datei neu ein.",
+  tbCmdHelp: "In einem Außenposten in den Chat einfügen: GWToolbox entlässt deine Helden, fügt diese hinzu und lädt alle Builds.",
+  tbCmdLong: "Der /heroteam-Befehl ist zu lang für das Chatfeld ({n}/120 Zeichen); nutze den Chat-Link oder herobuilds.json.",
+  tbLink: "Chat-Link kopieren",
+  tbLinkHelp: "Im Spiel in einen beliebigen Chat einfügen. Alle mit GWToolbox, auch du, können ihn anklicken: „Load All“ lädt das Team im Außenposten, „Add to My Builds“ speichert es in den Hero Builds.",
+  tbLinkLong: "Der Chat-Link ist zu lang für das Chatfeld ({n}/120 Zeichen).",
+  tbLinkDropped: "Nicht im Chat-Link, weil das Link-Format von GWToolbox PvE-Fertigkeiten bei Helden und Fertigkeiten ohne Beruf weglässt (herobuilds.json behält sie): {s}",
+  tbLinkUnsure: "Kommt eventuell als andere Fertigkeit an, nach dem Laden prüfen: {s}",
+  tbHowLink: "Schneller zum Teilen: klicke „Chat-Link kopieren“, füge ihn im Spiel in den Chat ein und klicke den Link. „Add to My Builds“ speichert das Team in den Hero Builds, und alle anderen mit GWToolbox können ihn auch anklicken.",
+  tbDlgTitle: "Nach GWToolbox exportieren",
+  tbStep1: "Schließe im Spiel das Fenster „Hero Builds“ von GWToolbox. Beim Schließen speichert es seine Liste in herobuilds.json, beim Öffnen liest es die Datei neu ein.",
   tbStep2: "Klicke auf „herobuilds.json aktualisieren“ und wähle diese Datei:",
   tbPath: "Dokumente\\GWToolboxpp\\<PC-Name>\\configs\\default\\herobuilds.json",
   tbStep3: "Geh im Spiel in einen Außenposten und öffne „Hero Builds“ (Toolbox → Hero Builds oder /show herobuilds). Klicke neben einem Team auf „Load“ oder tippe /heroteam <Teamname> in den Chat. Die Teams sind nach Kanal gruppiert.",
   tbHowTitle: "So lädst du es im Spiel",
-  tbHow1: "Installiere GW Toolbox ab Version 8.34 und starte es mit Guild Wars.",
+  tbHow1: "Installiere GWToolbox ab Version 8.34 und starte es mit Guild Wars.",
   tbHow2: "Klicke „Zur Exportliste hinzufügen“, dann „Exportieren…“ und aktualisiere deine herobuilds.json. Lass das Fenster „Hero Builds“ dabei geschlossen.",
   tbHow3: "Geh im Spiel in einen Außenposten und öffne „Hero Builds“ (Toolbox → Hero Builds oder /show herobuilds).",
-  tbHow4: "Klicke neben dem Team auf „Load“ oder tippe {c} in den Chat. GW Toolbox entlässt deine Helden, fügt die Helden dieses Teams mit ihren Builds und ihrem Verhalten hinzu und lädt deinen eigenen Build, wenn das Team einen Spieler-Slot hat.",
+  tbHow4: "Klicke neben dem Team auf „Load“ oder tippe {c} in den Chat. GWToolbox entlässt deine Helden, fügt die Helden dieses Teams mit ihren Builds und ihrem Verhalten hinzu und lädt deinen eigenen Build, wenn das Team einen Spieler-Slot hat.",
   tbHowChat: "Kleine Teams gehen auch ohne Datei: füge den kopierten /heroteam-Befehl in einem Außenposten in den Chat ein. Er lädt das Team einmal und speichert nichts.",
   tbHowNote: "Deine eigene Leiste lädt nur, wenn dein Hauptberuf zum Spieler-Slot passt. Helden bekommen nur Fertigkeiten, die dein Account freigeschaltet hat, und Razah oder Söldnerhelden brauchen den Beruf aus „Deine Helden“.",
   tbUpdate: "herobuilds.json aktualisieren…", tbDownloadNew: "Neue herobuilds.json herunterladen", tbClear: "Liste leeren",
@@ -80,7 +92,7 @@ Object.assign(T.de, {
 const fmt = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k] ?? "");
 
 /* ===================================================================== heroes */
-// GW Toolbox hero IDs (GWCA HeroID) with their fixed primary profession, in the in-game hero panel
+// GWToolbox hero IDs (GWCA HeroID) with their fixed primary profession, in the in-game hero panel
 // order. Razah and the mercenary heroes come last: their profession is whatever the player set.
 const RAZAH = 15, MERC1 = 28, GUARD = 1, MAX_SLOTS = 8, CHAT_MAX = 120;
 const HEROES = [
@@ -176,7 +188,14 @@ function tbState(folder) {
     r.hero = h ? h.id : null;
     if (h) used.add(h.id);
   }
-  return { rows, inc };
+  // A party is you plus at most 7 heroes: without a player slot only 7 rows fit.
+  const limit = inc.some((r) => r.hero === 0) ? MAX_SLOTS : MAX_SLOTS - 1;
+  while (inc.length > limit) {
+    const r = inc.pop();
+    r.inc = false;
+    r.hero = undefined;
+  }
+  return { rows, inc, full: inc.length >= limit };
 }
 
 function tbBuildName(file) {
@@ -223,7 +242,7 @@ function partyCode(entries) {
     w(sc, 4);
     for (const s of tpl.skills) w(s, sc + 8);
   }
-  while (bits.length % 8) bits.push(0);   // GW Toolbox packs whole bytes into 6-bit characters
+  while (bits.length % 8) bits.push(0);   // GWToolbox packs whole bytes into 6-bit characters
   let out = "";
   for (let i = 0; i < bits.length; i += 6) {
     let v = 0;
@@ -231,6 +250,142 @@ function partyCode(entries) {
     out += B64[v];
   }
   return out;
+}
+
+/* ===================================================================== chat link ([TB;…]) */
+// GWToolbox's own team link (TeamBuildEncoder::TeamBuildToEncoded, 8.34). Pasted into chat, it shows as
+// "Teambuild: <sender>'s Teambuild"; clicking it offers "Load All" and "Add to My Builds".
+// Bits, LSB first: magic 0xE (4), count (4); per build: hero id (6), primary + secondary (4 each),
+// attribute slot count (4), slot mask, rank (4) per set slot, wide flag (1), 8 skill positions (8 or 9).
+// A skill is stored as its 1-based position in GetAccessibleSkills() (0 = left out), a list GWToolbox
+// builds from the game's skill table. We rebuild it from our wiki data plus:
+// - kUnlockedSkills, GWToolbox's table of equippable (non-PvE) skills;
+const TB_EQUIPPABLE = [
+  0xFFEFEFE6, 0xEFFFFFFF, 0xFFFFFF3E, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFD, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+  0xFFFFFFFF, 0xFFFDFFFF, 0x9BFDFFFF, 0xFFFFFFC0, 0x3DFFFFFF, 0x00000000, 0x00000000, 0x1C000000, 0x00000000, 0x00000000,
+  0x00000000, 0x00000000, 0x00000000, 0x58000000, 0x8FFFFFBE, 0xDFFFFF7F, 0xDC7FFFFD, 0x3BFFF0EF, 0xEBFEFFFC, 0xEFFDEFFF,
+  0xFEFFE01F, 0xFC00003F, 0xF33F7FFF, 0x7EF8FC6B, 0xEE000FED, 0x0563EF4B, 0x00000000, 0xBA6FFD80, 0xF1FFFFFE, 0x003FFEBE,
+  0x00000000, 0xFFE00000, 0xFFFDDFFF, 0xFFFFC07F, 0x000001FF, 0xFE000000, 0xDFAFFFDF, 0xFFFFFF7F, 0xFFFFFFFF, 0xFFFFBFFF,
+  0x0000003F, 0xFFFFFFFE, 0xFFF80001, 0xFF80007F, 0xFFFBFF7F, 0x01FFFFFF, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+  0x00000000, 0x00000000, 0xFFFFFFDC, 0x00000007, 0x0FFFFFF0, 0x00000000, 0xFF800000, 0x0000007F, 0xFFFFFC00, 0x70000007,
+];
+// - the PvE-only profession skills (Time Ward … Heroic Refrain, Soul Ignition): PvE without a title
+//   track, so they skip the equippable check and sort in with their profession;
+const TB_PVE_PROF = new Set([3422, 3423, 3424, 3425, 3426, 3427, 3428, 3429, 3430, 3431, 3446]);
+// - title-track skills that have no wiki page: the Norn forms (Ursan/Volfen/Raven skills) and the two
+//   "Blood Washes Blood" Ursan variants, plus two more above ID 2415 that only the game knows, counted at
+//   the end. Checked against a real GWToolbox link: every position on a Ranger player bar matches.
+const TB_TITLE_HIDDEN = [2375, 2376, 2377, 2378, 2380, 2381, 2382, 2383, 2385, 2386, 2387, 2388, 2395, 2396];
+const TB_TITLE_UNKNOWN = 2;
+// Title skills whose position depends on where those hidden entries really sit: on the player's own bar
+// they are a best guess.
+const TB_UNSURE = new Set([2374, 2379, 2384, 2416, 2417, 2418, 2420, 2421, 2422, 2423]);
+// kProfessionAttributes: each profession's attributes in GWToolbox's order (GW attribute ids).
+const TB_PROF_ATTRS = {
+  1: [17, 21, 20, 18, 19], 2: [23, 25, 22, 24], 3: [13, 16, 15, 14], 4: [7, 5, 6, 4], 5: [2, 0, 1, 3],
+  6: [10, 12, 9, 11, 8], 7: [31, 35, 29, 30], 8: [33, 34, 32, 36], 9: [38, 40, 39, 37], 10: [43, 41, 44, 42],
+};
+// Western character table (the one GWToolbox uses outside Korea, China and Japan): 512 values, 9 bits each.
+const TB_CHARS = [[0x20, 27], [0x3D, 1], [0x3F, 28], [0x5C, 1], [0x5E, 33], [0xA1, 223], [0x2010, 166], [0x391, 33]];
+const TB_MAGIC = 0xE;
+
+let tbSkills = null;
+const tbLists = new Map();
+function tbAccessible(primary, secondary, isHero) {
+  if (!tbSkills) {
+    const profId = Object.fromEntries(Object.entries(S.db.professions).map(([id, p]) => [p.en, +id]));
+    const equippable = (id) => ((TB_EQUIPPABLE[id >>> 5] ?? 0) >>> (id & 31)) & 1;
+    const prof = [], title = [...TB_TITLE_HIDDEN];
+    for (const [key, sk] of Object.entries(S.db.skills)) {
+      const id = +key;
+      if (sk.name.includes("(PvP)")) continue;
+      if (/ rank$/.test(sk.attr || "")) { title.push(id); continue; }
+      if (!equippable(id) && !TB_PVE_PROF.has(id)) continue;
+      // Profession "None" (0) is kept: GWToolbox matches it to a build without secondary profession.
+      if (profId[sk.prof] !== undefined) prof.push({ id, prof: profId[sk.prof], attr: S.attrByEn[sk.attr] ?? -1 });
+    }
+    prof.sort((a, b) => a.id - b.id);
+    title.sort((a, b) => a - b);
+    tbSkills = { prof, title };
+  }
+  const key = `${primary}/${secondary}/${isHero}`;
+  if (tbLists.has(key)) return tbLists.get(key);
+  const pri = TB_PROF_ATTRS[primary] || [], sec = TB_PROF_ATTRS[secondary] || [];
+  const b = [[], [], [], [], [], [], []];   // primary 3 first attrs, other primary, same for secondary, no attr ×2, title
+  for (const s of tbSkills.prof) {
+    if (s.prof === primary) { const i = pri.indexOf(s.attr); b[i < 0 ? 4 : i < 3 ? 0 : 1].push(s.id); }
+    else if (s.prof === secondary) { const i = sec.indexOf(s.attr); b[i < 0 ? 5 : i < 3 ? 2 : 3].push(s.id); }
+  }
+  if (!isHero) b[6] = [...tbSkills.title, ...Array(TB_TITLE_UNKNOWN).fill(-1)];
+  const list = (isHero ? [0, 1, 2, 3, 4, 5] : [0, 6, 2, 1, 3, 4, 5]).flatMap((i) => b[i]);
+  tbLists.set(key, list);
+  return list;
+}
+
+// entries: [{hero, tpl}] → {link: "[TB;…]", dropped: [{entry, sid}], unsure: [{entry, sid}]}
+function chatLink(entries) {
+  const bits = [];
+  const w = (v, n) => { for (let i = 0; i < n; i++) bits.push((v >>> i) & 1); };
+  const dropped = [], unsure = [];
+  w(TB_MAGIC, 4); w(entries.length, 4);
+  for (const e of entries) {
+    const { hero, tpl } = e;
+    w(hero, 6); w(tpl.primary, 4); w(tpl.secondary, 4);
+    const slots = [...(TB_PROF_ATTRS[tpl.primary] || []), ...(TB_PROF_ATTRS[tpl.secondary] || [])];
+    let mask = 0;
+    const ranks = [];
+    slots.forEach((attr, i) => {
+      const rank = tpl.attrs.find((a) => a.id === attr)?.rank ?? 0;
+      if (rank > 0) { mask |= 1 << i; ranks.push(rank); }
+    });
+    w(slots.length, 4); w(mask, slots.length);
+    for (const r of ranks) w(r, 4);
+    const list = tbAccessible(tpl.primary, tpl.secondary, hero !== 0);
+    const pos = tpl.skills.map((sid) => {
+      if (!sid) return 0;
+      const i = list.indexOf(sid) + 1;
+      if (!i) dropped.push({ entry: e, sid });
+      else if (hero === 0 && TB_UNSURE.has(sid)) unsure.push({ entry: e, sid });
+      return i;
+    });
+    const wide = Math.max(...pos) > 255 ? 1 : 0;
+    w(wide, 1);
+    for (const p of pos) w(p, wide ? 9 : 8);
+  }
+  while (bits.length % 8) bits.push(0);   // whole bytes, then 9 bits per character
+  let out = "";
+  for (let i = 0; i < bits.length; i += 9) {
+    let v = 0;
+    for (let j = 0; j < 9 && i + j < bits.length; j++) v |= bits[i + j] << j;
+    for (const [base, size] of TB_CHARS) {
+      if (v < size) { out += String.fromCharCode(base + v); break; }
+      v -= size;
+    }
+  }
+  return { link: `[TB;${out}]`, dropped, unsure };
+}
+
+// "/heroteam <name>": GWToolbox first tries the argument as a team code, judging only by its first
+// character (IsEncodedTeamBuild: table value & 0xF is 0xE or 0xD), so names starting with e.g. "b", "r",
+// "A" or "-" fail with "Failed to decode team build code". Name matching ignores case and punctuation,
+// so flip the case of such a first letter, or drop such a leading punctuation mark.
+function tbCmdName(name) {
+  const looksLikeCode = (s) => {
+    const cp = s.codePointAt(0);
+    let off = 0;
+    for (const [base, size] of TB_CHARS) {
+      if (cp >= base && cp < base + size) return [0xE, 0xD].includes((off + cp - base) & 0xF);
+      off += size;
+    }
+    return false;
+  };
+  let s = name;
+  while (s && looksLikeCode(s)) {
+    const c = s[0], flipped = c === c.toLowerCase() ? c.toUpperCase() : c.toLowerCase();
+    if (flipped !== c) return flipped + s.slice(1);
+    s = s.slice(1).trimStart();
+  }
+  return s || name;
 }
 
 /* ===================================================================== herobuilds.json */
@@ -289,19 +444,19 @@ function tbHeroOptions(r, usedBy) {
 }
 
 function tbRowHtml(r, full, usedBy) {
-  if (!r.tpl) {
-    return `<tr class="off"><td></td><td class="tb-slot">${esc(r.label)}</td>
-      <td colspan="2">${esc(r.file.name)}: ${esc(t("invalid"))}</td></tr>`;
+  const variant = r.files.length > 1
+    ? `<select data-tb="opt" title="${esc(r.file.name)}">${r.files.map((f, i) =>
+        `<option value="${i}"${i === r.opt ? " selected" : ""}>${esc(f.name)}</option>`).join("")}</select>`
+    : `<span class="tb-file" title="${esc(r.file.name)}">${esc(r.file.name)}</span>`;
+  if (!r.tpl) {   // keep the variant menu so a readable alternative can still be picked
+    return `<tr data-row="${esc(r.key)}" class="off"><td></td><td class="tb-slot">${esc(r.label)}</td>
+      <td><div class="tb-build">${variant}</div></td><td class="tb-warn">${esc(t("invalid"))}</td></tr>`;
   }
   let warn = "";
   if (r.inc && r.hero === null) warn = fmt(t("tbNoHero"), { p: profName(r.tpl.primary) });
   else if (r.inc && r.hero > 0 && heroProf(r.hero) !== r.tpl.primary) {
     warn = fmt(t("tbWrongProf"), { h: HERO[r.hero].name, p: profName(r.tpl.primary) });
   }
-  const variant = r.files.length > 1
-    ? `<select data-tb="opt" title="${esc(r.file.name)}">${r.files.map((f, i) =>
-        `<option value="${i}"${i === r.opt ? " selected" : ""}>${esc(f.name)}</option>`).join("")}</select>`
-    : `<span class="tb-file" title="${esc(r.file.name)}">${esc(r.file.name)}</span>`;
   const beh = ["tbFight", "tbGuard", "tbAvoid"].map((k, i) =>
     `<option value="${i}"${i === r.beh ? " selected" : ""}>${esc(t(k))}</option>`).join("");
   return `<tr data-row="${esc(r.key)}" class="${r.inc ? "" : "off"}">
@@ -318,8 +473,7 @@ function tbRowHtml(r, full, usedBy) {
 function tbPanelHtml(folder) {
   if (!folder || !folder.files.some((f) => f.tpl)) return "";
   const team = tbTeam(folder);
-  const { rows, inc } = team.st;
-  const full = inc.length >= MAX_SLOTS;
+  const { rows, inc, full } = team.st;
   const usedBy = new Map(inc.filter((r) => r.hero > 0).map((r) => [r.hero, r]));
   const inList = TB.list.includes(folder.path);
   let cmd = "", fits = false;
@@ -331,6 +485,21 @@ function tbPanelHtml(folder) {
          <span class="tb-note">${esc(t("tbCmdHelp"))}</span>`
       : `<span class="tb-note">${esc(fmt(t("tbCmdLong"), { n: line.length }))}</span>`;
   }
+  let link = "";
+  if (team.rows.length) {
+    const res = chatLink(team.rows.map((r) => ({ hero: r.hero, tpl: r.tpl, label: r.label })));
+    const names = (list) => list.map(({ entry, sid }) => {
+      const sk = S.db.skills[sid];
+      return `${sk ? skillText(sk, "name").text : "#" + sid} (${entry.label})`;
+    }).join(", ");
+    // GWToolbox refuses to send a link of 120 characters or more (TeamBuild::ChatCodeTooLong).
+    link = res.link.length < CHAT_MAX
+      ? `<div class="tb-actions"><button type="button" class="primary" data-copy="${esc(res.link)}">${esc(t("tbLink"))}</button>
+           <span class="tb-note">${esc(t("tbLinkHelp"))}</span></div>`
+      : `<div class="tb-actions"><span class="tb-note">${esc(fmt(t("tbLinkLong"), { n: res.link.length }))}</span></div>`;
+    if (res.dropped.length) link += `<p class="tb-warn">${esc(fmt(t("tbLinkDropped"), { s: names(res.dropped) }))}</p>`;
+    if (res.unsure.length) link += `<p class="tb-warn">${esc(fmt(t("tbLinkUnsure"), { s: names(res.unsure) }))}</p>`;
+  }
   return `
   <details class="tb"${TB.open ? " open" : ""}>
     <summary>${esc(t("tbTitle"))}${inList ? `<span class="tb-ok">✓ ${esc(t("tbInList"))}</span>` : ""}</summary>
@@ -341,28 +510,34 @@ function tbPanelHtml(folder) {
         <thead><tr><th></th><th>${esc(t("tbSlot"))}</th><th>${esc(t("tbBuild"))}</th><th>${esc(t("tbHero"))} · ${esc(t("tbBehavior"))}</th></tr></thead>
         <tbody>${rows.map((r) => tbRowHtml(r, full, usedBy)).join("")}</tbody>
       </table></div>
-      ${full && rows.length > MAX_SLOTS ? `<p class="tb-note">${esc(t("tbMax"))}</p>` : ""}
+      ${full && rows.some((r) => !r.inc && r.tpl) ? `<p class="tb-note">${esc(t("tbMax"))}</p>` : ""}
       <div class="tb-actions">
         <button type="button" class="${inList ? "" : "primary"}" data-tbact="${inList ? "remove" : "add"}"${team.rows.length || inList ? "" : " disabled"}>${esc(t(inList ? "tbRemove" : "tbAdd"))}</button>
         <button type="button" data-tbact="dialog">${esc(t("tbExport"))}</button>
       </div>
+      ${link}
       <div class="tb-actions">${cmd}</div>
     </div>
   </details>`;
 }
 
-// Short in-game guide; `name` is the team as GW Toolbox will list it, `chat` whether the
+// Escaped text with its first "GWToolbox" turned into a link to the GWToolbox site.
+const tbLinkify = (html) =>
+  html.replace("GWToolbox", '<a href="https://www.gwtoolbox.com/" target="_blank" rel="noopener">GWToolbox</a>');
+
+// Short in-game guide; `name` is the team as GWToolbox will list it, `chat` whether the
 // /heroteam party-code button is offered for this team.
 function tbHowHtml(name, chat) {
-  const step4 = esc(t("tbHow4")).replace("{c}", `<code>/heroteam ${esc(name)}</code>`);
+  const step4 = esc(t("tbHow4")).replace("{c}", () => `<code>/heroteam ${esc(tbCmdName(name))}</code>`);
   return `<details class="tb-help"${TB.helpOpen ? " open" : ""}>
     <summary>${esc(t("tbHowTitle"))}</summary>
     <ol>
-      <li>${esc(t("tbHow1")).replace("GW Toolbox", '<a href="https://www.gwtoolbox.com" target="_blank" rel="noopener">GW Toolbox</a>')}</li>
+      <li>${tbLinkify(esc(t("tbHow1")))}</li>
       <li>${esc(t("tbHow2"))}</li>
       <li>${esc(t("tbHow3"))}</li>
       <li>${step4}</li>
     </ol>
+    <p class="tb-note">${esc(t("tbHowLink"))}</p>
     ${chat ? `<p class="tb-note">${esc(t("tbHowChat"))}</p>` : ""}
     <p class="tb-note">${esc(t("tbHowNote"))}</p>
   </details>`;
@@ -465,7 +640,7 @@ function tbRenderDialog(status) {
     : `<p class="empty">${esc(t("tbEmpty"))}</p>`;
   const off = teams.some((tm) => tm.builds.length) ? "" : " disabled";
   dlg.innerHTML = `
-    <div class="tb-dlg-head"><h2>${esc(t("tbDlgTitle"))}</h2>
+    <div class="tb-dlg-head"><h2>${tbLinkify(esc(t("tbDlgTitle")))}</h2>
       <button type="button" class="tb-x" data-tbdlg="close" aria-label="${esc(t("tbClose"))}" title="${esc(t("tbClose"))}">✕</button></div>
     <ol class="tb-steps">
       <li>${esc(t("tbStep1"))}</li>
