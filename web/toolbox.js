@@ -164,8 +164,7 @@ function tbRows(folder) {
   return [...rows.values()].sort((a, b) => a.extra - b.extra || a.num - b.num);
 }
 
-function tbState(folder) {
-  const cfg = TB.cfg[folder.path] || {};
+function tbState(folder, cfg = TB.cfg[folder.path] || {}) {
   const rows = tbRows(folder);
   let defaults = 0, count = 0;
   for (const r of rows) {
@@ -206,15 +205,14 @@ function tbState(folder) {
     r.inc = false;
     r.hero = undefined;
   }
-  // An unticked row may still be ticked if there is room, or if it would become the player slot (which
-  // raises the limit back to 8): set to "You", or slot 01 left on automatic.
-  for (const r of rows) {
-    if (r.inc || !r.tpl) continue;
-    const h = cfg[r.key]?.hero;
-    const wouldBePlayer = !hasPlayer && (h === 0 || (h == null && r.num === 1 && !r.extra));
-    r.canAdd = inc.length < (wouldBePlayer ? MAX_SLOTS : limit);
-  }
   return { rows, inc, full: inc.length >= limit };
+}
+
+// Whether ticking an unticked row would really include it: run the slot logic with the tick applied
+// (it can become the player slot and raise the limit, or be pushed out by earlier rows).
+function tbCanAdd(folder, key) {
+  const cfg = TB.cfg[folder.path] || {};
+  return tbState(folder, { ...cfg, [key]: { ...cfg[key], inc: true } }).inc.some((r) => r.key === key);
 }
 
 function tbBuildName(file) {
@@ -535,6 +533,7 @@ function tbPanelHtml(folder) {
   if (!folder || !folder.files.some((f) => f.tpl)) return "";
   const team = tbTeam(folder);
   const { rows, inc, full } = team.st;
+  for (const r of rows) if (!r.inc && r.tpl) r.canAdd = tbCanAdd(folder, r.key);
   const usedBy = new Map(inc.filter((r) => r.hero > 0).map((r) => [r.hero, r]));
   const inList = TB.list.includes(folder.path);
   let cmd = "", fits = false;
