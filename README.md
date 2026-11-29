@@ -68,11 +68,12 @@ expand **GWToolbox: hero team**:
 
 - Slot 01 is you; every other slot gets a free hero of the build's profession. Pick a different
   variant (`a`/`b`, `B-05`…), hero or behaviour per slot, or untick slots (at most 8: you + 7 heroes).
+  A greyed-out checkbox means that slot doesn't fit next to the ticked ones: untick another slot first.
 - **Your heroes** (in the export dialog): untick heroes you haven't unlocked, and set the profession
   of Razah and your mercenary heroes. Slots with no free hero are left out.
 - **Add N teams that fit your heroes** (in the export dialog) adds every team in one go where each
-  slot gets one of your heroes, with at least 3 heroes and at most 8 slots. It follows the sidebar
-  filter, so type e.g. `DOA` first to add only those.
+  slot gets one of your heroes, with at least 3 heroes, builds of at least two professions and at most
+  8 slots. It follows the sidebar filter, so type e.g. `DOA` first to add only those.
 - **Add to export list**, then **GWToolbox → Update herobuilds.json…** and pick
   `Documents\GWToolboxpp\<PC name>\configs\default\herobuilds.json`. Safest with Guild Wars closed:
   GWToolbox writes its own hero list to that file whenever it saves its settings or the Hero Builds
@@ -96,9 +97,14 @@ expand **GWToolbox: hero team**:
 
 1. Go to an outpost (GWToolbox only swaps heroes there).
 2. Open **Hero Builds**: Toolbox → Hero Builds, or type `/show herobuilds`. Teams are grouped by channel.
-3. Click **Load** next to the team, or type `/heroteam <team name>` in chat (the start of the name is
-   enough). GWToolbox kicks your current heroes, adds the team's heroes with their builds and
-   behaviour, and loads your own build if the team has a player slot.
+3. Click **Load** next to the team, or type `/heroteam <team name>` in chat. GWToolbox kicks your
+   current heroes, adds the team's heroes with their builds and behaviour, and loads your own build
+   if the team has a player slot.
+
+`/heroteam` loads the first team whose name starts with what you typed. The panel's guide shows the
+exact command for each team: a few names get their first letter in the other case or a leading `!`
+so GWToolbox doesn't read them as a code, and if another team's name starts the same way the panel
+tells you to use **Load** instead.
 
 For a small team you can paste the copied `/heroteam …` command into chat instead. Your own bar only
 loads if your primary profession matches the player slot. Heroes only get skills your account has
