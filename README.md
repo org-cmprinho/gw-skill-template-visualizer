@@ -57,42 +57,51 @@ same and fetches a Python if you don't have one.
 - Green numbers are computed for the build's attribute rank (hover them for the 0...15 range).
   Skills that scale with a title track (Sunspear, Asura, Kurzick/Luxon…) show the range.
 - "Original post / notes" shows the matching section from `data/BUILD_INDEX.md`.
-- "GW Toolbox: hero team" turns the folder into a hero team for GW Toolbox (see below).
+- "GWToolbox: hero team" turns the folder into a hero team for [GWToolbox](https://www.gwtoolbox.com/) (see below).
 
-## GW Toolbox
+## GWToolbox
 
-[GW Toolbox](https://www.gwtoolbox.com) 8.34 or newer can use these templates in two windows:
+[GWToolbox](https://www.gwtoolbox.com/) 8.34 or newer can use these templates in two windows:
 
 **Hero Builds** (adds your heroes and loads every build with one click). Open a team folder and
-expand **GW Toolbox: hero team**:
+expand **GWToolbox: hero team**:
 
 - Slot 01 is you; every other slot gets a free hero of the build's profession. Pick a different
   variant (`a`/`b`, `B-05`…), hero or behaviour per slot, or untick slots (at most 8: you + 7 heroes).
 - **Your heroes** (in the export dialog): untick heroes you haven't unlocked, and set the profession
   of Razah and your mercenary heroes. Slots with no free hero are left out.
-- **Add to export list**, then **GW Toolbox → Update herobuilds.json…** and pick
+- **Add to export list**, then **GWToolbox → Update herobuilds.json…** and pick
   `Documents\GWToolboxpp\<PC name>\configs\default\herobuilds.json`. Close the Hero Builds window in
   game first: it writes the file when it closes and reads it again when it opens. Teams with the same
   name and group are replaced; everything else in the file stays. Chrome and Edge write the file in
   place; Firefox and Safari download the updated file to save over the original.
+- **Copy chat link** copies a `[TB;…]` link, the same kind GWToolbox's own Copy button makes. Paste
+  it into any chat in game: anyone with GWToolbox (you included) can click it, then **Load All**
+  loads the team in an outpost and **Add to My Builds** saves it to Hero Builds. The link format
+  leaves out PvE-only skills on heroes and skills without a profession (e.g. Signet of Capture); the
+  panel lists them, and `herobuilds.json` keeps them. The link stores skills by their position in a
+  list GWToolbox builds from the game's skill table; this app rebuilds that list from wiki data and
+  was checked against a real GWToolbox link. A few title skills (Ursan/Volfen/Raven Blessing and the
+  Asura, Ebon Vanguard and Deldrimor skills above ID 2415) are a best guess on your own bar, and the
+  panel flags them.
 - Small teams (3–4 builds) also get a **Copy /heroteam command** that loads the team once without
   touching any file. Bigger teams don't fit GW's 120-character chat box.
 
 **Loading a team in game**
 
-1. Go to an outpost (GW Toolbox only swaps heroes there).
+1. Go to an outpost (GWToolbox only swaps heroes there).
 2. Open **Hero Builds**: Toolbox → Hero Builds, or type `/show herobuilds`. Teams are grouped by channel.
 3. Click **Load** next to the team, or type `/heroteam <team name>` in chat (the start of the name is
-   enough). GW Toolbox kicks your current heroes, adds the team's heroes with their builds and
+   enough). GWToolbox kicks your current heroes, adds the team's heroes with their builds and
    behaviour, and loads your own build if the team has a player slot.
 
 For a small team you can paste the copied `/heroteam …` command into chat instead. Your own bar only
 loads if your primary profession matches the player slot. Heroes only get skills your account has
 unlocked, and Razah or mercenary heroes need the profession you set under **Your heroes**.
 
-**Builds** (send a team to party chat, load a build onto yourself). GW Toolbox imports every folder in
+**Builds** (send a team to party chat, load a build onto yourself). GWToolbox imports every folder in
 `Documents\Guild Wars\Templates\Skills\GWToolbox\Builds\` as a team build. Copy **team folders**
-(e.g. `Team DOA Double Melee`) straight into it, not the channel folders. GW Toolbox rewrites that
+(e.g. `Team DOA Double Melee`) straight into it, not the channel folders. GWToolbox rewrites that
 folder to match its list whenever it saves (a team deleted there disappears from the folder too), so
 keep the originals elsewhere.
 

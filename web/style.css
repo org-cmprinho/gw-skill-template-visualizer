@@ -155,7 +155,7 @@ h1 { margin: 0 0 12px; font-size: 22px; font-weight: 600; }
   background: var(--gold-dim); color: #fff; padding: 6px 14px; border-radius: 6px;
 }
 
-/* ---------- GW Toolbox export */
+/* ---------- GWToolbox export */
 .tb-open {
   background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px;
   display: inline-flex; align-items: center; gap: 6px;
@@ -200,6 +200,7 @@ h1 { margin: 0 0 12px; font-size: 22px; font-weight: 600; }
   padding: 2px 4px; font: inherit; font-size: 12.5px; max-width: 300px;
 }
 .tb-warn { color: #ffb74d; font-size: 12px; }
+p.tb-warn { margin: 6px 0 0; }
 .tb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 .tb-actions button, .tb-x {
   background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px;
