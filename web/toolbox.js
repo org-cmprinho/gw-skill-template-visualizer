@@ -25,7 +25,14 @@ Object.assign(T.en, {
   tbStep1: "In game, close GW Toolbox's Hero Builds window. It saves its list to herobuilds.json when it closes and reads the file again when it opens.",
   tbStep2: "Click “Update herobuilds.json” and pick this file:",
   tbPath: "Documents\\GWToolboxpp\\<PC name>\\configs\\default\\herobuilds.json",
-  tbStep3: "Open Hero Builds again. The teams are grouped by channel, and /heroteam <team name> loads one.",
+  tbStep3: "In game, go to an outpost and open Hero Builds (Toolbox → Hero Builds, or type /show herobuilds). Click Load next to a team, or type /heroteam <team name> in chat. Teams are grouped by channel.",
+  tbHowTitle: "How to load it in game",
+  tbHow1: "Install GW Toolbox 8.34 or newer and start it with Guild Wars.",
+  tbHow2: "Click “Add to export list”, then “Export…” and update your herobuilds.json. Keep the Hero Builds window closed while you do this.",
+  tbHow3: "In game, go to an outpost and open Hero Builds (Toolbox → Hero Builds, or type /show herobuilds).",
+  tbHow4: "Click Load next to the team, or type {c} in chat. GW Toolbox kicks your current heroes, adds this team's heroes with their builds and behaviour, and loads your own build if the team has a player slot.",
+  tbHowChat: "Small teams can skip the file: in an outpost, paste the copied /heroteam command into chat. It loads the team once and saves nothing.",
+  tbHowNote: "Your own bar only loads if your primary profession matches the player slot. Heroes only get skills your account has unlocked, and Razah or mercenary heroes need the profession set under “Your heroes”.",
   tbUpdate: "Update herobuilds.json…", tbDownloadNew: "Download new herobuilds.json", tbClear: "Clear list",
   tbEmpty: "No teams yet. Open a team folder and click “Add to export list”.",
   tbMergeNote: "Teams with the same name and group are replaced; everything else in the file stays. Browsers that can't write files directly (Firefox, Safari) download the updated file instead: save it over the original.",
@@ -35,6 +42,7 @@ Object.assign(T.en, {
   tbBadFile: "That isn't a herobuilds.json file.", tbBuildsN: "{n} builds", tbSkipped: "{n} slots without a hero left out",
   tbHeroesIntro: "Untick heroes you haven't unlocked. Razah and mercenary heroes have whatever profession you gave them.",
   tbRazah: "Razah's profession", tbMerc: "Mercenary {i}", tbUnused: "not used", tbClose: "Close",
+  tbFlexHeroes: "Razah and mercenary heroes: profession",
 });
 Object.assign(T.de, {
   tbOpen: "GW Toolbox", tbTitle: "GW Toolbox: Heldenteam",
@@ -50,7 +58,14 @@ Object.assign(T.de, {
   tbStep1: "Schließe im Spiel das Fenster „Hero Builds“ von GW Toolbox. Beim Schließen speichert es seine Liste in herobuilds.json, beim Öffnen liest es die Datei neu ein.",
   tbStep2: "Klicke auf „herobuilds.json aktualisieren“ und wähle diese Datei:",
   tbPath: "Dokumente\\GWToolboxpp\\<PC-Name>\\configs\\default\\herobuilds.json",
-  tbStep3: "Öffne „Hero Builds“ wieder. Die Teams sind nach Kanal gruppiert, /heroteam <Teamname> lädt eines.",
+  tbStep3: "Geh im Spiel in einen Außenposten und öffne „Hero Builds“ (Toolbox → Hero Builds oder /show herobuilds). Klicke neben einem Team auf „Load“ oder tippe /heroteam <Teamname> in den Chat. Die Teams sind nach Kanal gruppiert.",
+  tbHowTitle: "So lädst du es im Spiel",
+  tbHow1: "Installiere GW Toolbox ab Version 8.34 und starte es mit Guild Wars.",
+  tbHow2: "Klicke „Zur Exportliste hinzufügen“, dann „Exportieren…“ und aktualisiere deine herobuilds.json. Lass das Fenster „Hero Builds“ dabei geschlossen.",
+  tbHow3: "Geh im Spiel in einen Außenposten und öffne „Hero Builds“ (Toolbox → Hero Builds oder /show herobuilds).",
+  tbHow4: "Klicke neben dem Team auf „Load“ oder tippe {c} in den Chat. GW Toolbox entlässt deine Helden, fügt die Helden dieses Teams mit ihren Builds und ihrem Verhalten hinzu und lädt deinen eigenen Build, wenn das Team einen Spieler-Slot hat.",
+  tbHowChat: "Kleine Teams gehen auch ohne Datei: füge den kopierten /heroteam-Befehl in einem Außenposten in den Chat ein. Er lädt das Team einmal und speichert nichts.",
+  tbHowNote: "Deine eigene Leiste lädt nur, wenn dein Hauptberuf zum Spieler-Slot passt. Helden bekommen nur Fertigkeiten, die dein Account freigeschaltet hat, und Razah oder Söldnerhelden brauchen den Beruf aus „Deine Helden“.",
   tbUpdate: "herobuilds.json aktualisieren…", tbDownloadNew: "Neue herobuilds.json herunterladen", tbClear: "Liste leeren",
   tbEmpty: "Noch keine Teams. Öffne einen Team-Ordner und klicke „Zur Exportliste hinzufügen“.",
   tbMergeNote: "Teams mit gleichem Namen und gleicher Gruppe werden ersetzt, alles andere in der Datei bleibt. Browser, die Dateien nicht direkt schreiben können (Firefox, Safari), laden stattdessen die aktualisierte Datei herunter: speichere sie über das Original.",
@@ -60,6 +75,7 @@ Object.assign(T.de, {
   tbBadFile: "Das ist keine herobuilds.json-Datei.", tbBuildsN: "{n} Builds", tbSkipped: "{n} Slots ohne Held weggelassen",
   tbHeroesIntro: "Entferne den Haken bei Helden, die du nicht freigeschaltet hast. Razah und Söldnerhelden haben den Beruf, den du ihnen gegeben hast.",
   tbRazah: "Razahs Beruf", tbMerc: "Söldner {i}", tbUnused: "nicht genutzt", tbClose: "Schließen",
+  tbFlexHeroes: "Razah und Söldnerhelden: Beruf",
 });
 const fmt = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k] ?? "");
 
@@ -94,6 +110,7 @@ const TB = {
   heroes: loadJson("toolbox.heroes", {}, isObj),     // {razah: prof, mercs: [prof ×8], missing: [hero id]}
   open: load("toolbox.open", "0") === "1",
   heroesOpen: false,
+  helpOpen: false,
 };
 function saveTb() {
   save("toolbox.cfg", JSON.stringify(TB.cfg));
@@ -305,10 +322,11 @@ function tbPanelHtml(folder) {
   const full = inc.length >= MAX_SLOTS;
   const usedBy = new Map(inc.filter((r) => r.hero > 0).map((r) => [r.hero, r]));
   const inList = TB.list.includes(folder.path);
-  let cmd = "";
+  let cmd = "", fits = false;
   if (team.rows.length) {
     const line = "/heroteam " + partyCode(team.rows.map((r) => ({ hero: r.hero, tpl: r.tpl })));
-    cmd = line.length <= CHAT_MAX
+    fits = line.length <= CHAT_MAX;
+    cmd = fits
       ? `<button type="button" data-copy="${esc(line)}">${esc(t("tbCmd"))}</button>
          <span class="tb-note">${esc(t("tbCmdHelp"))}</span>`
       : `<span class="tb-note">${esc(fmt(t("tbCmdLong"), { n: line.length }))}</span>`;
@@ -318,6 +336,7 @@ function tbPanelHtml(folder) {
     <summary>${esc(t("tbTitle"))}${inList ? `<span class="tb-ok">✓ ${esc(t("tbInList"))}</span>` : ""}</summary>
     <div class="tb-body">
       <p class="tb-note">${esc(t("tbIntro"))} <button type="button" class="linkish" data-tbact="heroes">${esc(t("tbYourHeroes"))}</button></p>
+      ${tbHowHtml(team.name, fits)}
       <div class="tb-scroll"><table class="tb-table">
         <thead><tr><th></th><th>${esc(t("tbSlot"))}</th><th>${esc(t("tbBuild"))}</th><th>${esc(t("tbHero"))} · ${esc(t("tbBehavior"))}</th></tr></thead>
         <tbody>${rows.map((r) => tbRowHtml(r, full, usedBy)).join("")}</tbody>
@@ -329,6 +348,23 @@ function tbPanelHtml(folder) {
       </div>
       <div class="tb-actions">${cmd}</div>
     </div>
+  </details>`;
+}
+
+// Short in-game guide; `name` is the team as GW Toolbox will list it, `chat` whether the
+// /heroteam party-code button is offered for this team.
+function tbHowHtml(name, chat) {
+  const step4 = esc(t("tbHow4")).replace("{c}", `<code>/heroteam ${esc(name)}</code>`);
+  return `<details class="tb-help"${TB.helpOpen ? " open" : ""}>
+    <summary>${esc(t("tbHowTitle"))}</summary>
+    <ol>
+      <li>${esc(t("tbHow1")).replace("GW Toolbox", '<a href="https://www.gwtoolbox.com" target="_blank" rel="noopener">GW Toolbox</a>')}</li>
+      <li>${esc(t("tbHow2"))}</li>
+      <li>${esc(t("tbHow3"))}</li>
+      <li>${step4}</li>
+    </ol>
+    ${chat ? `<p class="tb-note">${esc(t("tbHowChat"))}</p>` : ""}
+    <p class="tb-note">${esc(t("tbHowNote"))}</p>
   </details>`;
 }
 
@@ -393,22 +429,25 @@ function tbProfOptions(sel, allowNone) {
 }
 
 function tbHeroesHtml() {
+  // One column per profession (icon + name, then its heroes), then Razah and the mercenaries.
   const profs = [];
   for (let p = 1; p <= 10; p++) {
     const hs = HEROES.filter((h) => h.prof === p).map((h) =>
-      `<label><input type="checkbox" data-tbhero="${h.id}"${heroOwned(h.id) ? " checked" : ""}> ${esc(h.name)}</label>`).join("");
-    profs.push(`<div class="tb-prof"><span class="profs">${profHtml(p)}</span>${hs}</div>`);
+      `<label><input type="checkbox" data-tbhero="${h.id}"${heroOwned(h.id) ? " checked" : ""}><span>${esc(h.name)}</span></label>`).join("");
+    profs.push(`<div class="tb-prof" role="group" aria-label="${esc(profName(p))}">
+      <div class="tb-prof-head">${profHtml(p)}<span>${esc(profName(p))}</span></div>${hs}</div>`);
   }
-  const mercs = [0, 1, 2, 3, 4, 5, 6, 7].map((i) =>
-    `<label>${esc(fmt(t("tbMerc"), { i: i + 1 }))} <select data-tbmerc="${i}">${tbProfOptions(TB.heroes.mercs?.[i] ?? 0, true)}</select></label>`).join("");
+  const flex = [`<label><span>Razah</span><select data-tbrazah aria-label="${esc(t("tbRazah"))}">${tbProfOptions(TB.heroes.razah ?? 5, true)}</select></label>`];
+  for (let i = 0; i < 8; i++) {
+    const name = fmt(t("tbMerc"), { i: i + 1 });
+    flex.push(`<label><span>${esc(name)}</span><select data-tbmerc="${i}" aria-label="${esc(name)}">${tbProfOptions(TB.heroes.mercs?.[i] ?? 0, true)}</select></label>`);
+  }
   return `<details class="tb-heroes"${TB.heroesOpen ? " open" : ""}>
     <summary>${esc(t("tbYourHeroes"))}</summary>
     <p class="tb-note">${esc(t("tbHeroesIntro"))}</p>
     <div class="tb-hero-grid">${profs.join("")}</div>
-    <div class="tb-flex">
-      <label>${esc(t("tbRazah"))} <select data-tbrazah>${tbProfOptions(TB.heroes.razah ?? 5, true)}</select></label>
-      ${mercs}
-    </div>
+    <div class="tb-prof-head tb-flex-head"><span>${esc(t("tbFlexHeroes"))}</span></div>
+    <div class="tb-flex">${flex.join("")}</div>
   </details>`;
 }
 
@@ -433,6 +472,7 @@ function tbRenderDialog(status) {
       <li>${esc(t("tbStep2"))} <code>${esc(t("tbPath"))}</code></li>
       <li>${esc(t("tbStep3"))}</li>
     </ol>
+    <p class="tb-note">${esc(t("tbHowNote"))}</p>
     <div class="tb-list">${items}</div>
     <div class="tb-actions">
       <button type="button" class="primary" data-tbdlg="update"${off}>${esc(t("tbUpdate"))}</button>
@@ -555,6 +595,7 @@ function tbInit() {
   main.addEventListener("change", tbOnPanelChange);
   main.addEventListener("click", tbOnPanelClick);
   main.addEventListener("toggle", (e) => {
+    if (e.target.matches?.("details.tb-help")) TB.helpOpen = e.target.open;  // kept across re-renders
     if (!e.target.matches?.("details.tb")) return;
     TB.open = e.target.open;
     save("toolbox.open", TB.open ? "1" : "0");

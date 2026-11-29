@@ -75,9 +75,20 @@ expand **GW Toolbox: hero team**:
   game first: it writes the file when it closes and reads it again when it opens. Teams with the same
   name and group are replaced; everything else in the file stays. Chrome and Edge write the file in
   place; Firefox and Safari download the updated file to save over the original.
-- Teams are grouped by channel; `/heroteam <team name>` loads one from chat.
-- Small teams (3–4 builds) also get a **Copy /heroteam command** that loads the team without
+- Small teams (3–4 builds) also get a **Copy /heroteam command** that loads the team once without
   touching any file. Bigger teams don't fit GW's 120-character chat box.
+
+**Loading a team in game**
+
+1. Go to an outpost (GW Toolbox only swaps heroes there).
+2. Open **Hero Builds**: Toolbox → Hero Builds, or type `/show herobuilds`. Teams are grouped by channel.
+3. Click **Load** next to the team, or type `/heroteam <team name>` in chat (the start of the name is
+   enough). GW Toolbox kicks your current heroes, adds the team's heroes with their builds and
+   behaviour, and loads your own build if the team has a player slot.
+
+For a small team you can paste the copied `/heroteam …` command into chat instead. Your own bar only
+loads if your primary profession matches the player slot. Heroes only get skills your account has
+unlocked, and Razah or mercenary heroes need the profession you set under **Your heroes**.
 
 **Builds** (send a team to party chat, load a build onto yourself). GW Toolbox imports every folder in
 `Documents\Guild Wars\Templates\Skills\GWToolbox\Builds\` as a team build. Copy **team folders**
