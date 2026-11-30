@@ -43,6 +43,8 @@ python3 app.py --data "/path/to/Guild Wars/Templates/Skills"   # any template fo
 ```
 
 Python 3 only, no packages needed. The template tree is read live, so new `.txt` files show up on reload.
+With [uv](https://docs.astral.sh/uv/) (e.g. `winget install astral-sh.uv`), `uv run app.py` works the
+same and fetches a Python if you don't have one.
 
 **In the UI**
 - Sidebar: channels → builds. `↑`/`↓` or `j`/`k` steps through builds, `/` focuses the filter.
@@ -55,6 +57,68 @@ Python 3 only, no packages needed. The template tree is read live, so new `.txt`
 - Green numbers are computed for the build's attribute rank (hover them for the 0...15 range).
   Skills that scale with a title track (Sunspear, Asura, Kurzick/Luxon…) show the range.
 - "Original post / notes" shows the matching section from `data/BUILD_INDEX.md`.
+- "GWToolbox: hero team" turns the folder into a hero team for [GWToolbox](https://www.gwtoolbox.com/) (see below).
+
+## GWToolbox
+
+[GWToolbox](https://www.gwtoolbox.com/) 8.34 or newer can use these templates in two windows:
+
+**Hero Builds** (adds your heroes and loads every build with one click). Open a team folder and
+expand **GWToolbox: hero team**:
+
+- Slot 01 is you; every other slot gets a free hero of the build's profession. Pick a different
+  variant (`a`/`b`, `B-05`…), hero or behaviour per slot, or untick slots (at most 8: you + 7 heroes).
+  A greyed-out checkbox means that slot doesn't fit next to the ticked ones: untick another slot first.
+- **Your heroes** (in the export dialog): untick heroes you haven't unlocked, and set the profession
+  of Razah and your mercenary heroes. Slots with no free hero are left out.
+- **Add N teams that fit your heroes** (in the export dialog) adds every team in one go where each
+  slot gets one of your heroes, with at least 3 heroes, builds of at least two professions and at most
+  8 slots. It follows the sidebar filter, so type e.g. `DOA` first to add only those.
+- **Add to export list**, then **GWToolbox → Update herobuilds.json…** and pick
+  `Documents\GWToolboxpp\<PC name>\configs\default\herobuilds.json`. Safest with Guild Wars closed:
+  GWToolbox writes its own hero list to that file whenever it saves its settings or the Hero Builds
+  window closes, which would undo the update. If the game keeps running, keep Hero Builds closed and
+  open it right after updating (opening it reads the file). Teams with the same name and group are
+  replaced; everything else in the file stays. Chrome and Edge write the file in place; Firefox and
+  Safari download the updated file to save over the original. **Download new herobuilds.json** makes
+  a file with only the listed teams: saved over the original, it replaces all your saved hero teams.
+- The export list, slot choices and **Your heroes** are kept in this browser, separately for the local
+  app and the GitHub Pages site.
+- **Copy chat link** copies a `[TB;…]` link, the same kind GWToolbox's own Copy button makes (shown
+  when the link fits GW's 120-character chat box, which every team in `data/` does). Paste
+  it into any chat in game: anyone with GWToolbox (you included) can click it, then **Load All**
+  loads the team in an outpost and **Add to My Builds** saves it to Hero Builds. The link format
+  leaves out PvE-only skills on heroes and skills without a profession (e.g. Signet of Capture); the
+  panel lists them, and `herobuilds.json` keeps them. The link stores skills by their position in a
+  list GWToolbox builds from the game's skill table; this app rebuilds that list from wiki data and
+  was checked against a real GWToolbox link. A few title skills (Ursan/Volfen/Raven Blessing and the
+  Asura, Ebon Vanguard and Deldrimor skills above ID 2415) are a best guess on your own bar, and the
+  panel flags them.
+- Small teams (3–4 builds) also get a **Copy /heroteam command** that loads the team once without
+  touching any file. Bigger teams don't fit GW's 120-character chat box.
+
+**Loading a team in game**
+
+1. Go to an outpost (GWToolbox only swaps heroes there).
+2. Open **Hero Builds**: Toolbox → Hero Builds, or type `/show herobuilds`. Teams are grouped by channel.
+3. Click **Load** next to the team, or type `/heroteam <team name>` in chat. GWToolbox kicks your
+   current heroes, adds the team's heroes with their builds and behaviour, and loads your own build
+   if the team has a player slot.
+
+`/heroteam` loads the first team whose name starts with what you typed. The panel's guide shows the
+exact command for each team: a few names get their first letter in the other case or a leading `!`
+so GWToolbox doesn't read them as a code, and if another team's name starts the same way the panel
+tells you to use **Load** instead.
+
+For a small team you can paste the copied `/heroteam …` command into chat instead. Your own bar only
+loads if your primary profession matches the player slot. Heroes only get skills your account has
+unlocked, and Razah or mercenary heroes need the profession you set under **Your heroes**.
+
+**Builds** (send a team to party chat, load a build onto yourself). GWToolbox imports every folder in
+`Documents\Guild Wars\Templates\Skills\GWToolbox\Builds\` as a team build. Copy **team folders**
+(e.g. `Team DOA Double Melee`) straight into it, not the channel folders. GWToolbox rewrites that
+folder to match its list whenever it saves (a team deleted there disappears from the folder too), so
+keep the originals elsewhere.
 
 ## GitHub Pages
 
