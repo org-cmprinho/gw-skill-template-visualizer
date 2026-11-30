@@ -251,7 +251,8 @@ function tbBuildName(file) {
 
 // The team name is the folder name with runs of spaces collapsed: /heroteam rebuilds the typed name from
 // single-space-separated words, so "A  B" could never be typed.
-const tbLeaf = (path) => path.split("/").pop().replace(/\s+/g, " ").trim();
+const tbSpaces = (s) => String(s ?? "").replace(/\s+/g, " ").trim();
+const tbLeaf = (path) => tbSpaces(path.split("/").pop());
 
 function tbTeam(folder) {
   const st = tbState(folder);
@@ -486,7 +487,8 @@ function tbMerge(file, teams) {
   let maxOrder = Math.max(-1, ...file.groups.map((g) => +g?.sort_order || 0));
   for (const team of teams) {
     const entry = { name: team.name, ui_id: "", mode: 0, group: team.group, builds: team.builds };
-    const i = file.teambuilds.findIndex((tb) => tb?.name === team.name && (tb.group || "") === team.group);
+    // Names are compared with runs of spaces collapsed, so a team exported before that change is replaced.
+    const i = file.teambuilds.findIndex((tb) => tb && tbSpaces(tb.name) === team.name && (tb.group || "") === team.group);
     if (i >= 0) {
       entry.ui_id = file.teambuilds[i].ui_id || String(++maxId);
       entry.mode = file.teambuilds[i].mode ?? 0;
@@ -793,7 +795,8 @@ function tbOpenDialog() {
   const dlg = $("#tb-dialog");
   if (!dlg.open) dlg.showModal();
   tbRenderDialog("");
-  if (!dlg.contains(document.activeElement)) $('[data-tbdlg="close"]', dlg)?.focus();
+  const a = document.activeElement;           // the empty dialog itself on first open, or a removed element
+  if (a === dlg || !dlg.contains(a)) $('[data-tbdlg="close"]', dlg)?.focus();
 }
 
 function tbDownload(text) {
@@ -929,7 +932,7 @@ function tbInit() {
   $("#lang-toggle").addEventListener("click", () => { tbUpdateBadge(); tbRenderDialog(); });
   // Another tab changed the export list, heroes or slots: pick that up instead of overwriting it later.
   window.addEventListener("storage", (e) => {
-    if (e.key !== null && !e.key.startsWith("gwtv.toolbox.")) return;
+    if (e.key !== null && !/^gwtv\.toolbox\.(cfg|list|heroes)$/.test(e.key)) return;   // not "open": that's per tab
     tbLoadStored();
     tbUpdateBadge(); tbRefreshPanel(); tbRenderDialog();
   });
