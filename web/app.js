@@ -200,10 +200,12 @@ function renderMain() {
   }
   if (!folder) { main.innerHTML = `<p class="empty">${t("pick")}</p>`; return; }
   const parts = folder.path.split("/");
+  const pasted = S.current.startsWith("decode:");
   main.innerHTML = `
     <div class="crumbs">${esc(parts.slice(0, -1).join(" / "))}</div>
     <h1>${esc(parts[parts.length - 1])}</h1>
     ${folder.note ? `<details class="note"><summary>${t("notes")}</summary><pre>${linkify(esc(folder.note))}</pre></details>` : ""}
+    ${pasted ? "" : tbPanelHtml(folder)}
     <div class="cards">${folder.files.map(cardHtml).join("")}</div>`;
   main._folder = folder;
   main.scrollTop = 0;
@@ -352,7 +354,7 @@ async function init() {
     if (e.target.closest(".bar .slot")) $("#tooltip").hidden = true;
   });
   document.addEventListener("keydown", (e) => {
-    if (e.target.matches("input, textarea") || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.matches("input, textarea, select") || e.ctrlKey || e.metaKey || e.altKey || $("#tb-dialog").open) return;
     const dir = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1 }[e.key];
     if (e.key === "/") { e.preventDefault(); $("#search").focus(); return; }
     if (!dir) return;
@@ -362,8 +364,10 @@ async function init() {
     const i = list.indexOf(S.current);
     select(list[i < 0 ? 0 : Math.min(list.length - 1, Math.max(0, i + dir))]);
   });
+  tbInit();
 }
 
-init().catch((err) => {
+// toolbox.js loads after this file and adds to T, so start once both have run.
+document.addEventListener("DOMContentLoaded", () => init().catch((err) => {
   $("#main").innerHTML = `<p class="error">Failed to load: ${esc(err.message)}</p>`;
-});
+}));
