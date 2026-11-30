@@ -54,6 +54,7 @@ Object.assign(T.en, {
   tbBulkNone: "No team fits your heroes", tbBulkAdded: "Added {n} teams to the list.",
   tbBulkHelp: "A team fits when every slot gets one of your heroes (see “Your heroes” below), with at least 3 heroes, builds of at least two professions and at most 8 slots.",
   tbBulkFilter: "Only teams matching the sidebar filter “{q}”.",
+  tbListN: "export list: {n}",
 });
 Object.assign(T.de, {
   tbOpen: "GWToolbox", tbTitle: "GWToolbox: Heldenteam",
@@ -98,6 +99,7 @@ Object.assign(T.de, {
   tbBulkNone: "Kein Team passt zu deinen Helden", tbBulkAdded: "{n} Teams zur Liste hinzugefügt.",
   tbBulkHelp: "Ein Team passt, wenn jeder Slot einen deiner Helden bekommt (siehe „Deine Helden“ unten), mit mindestens 3 Helden, Builds aus mindestens zwei Berufen und höchstens 8 Slots.",
   tbBulkFilter: "Nur Teams, die zum Filter „{q}“ in der Seitenleiste passen.",
+  tbListN: "Exportliste: {n}",
 });
 const fmt = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k] ?? "");
 
@@ -122,22 +124,47 @@ const HEROES = [
 const HERO = Object.fromEntries(HEROES.map((h) => [h.id, h]));
 const isMerc = (id) => id >= MERC1 && id < MERC1 + 8;
 
-function loadJson(k, d, ok) {
-  try { const v = JSON.parse(load(k, "")); return ok(v) ? v : d; } catch { return d; }
-}
 const isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+const isProf = (v) => Number.isInteger(v) && v >= 0 && v <= 10;
+function loadJson(k) {
+  try { return JSON.parse(load(k, "")); } catch { return undefined; }
+}
+// Stored settings are checked one level deeper than their type, so a hand-edited or older value can't
+// break rendering: cfg is folder path → {rowKey: {inc, opt, hero, beh}}, heroes is
+// {razah: prof, mercs: [prof ×8], missing: [hero id]}, list holds folder paths.
+function tbCleanCfg(v) {
+  const out = {};
+  for (const [path, rows] of Object.entries(isObj(v) ? v : {})) {
+    if (!isObj(rows)) continue;
+    const kept = Object.fromEntries(Object.entries(rows).filter(([, c]) => isObj(c)));
+    if (Object.keys(kept).length) out[path] = kept;
+  }
+  return out;
+}
+function tbCleanHeroes(v) {
+  const out = {};
+  if (!isObj(v)) return out;
+  if (isProf(v.razah)) out.razah = v.razah;
+  if (Array.isArray(v.mercs)) out.mercs = Array.from({ length: 8 }, (_, i) => (isProf(v.mercs[i]) ? v.mercs[i] : 0));
+  if (Array.isArray(v.missing)) out.missing = v.missing.filter(Number.isInteger);
+  return out;
+}
 const TB = {
-  cfg: loadJson("toolbox.cfg", {}, isObj),          // folder path → {rowKey: {inc, opt, hero, beh}}
-  list: loadJson("toolbox.list", [], Array.isArray), // folder paths in the export list
-  heroes: loadJson("toolbox.heroes", {}, isObj),     // {razah: prof, mercs: [prof ×8], missing: [hero id]}
+  cfg: {}, list: [], heroes: {},
   open: load("toolbox.open", "0") === "1",
   heroesOpen: false,
   helpOpen: false,
 };
-function saveTb() {
-  save("toolbox.cfg", JSON.stringify(TB.cfg));
-  save("toolbox.list", JSON.stringify(TB.list));
-  save("toolbox.heroes", JSON.stringify(TB.heroes));
+function tbLoadStored() {
+  TB.cfg = tbCleanCfg(loadJson("toolbox.cfg"));
+  const list = loadJson("toolbox.list");
+  TB.list = Array.isArray(list) ? list.filter((p) => typeof p === "string") : [];
+  TB.heroes = tbCleanHeroes(loadJson("toolbox.heroes"));
+}
+tbLoadStored();
+// Writes only the parts that changed, so another tab's export list or heroes aren't overwritten.
+function saveTb(...keys) {
+  for (const k of keys) save("toolbox." + k, JSON.stringify(TB[k]));
 }
 
 function heroProf(id) {
@@ -171,7 +198,7 @@ function tbState(folder, cfg = TB.cfg[folder.path] || {}) {
     const c = cfg[r.key] || {};
     r.opt = Math.min(Math.max(0, c.opt | 0), r.files.length - 1);
     r.file = r.files[r.opt];
-    r.tpl = r.file.tpl;
+    r.tpl = r.file.tpl?.primary ? r.file.tpl : null;   // GWToolbox rejects a build without primary profession
     r.beh = [0, 1, 2].includes(c.beh) ? c.beh : GUARD;
     const def = !r.extra && !!r.tpl && defaults < MAX_SLOTS;   // first 8 regular slots
     if (def) defaults++;
@@ -193,7 +220,7 @@ function tbState(folder, cfg = TB.cfg[folder.path] || {}) {
   }
   for (const r of inc) {                    // the rest: first free hero of the build's profession
     if (r.hero !== undefined) continue;
-    const h = HEROES.find((x) => heroProf(x.id) === r.tpl.primary && heroOwned(x.id) && !used.has(x.id));
+    const h = HEROES.find((x) => heroProf(x.id) > 0 && heroProf(x.id) === r.tpl.primary && heroOwned(x.id) && !used.has(x.id));
     r.hero = h ? h.id : null;
     if (h) used.add(h.id);
   }
@@ -222,13 +249,17 @@ function tbBuildName(file) {
   return (elite ? `${file.name} · ${elite.name}` : file.name).slice(0, 120);
 }
 
+// The team name is the folder name with runs of spaces collapsed: /heroteam rebuilds the typed name from
+// single-space-separated words, so "A  B" could never be typed.
+const tbLeaf = (path) => path.split("/").pop().replace(/\s+/g, " ").trim();
+
 function tbTeam(folder) {
   const st = tbState(folder);
   const parts = folder.path.split("/");
   const rows = st.inc.filter((r) => r.hero != null);
   return {
     path: folder.path,
-    name: parts[parts.length - 1],
+    name: tbLeaf(folder.path),
     group: parts.length > 1 ? parts[parts.length - 2] : "",
     rows,
     st,
@@ -289,7 +320,8 @@ const TB_EQUIPPABLE = [
   0x00000000, 0x00000000, 0xFFFFFFDC, 0x00000007, 0x0FFFFFF0, 0x00000000, 0xFF800000, 0x0000007F, 0xFFFFFC00, 0x70000007,
 ];
 // - the PvE-only profession skills (Time Ward … Heroic Refrain, Soul Ignition): PvE without a title
-//   track, so they skip the equippable check and sort in with their profession;
+//   track, so they skip the equippable check and sort in with their profession (the wiki lists Soul
+//   Ignition as PvE-only, although its description doesn't say so);
 const TB_PVE_PROF = new Set([3422, 3423, 3424, 3425, 3426, 3427, 3428, 3429, 3430, 3431, 3446]);
 // - title-track skills that have no wiki page: the Norn forms (Ursan/Volfen/Raven skills) and the two
 //   "Blood Washes Blood" Ursan variants, plus two more above ID 2415 that only the game knows, counted at
@@ -428,15 +460,18 @@ function tbCmdName(name) {
 // a name that is the start of another team's name (or the same name in another channel) is ambiguous.
 const tbNameKey = (s) => s.replace(/[!-\/:-@\[-`{-~]/g, "").replace(/[A-Z]/g, (c) => c.toLowerCase());
 function tbNameAmbiguous(folder) {
-  const own = tbNameKey(folder.path.split("/").pop());
-  return S.folders.some((f) => f !== folder && tbNameKey(f.path.split("/").pop()).startsWith(own));
+  const own = tbNameKey(tbLeaf(folder.path));
+  return S.folders.some((f) => f !== folder && tbNameKey(tbLeaf(f.path)).startsWith(own));
 }
 
 /* ===================================================================== herobuilds.json */
 function tbParse(text) {
   let file;
   try { file = JSON.parse(String(text).replace(/^﻿/, "")); } catch { file = null; }
-  if (!isObj(file) || ("teambuilds" in file && !Array.isArray(file.teambuilds))) throw new Error(t("tbBadFile"));
+  // GWToolbox always writes both lists, so anything else is a different JSON file picked by mistake.
+  if (!isObj(file) || !Array.isArray(file.teambuilds) || ("groups" in file && !Array.isArray(file.groups))) {
+    throw new Error(t("tbBadFile"));
+  }
   return file;
 }
 
@@ -494,7 +529,7 @@ function tbHeroOptions(r, usedBy) {
   const opts = [];
   if (r.hero == null) opts.push(`<option value="" selected>${esc(t("tbNone"))}</option>`);
   opts.push(`<option value="0"${r.hero === 0 ? " selected" : ""}>${esc(t("tbPlayer"))}</option>`);
-  const list = HEROES.filter((h) => heroOwned(h.id) && heroProf(h.id) === r.tpl.primary);
+  const list = HEROES.filter((h) => heroOwned(h.id) && heroProf(h.id) > 0 && heroProf(h.id) === r.tpl.primary);
   if (r.hero > 0 && !list.includes(HERO[r.hero])) list.unshift(HERO[r.hero]);
   for (const h of list) {
     const other = usedBy.get(h.id);
@@ -618,6 +653,7 @@ function tbRefreshPanel(focus) {
 function tbUpdateBadge() {
   const n = TB.list.filter((p) => S.folders.some((f) => f.path === p)).length;
   $("#tb-count").textContent = n ? String(n) : "";
+  $("#tb-open").setAttribute("aria-label", n ? `${t("tbOpen")}, ${fmt(t("tbListN"), { n })}` : t("tbOpen"));
 }
 
 function tbOnPanelChange(e) {
@@ -642,7 +678,7 @@ function tbOnPanelChange(e) {
   }
   for (const [k, other] of Object.entries(cfg)) if (!Object.keys(other).length) delete cfg[k];
   if (!Object.keys(cfg).length) delete TB.cfg[folder.path];
-  saveTb();
+  saveTb("cfg");
   tbRefreshPanel({ row: key, field });
   tbRenderDialog();
 }
@@ -654,9 +690,14 @@ function tbOnPanelClick(e) {
   const act = b.dataset.tbact;
   if (act === "add" && !TB.list.includes(folder.path)) TB.list.push(folder.path);
   if (act === "remove") TB.list = TB.list.filter((p) => p !== folder.path);
-  if (act === "add" || act === "remove") { saveTb(); tbUpdateBadge(); tbRefreshPanel(); return; }
+  if (act === "add" || act === "remove") { saveTb("list"); tbUpdateBadge(); tbRefreshPanel(); return; }
   if (act === "heroes") TB.heroesOpen = true;
   tbOpenDialog();
+  const sec = act === "heroes" && $("#tb-dialog .tb-heroes");
+  if (sec) {                                  // the section is at the bottom of the dialog
+    sec.scrollIntoView({ block: "start" });
+    $("summary", sec)?.focus({ preventScroll: true });
+  }
 }
 
 /* ===================================================================== export dialog */
@@ -689,9 +730,25 @@ function tbHeroesHtml() {
   </details>`;
 }
 
+// The dialog is rebuilt on every change: remember which control had focus and put it back afterwards.
+const TB_FOCUS_KEYS = ["tbhero", "tbmerc", "tbrazah", "tbdlg", "tbrm"];
+function tbRestoreFocus(dlg, el, index) {
+  const key = el && TB_FOCUS_KEYS.find((k) => k in el.dataset);
+  if (!key) return;
+  let next = $(`[data-${key}="${CSS.escape(el.dataset[key])}"]`, dlg);
+  if (!next && key === "tbrm") {               // a removed team: its neighbour in the list
+    const all = dlg.querySelectorAll("[data-tbrm]");
+    next = all[Math.min(index, all.length - 1)];
+  }
+  if (!next || next.disabled) next = $('[data-tbdlg="update"]:not(:disabled)', dlg) || $('[data-tbdlg="close"]', dlg);
+  next?.focus();
+}
+
 function tbRenderDialog(status) {
   const dlg = $("#tb-dialog");
   if (!dlg.open) return;
+  const focused = dlg.contains(document.activeElement) ? document.activeElement : null;
+  const focusIndex = [...dlg.querySelectorAll("[data-tbrm]")].indexOf(focused);
   const teams = tbListTeams();
   const prev = $(".tb-status", dlg)?.innerHTML ?? "";
   const items = teams.length
@@ -706,7 +763,7 @@ function tbRenderDialog(status) {
   const q = S.filter.trim();
   const bulkLabel = fresh ? fmt(t("tbBulk"), { n: fresh }) : fitting.length ? fmt(t("tbBulkAll"), { n: fitting.length }) : t("tbBulkNone");
   dlg.innerHTML = `
-    <div class="tb-dlg-head"><h2>${tbLinkify(esc(t("tbDlgTitle")))}</h2>
+    <div class="tb-dlg-head"><h2 id="tb-dlg-title">${tbLinkify(esc(t("tbDlgTitle")))}</h2>
       <button type="button" class="tb-x" data-tbdlg="close" aria-label="${esc(t("tbClose"))}" title="${esc(t("tbClose"))}">✕</button></div>
     <ol class="tb-steps">
       <li>${esc(t("tbStep1"))}</li>
@@ -729,12 +786,14 @@ function tbRenderDialog(status) {
     <p class="tb-note">${esc(t("tbNewNote"))}</p>
     ${tbHeroesHtml()}
     <input type="file" id="tb-file" accept=".json,application/json" hidden>`;
+  tbRestoreFocus(dlg, focused, focusIndex);
 }
 
 function tbOpenDialog() {
   const dlg = $("#tb-dialog");
   if (!dlg.open) dlg.showModal();
   tbRenderDialog("");
+  if (!dlg.contains(document.activeElement)) $('[data-tbdlg="close"]', dlg)?.focus();
 }
 
 function tbDownload(text) {
@@ -765,14 +824,17 @@ async function tbUpdateFile() {
     $("#tb-file").click();                     // e.g. not allowed in this frame: fall back to a download
     return;
   }
+  let w = null;
   try {
     if ((await handle.requestPermission({ mode: "readwrite" })) !== "granted") return;
     const file = tbMerge(tbParse(await (await handle.getFile()).text()), teams);
-    const w = await handle.createWritable();
+    w = await handle.createWritable();
     await w.write(tbStringify(file));
     await w.close();
+    w = null;
     tbStatus(fmt(t("tbSaved"), { n: file.teambuilds.length, a: teams.length }));
   } catch (err) {
+    await w?.abort().catch(() => {});          // drop the unfinished copy; the original file stays as it was
     tbStatus(err.message, true);
   }
 }
@@ -789,17 +851,26 @@ async function tbOnFilePicked(input) {
   }
 }
 
+// A click on the backdrop (outside the dialog's box) closes it, but only if the press started there too:
+// selecting text inside and releasing outside also sends a click to the dialog.
+function tbOnBackdrop(e) {
+  const dlg = $("#tb-dialog");
+  if (e.target !== dlg) return false;
+  const r = dlg.getBoundingClientRect();
+  return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+}
+let tbPressOnBackdrop = false;
+
 function tbOnDialogClick(e) {
   const dlg = $("#tb-dialog");
-  if (e.target === dlg) {                                  // the backdrop, not the dialog's own padding
-    const r = dlg.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+  if (e.target === dlg) {
+    if (tbPressOnBackdrop && tbOnBackdrop(e)) dlg.close();
     return;
   }
   const rm = e.target.closest("[data-tbrm]");
   if (rm) {
     TB.list = TB.list.filter((p) => p !== rm.dataset.tbrm);
-    saveTb(); tbUpdateBadge(); tbRefreshPanel(); tbRenderDialog();
+    saveTb("list"); tbUpdateBadge(); tbRefreshPanel(); tbRenderDialog("");
     return;
   }
   const act = e.target.closest("[data-tbdlg]")?.dataset.tbdlg;
@@ -811,11 +882,11 @@ function tbOnDialogClick(e) {
     tbStatus(fmt(t("tbDownloaded"), { n: file.teambuilds.length }));
   } else if (act === "clear") {
     TB.list = [];
-    saveTb(); tbUpdateBadge(); tbRefreshPanel(); tbRenderDialog("");
+    saveTb("list"); tbUpdateBadge(); tbRefreshPanel(); tbRenderDialog("");
   } else if (act === "bulk") {
     const fresh = tbFittingTeams().map((f) => f.path).filter((p) => !TB.list.includes(p));
     TB.list.push(...fresh);
-    saveTb(); tbUpdateBadge(); tbRefreshPanel();
+    saveTb("list"); tbUpdateBadge(); tbRefreshPanel();
     tbStatus(fmt(t("tbBulkAdded"), { n: fresh.length }));
   }
 }
@@ -835,9 +906,9 @@ function tbOnDialogChange(e) {
   } else if ("tbrazah" in el.dataset) {
     TB.heroes.razah = +el.value;
   } else return;
-  saveTb();
+  saveTb("heroes");
   tbRefreshPanel();
-  tbRenderDialog();
+  tbRenderDialog("");
 }
 
 function tbInit() {
@@ -851,9 +922,16 @@ function tbInit() {
     save("toolbox.open", TB.open ? "1" : "0");
   }, true);
   $("#tb-open").addEventListener("click", tbOpenDialog);
+  dlg.addEventListener("pointerdown", (e) => { tbPressOnBackdrop = tbOnBackdrop(e); });
   dlg.addEventListener("click", tbOnDialogClick);
   dlg.addEventListener("change", tbOnDialogChange);
   dlg.addEventListener("toggle", (e) => { if (e.target.matches?.(".tb-heroes")) TB.heroesOpen = e.target.open; }, true);
-  $("#lang-toggle").addEventListener("click", () => tbRenderDialog());
+  $("#lang-toggle").addEventListener("click", () => { tbUpdateBadge(); tbRenderDialog(); });
+  // Another tab changed the export list, heroes or slots: pick that up instead of overwriting it later.
+  window.addEventListener("storage", (e) => {
+    if (e.key !== null && !e.key.startsWith("gwtv.toolbox.")) return;
+    tbLoadStored();
+    tbUpdateBadge(); tbRefreshPanel(); tbRenderDialog();
+  });
   tbUpdateBadge();
 }

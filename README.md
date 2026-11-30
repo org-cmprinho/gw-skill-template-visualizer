@@ -80,8 +80,12 @@ expand **GWToolbox: hero team**:
   window closes, which would undo the update. If the game keeps running, keep Hero Builds closed and
   open it right after updating (opening it reads the file). Teams with the same name and group are
   replaced; everything else in the file stays. Chrome and Edge write the file in place; Firefox and
-  Safari download the updated file to save over the original.
-- **Copy chat link** copies a `[TB;…]` link, the same kind GWToolbox's own Copy button makes. Paste
+  Safari download the updated file to save over the original. **Download new herobuilds.json** makes
+  a file with only the listed teams: saved over the original, it replaces all your saved hero teams.
+- The export list, slot choices and **Your heroes** are kept in this browser, separately for the local
+  app and the GitHub Pages site.
+- **Copy chat link** copies a `[TB;…]` link, the same kind GWToolbox's own Copy button makes (shown
+  when the link fits GW's 120-character chat box, which every team in `data/` does). Paste
   it into any chat in game: anyone with GWToolbox (you included) can click it, then **Load All**
   loads the team in an outpost and **Add to My Builds** saves it to Hero Builds. The link format
   leaves out PvE-only skills on heroes and skills without a profession (e.g. Signet of Capture); the
