@@ -8,7 +8,10 @@ Browse the Guild Wars skill templates in `data/` as skill bars, with icons, name
 > **Credit:** most of the templates in `data/` were copied from the **GW Teams & Builds** Discord
 > server (server ID `993478828267679864`,
 > [open in Discord](https://discord.com/channels/993478828267679864)). All credit for the builds
-> goes to their authors there.
+> goes to their authors there. The 7-hero teams in `team-7-heroes-pve/` come from the
+> [Guild Wars Wiki](https://wiki.guildwars.com/wiki/User:Nae_Lussia_Taani/team_build),
+> [PvXwiki](https://gwpvx.fandom.com/) and the [Guild Wars Legacy](https://guildwarslegacy.com/)
+> forum; each team's notes link its source and name the author where there is one.
 
 ![Team view with skill bars, attribute ranks and descriptions](docs/screenshots/overview.png)
 
