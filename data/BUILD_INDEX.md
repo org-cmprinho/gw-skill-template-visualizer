@@ -7091,20 +7091,36 @@ Variant of PvXwiki's "Team - 7 Hero Offensive Mesmerway" for any player professi
 - x1: example player bar (Assassin's Promise spiker). x2: bar for a hero a Nightfall mission requires (give it a staff).
 ```
 
-### Team 7H Mesmerway (PvX meta)
+### Team 7H Mesmerway (PvX) for melee
 
 ```
-Source: PvXwiki "Build:Team - 7 Hero Mesmerway" (metagame, rated Great), Dual Resto / Regular variant; codes as of 2026-12-04
+Source: PvXwiki "Build:Team - 7 Hero Mesmerway" (metagame, rated Great), Dual Resto / Regular variant for melee players; codes as of 2026-12-04
 https://gwpvx.fandom.com/wiki/Build:Team_-_7_Hero_Mesmerway
 
-This page replaced "Team - 7 Hero Mercenary Mesmerway" in June 2026: Ghost of Althea gives a third Mesmer hero without mercenaries (Razah can be a fourth). For general Hard Mode content and elite areas, with any player DPS build.
-The PvX codes leave the optional slots empty. Fill them in game:
-- 02-04 Domination Mesmers: Panic on the first, Energy Surge on the other two. Drain Enchantment on the first; Flesh of My Flesh (melee player) or Resurrection Chant (caster player) on the other two, with that attribute at 2.
-- 05 Minion Master: Withering Aura (melee player) or Blood of the Master (caster player).
-- 07 SoS Resto: Splinter Weapon (melee player) or Lamentation (caster player).
-- 08 ST Prot: Strength of Honor (melee player; Spawning Power 10+3, Smiting Prayers 8) or Remove Hex (caster player). Keep 12 Spawning Power so Soul Twisting has 3 charges.
+This page replaced "Team - 7 Hero Mercenary Mesmerway" in June 2026: Ghost of Althea gives a third Mesmer hero without mercenaries (Razah can be a fourth). For general Hard Mode content and elite areas, with any melee DPS build.
+PvXwiki's codes leave a few slots open; these fill them as the page says for melee players:
+- 02 Panic + Drain Enchantment; 03-04 Energy Surge + Flesh of My Flesh (Ritualist secondary, Restoration Magic 2).
+- 05 Minion Master: Withering Aura. 07 SoS Resto: Splinter Weapon.
+- 08 ST Prot: Strength of Honor (Monk secondary, Spawning Power 10+3, Smiting Prayers 8). Soul Twisting needs 12 Spawning Power for 3 charges.
+- Micro the ST Prot to keep Strength of Honor on you.
+- Player builds: with Soul Taker, swap Withering Aura (05) for Dark Aura. Bow Rangers and other ranged martial players use this team too, with another skill in place of Strength of Honor. A Panic Mesmer player swaps Panic (02) for Energy Surge.
 - Backline heroes on Guard; midline heroes on Fight (more proactive) or Guard (won't pull extra groups).
-- Melee players: micro the ST Prot to keep Strength of Honor on you.
+- Paragon players should run PvXwiki's "7 Hero Heroic Mesmerway" instead. The page also has Solo Resto and "Of the Profession" variants.
+```
+
+### Team 7H Mesmerway (PvX) for casters
+
+```
+Source: PvXwiki "Build:Team - 7 Hero Mesmerway" (metagame, rated Great), Dual Resto / Regular variant for caster players; codes as of 2026-12-04
+https://gwpvx.fandom.com/wiki/Build:Team_-_7_Hero_Mesmerway
+
+This page replaced "Team - 7 Hero Mercenary Mesmerway" in June 2026: Ghost of Althea gives a third Mesmer hero without mercenaries (Razah can be a fourth). For general Hard Mode content and elite areas, with any caster DPS build.
+PvXwiki's codes leave a few slots open; these fill them as the page says for caster players:
+- 02 Panic + Drain Enchantment; 03-04 Energy Surge + Resurrection Chant (Monk secondary, Healing Prayers 2).
+- 05 Minion Master: Blood of the Master. 07 SoS Resto: Lamentation.
+- 08 ST Prot: Remove Hex (Monk secondary). Soul Twisting needs 12 Spawning Power for 3 charges.
+- Player builds: a Signet of Spirits Ritualist swaps the SoS Resto's (07) Signet of Spirits for Spirit Light Weapon. A Panic Mesmer player swaps Panic (02) for Energy Surge.
+- Backline heroes on Guard; midline heroes on Fight (more proactive) or Guard (won't pull extra groups).
 - Paragon players should run PvXwiki's "7 Hero Heroic Mesmerway" instead. The page also has Solo Resto and "Of the Profession" variants.
 ```
 
@@ -7142,21 +7158,34 @@ https://wiki.guildwars.com/wiki/User:Nae_Lussia_Taani/team_build
 - If the player runs "Save Yourselves!", the Ineptitude Commander can take Clumsiness instead of "Stand Your Ground!".
 ```
 
-### Team 7H RoJway (PvX)
+### Team 7H RoJway (PvX) for melee
 
 ```
-Source: PvXwiki "Build:Team - 7 Hero RoJway" (rated Good); codes as of 2026-12-04
+Source: PvXwiki "Build:Team - 7 Hero RoJway" (rated Good), melee player setup; codes as of 2026-12-04
 https://gwpvx.fandom.com/wiki/Build:Team_-_7_Hero_RoJway
 PvXwiki flags it for review after the 2026-06-24 update (smiter buffs, mesmer nerfs, minion master buffs).
 
-Two Ray of Judgment smiters plus Mesmer shutdown; no mercenary heroes needed. Best for melee players; casters lose some effectiveness and should bring Ebon Battle Standard of Wisdom.
-- 04 Variable hero: a = SoS (melee player), b = Energy Surge (caster player).
-The PvX codes leave a few slots empty. Fill them in game:
-- 02 Smiter 1: Strength of Honor + Judge's Insight (melee player), or "Fall Back!" + "Stand Your Ground!" with 10 Command and 8+2 Divine Favor (caster player).
-- 05 Energy Surge: Shatter Hex + Flesh of My Flesh (melee player), or Spiritual Pain + Empathy (caster player).
-- 07 BiP: Blood Bond (melee player) or Enfeebling Blood (caster player).
+Two Ray of Judgment smiters plus Mesmer shutdown; no mercenary heroes needed. Melee players get the most out of it.
+PvXwiki's codes leave a few slots open; these fill them as the page says for melee players:
+- 02 Smiter 1: Strength of Honor + Judge's Insight. 05 Energy Surge: Shatter Hex + Flesh of My Flesh. 07 BiP: Blood Bond.
+- 04 is the page's variable hero: an SoS Ritualist for melee players.
+- Micro Smiter 1 to keep Strength of Honor on you.
 - Backline heroes on Guard, midline heroes on Fight.
-- Melee players: micro Smiter 1 to keep Strength of Honor on you.
+- Required story hero: drop Smiter 2 for a damage hero, or the ST Prot for a backline hero.
+```
+
+### Team 7H RoJway (PvX) for casters
+
+```
+Source: PvXwiki "Build:Team - 7 Hero RoJway" (rated Good), caster player setup; codes as of 2026-12-04
+https://gwpvx.fandom.com/wiki/Build:Team_-_7_Hero_RoJway
+PvXwiki flags it for review after the 2026-06-24 update (smiter buffs, mesmer nerfs, minion master buffs).
+
+Two Ray of Judgment smiters plus Mesmer shutdown; no mercenary heroes needed. Casters lose some effectiveness compared with melee players and should bring Ebon Battle Standard of Wisdom.
+PvXwiki's codes leave a few slots open; these fill them as the page says for caster players:
+- 02 Smiter 1: "Fall Back!" + "Stand Your Ground!" (10 Command, 8+2 Divine Favor). 05 Energy Surge: Spiritual Pain + Empathy. 07 BiP: Enfeebling Blood.
+- 04 is the page's variable hero: an Energy Surge Mesmer for caster players.
+- Backline heroes on Guard, midline heroes on Fight.
 - Required story hero: drop Smiter 2 for a damage hero, or the ST Prot for a backline hero.
 ```
 
