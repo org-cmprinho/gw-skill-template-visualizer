@@ -7073,3 +7073,156 @@ I use my parangon like this most of the times. It is not always the most pleasan
 OQGogym5ZUmVBVMFSB1jZhFDCEeVcWvB6uB
 (Seems i can't share pictures here. Don't know why.)
 ```
+
+## team-7-heroes-pve
+
+### Team 7H Bluey Mesmerway
+
+```
+Source: "Team for Daily Zaishen Quests" by Bluey, Guild Wars Legacy forum
+https://guildwarslegacy.com/forum/thread/8847-team-for-daily-zaishen-quests/
+
+Variant of PvXwiki's "Team - 7 Hero Offensive Mesmerway" for any player profession; works without consumables. Runs and kills fast and handles most Hard Mode content; defense is only moderate. Needs 3 Mesmer heroes.
+- 02-04 Mesmer Runners: 20/20 wand + focus or a Soul Reaping 5 staff, Prodigy's insignias, 10 Fast Casting. Disable "Fall Back!" on them and use it via hotkeys.
+- 05 Minion Master: 20/20 Death Magic staff with +20% enchantments, Bloodstained + Minion Master's insignias.
+- 06 SoS / 07 BiP healers: 20/20 Restoration wand + focus, Tormentor's insignias, 10 Soul Reaping. BiP needs 13 Blood Magic.
+- 08 ST Rit: Shaman's insignias, 16 Communing and 14 Spawning Power. No Union or Displacement, which saves Soul Twisting charges for Shelter.
+- 4-player areas: E-Surge (02), Minion Master, SoS Healer. 6-player areas: leave out BiP and ST.
+- x1: example player bar (Assassin's Promise spiker). x2: bar for a hero a Nightfall mission requires (give it a staff).
+```
+
+### Team 7H Mesmerway (PvX) for melee
+
+```
+Source: PvXwiki "Build:Team - 7 Hero Mesmerway" (metagame, rated Great), Dual Resto / Regular variant for melee players; codes as of 2026-12-04
+https://gwpvx.fandom.com/wiki/Build:Team_-_7_Hero_Mesmerway
+
+This page replaced "Team - 7 Hero Mercenary Mesmerway" in June 2026: Ghost of Althea gives a third Mesmer hero without mercenaries (Razah can be a fourth). For general Hard Mode content and elite areas, with any melee DPS build.
+PvXwiki's codes leave a few slots open; these fill them as the page says for melee players:
+- 02 Panic + Drain Enchantment; 03-04 Energy Surge + Flesh of My Flesh (Ritualist secondary, Restoration Magic 2).
+- 05 Minion Master: Withering Aura. 07 SoS Resto: Splinter Weapon.
+- 08 ST Prot: Strength of Honor (Monk secondary, Spawning Power 10+3, Smiting Prayers 8). Soul Twisting needs 12 Spawning Power for 3 charges.
+- Micro the ST Prot to keep Strength of Honor on you.
+- Player builds: with Soul Taker, swap Withering Aura (05) for Dark Aura. Bow Rangers and other ranged martial players use this team too, with another skill in place of Strength of Honor. A Panic Mesmer player swaps Panic (02) for Energy Surge.
+- Backline heroes on Guard; midline heroes on Fight (more proactive) or Guard (won't pull extra groups).
+- Paragon players should run PvXwiki's "7 Hero Heroic Mesmerway" instead. The page also has Solo Resto and "Of the Profession" variants.
+```
+
+### Team 7H Mesmerway (PvX) for casters
+
+```
+Source: PvXwiki "Build:Team - 7 Hero Mesmerway" (metagame, rated Great), Dual Resto / Regular variant for caster players; codes as of 2026-12-04
+https://gwpvx.fandom.com/wiki/Build:Team_-_7_Hero_Mesmerway
+
+This page replaced "Team - 7 Hero Mercenary Mesmerway" in June 2026: Ghost of Althea gives a third Mesmer hero without mercenaries (Razah can be a fourth). For general Hard Mode content and elite areas, with any caster DPS build.
+PvXwiki's codes leave a few slots open; these fill them as the page says for caster players:
+- 02 Panic + Drain Enchantment; 03-04 Energy Surge + Resurrection Chant (Monk secondary, Healing Prayers 2).
+- 05 Minion Master: Blood of the Master. 07 SoS Resto: Lamentation.
+- 08 ST Prot: Remove Hex (Monk secondary). Soul Twisting needs 12 Spawning Power for 3 charges.
+- Player builds: a Signet of Spirits Ritualist swaps the SoS Resto's (07) Signet of Spirits for Spirit Light Weapon. A Panic Mesmer player swaps Panic (02) for Energy Surge.
+- Backline heroes on Guard; midline heroes on Fight (more proactive) or Guard (won't pull extra groups).
+- Paragon players should run PvXwiki's "7 Hero Heroic Mesmerway" instead. The page also has Solo Resto and "Of the Profession" variants.
+```
+
+### Team 7H ZephyrWay
+
+```
+Source: Nae Lussia Taani's team builds, Guild Wars Wiki user page (not rated)
+https://wiki.guildwars.com/wiki/User:Nae_Lussia_Taani/team_build
+
+Mesmer team for any player build.
+- 04: the ER Prot is sometimes replaced by a second Ritualist (b: SoGM).
+- 08 Domi can take Wastrel's Demise instead of Wastrel's Worry.
+```
+
+### Team 7H DiscordWay 2
+
+```
+Source: Nae Lussia Taani's team builds, Guild Wars Wiki user page (not rated)
+https://wiki.guildwars.com/wiki/User:Nae_Lussia_Taani/team_build
+
+Three Discord Necromancers with SoS, SoGM, Panic and Ineptitude support.
+- The player should bring frequent hexes and conditions.
+- In 4-player areas the source runs just the three Discord Necromancers.
+- The Guild Wars Wiki marks classic Discordway as an obsolete build; Mesmer-based 7-hero teams are generally more efficient.
+```
+
+### Team 7H BiP Support Melee
+
+```
+Source: Nae Lussia Taani's team builds, Guild Wars Wiki user page (not rated)
+https://wiki.guildwars.com/wiki/User:Nae_Lussia_Taani/team_build
+
+"BiP Support" for melee players (the source also has a ranged-player version).
+- 05 SoS Smiter carries Strength of Honor: micro it onto yourself.
+- If the player runs "Save Yourselves!", the Ineptitude Commander can take Clumsiness instead of "Stand Your Ground!".
+```
+
+### Team 7H RoJway (PvX) for melee
+
+```
+Source: PvXwiki "Build:Team - 7 Hero RoJway" (rated Good), melee player setup; codes as of 2026-12-04
+https://gwpvx.fandom.com/wiki/Build:Team_-_7_Hero_RoJway
+PvXwiki flags it for review after the 2026-06-24 update (smiter buffs, mesmer nerfs, minion master buffs).
+
+Two Ray of Judgment smiters plus Mesmer shutdown; no mercenary heroes needed. Melee players get the most out of it.
+PvXwiki's codes leave a few slots open; these fill them as the page says for melee players:
+- 02 Smiter 1: Strength of Honor + Judge's Insight. 05 Energy Surge: Shatter Hex + Flesh of My Flesh. 07 BiP: Blood Bond.
+- 04 is the page's variable hero: an SoS Ritualist for melee players.
+- Micro Smiter 1 to keep Strength of Honor on you.
+- Backline heroes on Guard, midline heroes on Fight.
+- Required story hero: drop Smiter 2 for a damage hero, or the ST Prot for a backline hero.
+```
+
+### Team 7H RoJway (PvX) for casters
+
+```
+Source: PvXwiki "Build:Team - 7 Hero RoJway" (rated Good), caster player setup; codes as of 2026-12-04
+https://gwpvx.fandom.com/wiki/Build:Team_-_7_Hero_RoJway
+PvXwiki flags it for review after the 2026-06-24 update (smiter buffs, mesmer nerfs, minion master buffs).
+
+Two Ray of Judgment smiters plus Mesmer shutdown; no mercenary heroes needed. Casters lose some effectiveness compared with melee players and should bring Ebon Battle Standard of Wisdom.
+PvXwiki's codes leave a few slots open; these fill them as the page says for caster players:
+- 02 Smiter 1: "Fall Back!" + "Stand Your Ground!" (10 Command, 8+2 Divine Favor). 05 Energy Surge: Spiritual Pain + Empathy. 07 BiP: Enfeebling Blood.
+- 04 is the page's variable hero: an Energy Surge Mesmer for caster players.
+- Backline heroes on Guard, midline heroes on Fight.
+- Required story hero: drop Smiter 2 for a damage hero, or the ST Prot for a backline hero.
+```
+
+### Team 7H RacWay 2 (Paragon player)
+
+```
+Source: Nae Lussia Taani's team builds, Guild Wars Wiki user page (not rated)
+https://wiki.guildwars.com/wiki/User:Nae_Lussia_Taani/team_build
+
+For Paragon players.
+- 06: the second Ritualist can be replaced by a Necromancer (b: N/Rt SoGM).
+- 07 Orders and 08 Minion Bomber each leave one skill slot free in the source.
+```
+
+### Team 7H Petway (TaO player)
+
+```
+Source: Nae Lussia Taani's team builds, Guild Wars Wiki user page (not rated)
+https://wiki.guildwars.com/wiki/User:Nae_Lussia_Taani/team_build
+
+For a "Together as One!" Ranger player (01).
+- 05: use Pyre Fierceshot as the Martyr hero so disease doesn't spread to the human heroes.
+- Everyone uses a spear and a fortitude shield; get a Dire Racing Beetle pet for everyone.
+- Heroes can swap Enraged Lunge and Call of Haste for Heal as One and Call of Protection.
+- For more sustain, replace the Paragon Enraged (04) with another Dwayna support.
+```
+
+### Team 7H DoA HM Mesmerway (Paragon player)
+
+```
+Source: "DoA HM Heroway 53min - 7 Mezway HRSY Motigon Solo Support" by arag, Guild Wars Legacy forum (November 2026)
+https://guildwarslegacy.com/forum/thread/33436-doa-hm-heroway-53min-7-mezway-hrsy-motigon-solo-support/
+
+Domain of Anguish Hard Mode with seven Mesmer heroes (set your mercenary heroes to Mesmer) and a Heroic Refrain / "Save Yourselves!" Motivation Paragon (01) who handles healing, protection and support. Roughly 1 h per run (the author's best is 53 min); uses only the "All Heroes" flag.
+- Consumables: Cons are required; War Supplies, Apple and Corn are enough for pcons. Bring res scrolls (about 5 per run); Powerstones and a Ghastly Summoning Stone help.
+- All heroes on Fight. Disable Inspirational Speech and "Fall Back!" on the heroes and use them via hotkeys.
+- Hero staves: +5 Soul Reaping, 20% HCT, +30 Health (the Inspirational Speech hero takes +5 Energy instead). Prodigy's insignias.
+- Paragon: Centurion's insignias, +5 Soul Reaping spear, +30 Health shield.
+- A Necromancer MM can replace the 7th Mesmer: more stable, but the minions draw extra aggro.
+```
