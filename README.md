@@ -11,7 +11,7 @@ Browse the Guild Wars skill templates in `data/` as skill bars, with icons, name
 > goes to their authors there. The 7-hero teams in `team-7-heroes-pve/` come from the
 > [Guild Wars Wiki](https://wiki.guildwars.com/wiki/User:Nae_Lussia_Taani/team_build),
 > [PvXwiki](https://gwpvx.fandom.com/) and the [Guild Wars Legacy](https://guildwarslegacy.com/)
-> forum; each team's notes name its source and author.
+> forum; each team's notes link its source and name the author where there is one.
 
 ![Team view with skill bars, attribute ranks and descriptions](docs/screenshots/overview.png)
 
