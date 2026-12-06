@@ -149,9 +149,7 @@ python3 tools/check_data.py --strict # warnings fail too
 code-like strings in a file, file names that don't follow `<slot> [a/b/c] <Prim-Sec> [note]` (section
 prefixes like `B-05` and `x` extras are fine, GWToolbox export reads them).
 
-Adding, renaming or syncing builds is described in [CONTRIBUTING.md](CONTRIBUTING.md). Every folder
-rename is recorded in `data/renames.json`; the web UI reads that map to move old `#links` and saved
-GWToolbox settings, and `tools/check_data.py` checks that every entry is applied.
+Adding, renaming or syncing builds is described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## GitHub Pages
 

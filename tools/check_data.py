@@ -154,27 +154,6 @@ def check(data_dir):
         if key not in headings:
             err(f"{paths[0]}: no note heading in any .md under {data_dir.name}/")
 
-    # data/renames.json: every rename must be applied (old name gone, new name present).
-    rn = data_dir / "renames.json"
-    if rn.exists():
-        try:
-            m = json.loads(rn.read_text(encoding="utf-8"))
-        except ValueError as e:
-            err(f"renames.json: invalid JSON ({e})")
-            m = {}
-        for old, new in (m.get("channels") or {}).items():
-            if (skills_root / old).is_dir() and old != new:
-                err(f"renames.json: channel {old!r} still exists (rename it, see CONTRIBUTING.md)")
-            elif not (skills_root / new).is_dir():
-                err(f"renames.json: channel {old!r} -> {new!r}: target missing")
-        for old, new in (m.get("builds") or {}).items():
-            if old.count("/") != 1 or new.count("/") != 1:
-                err(f"renames.json: build entries must be 'channel/build': {old!r} -> {new!r}")
-            elif (skills_root / old).is_dir() and old != new:
-                err(f"renames.json: build {old!r} still exists (rename it, see CONTRIBUTING.md)")
-            elif not (skills_root / new).is_dir():
-                err(f"renames.json: build {old!r} -> {new!r}: target missing (a later rename must update this entry)")
-
     # Identical build folders (same codes in the same slots).
     sig = defaultdict(list)
     for b, files in builds.items():

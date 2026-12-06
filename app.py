@@ -70,15 +70,7 @@ def scan(data_dir):
         parts = path.split("/")
         note = notes.get(norm(parts[-2]) + "/" + norm(parts[-1])) if len(parts) >= 2 else None
         out.append({"path": path, "files": files, "note": note})
-    renames = {"channels": {}, "builds": {}}
-    rn = data_dir / "renames.json"
-    if rn.exists():
-        try:
-            raw = json.loads(rn.read_text(encoding="utf-8"))
-            renames = {k: raw.get(k) or {} for k in renames}
-        except (OSError, ValueError):
-            pass
-    return {"root": str(data_dir), "folders": out, "renames": renames}
+    return {"root": str(data_dir), "folders": out}
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):

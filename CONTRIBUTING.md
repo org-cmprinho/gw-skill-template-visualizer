@@ -7,7 +7,6 @@ data/
   Skills/<channel>/<build>/<slot> [a/b/c] <Prim-Sec> [note].txt   one template code per file
   BUILD_INDEX.md      notes: "## <channel>" / "### <build>" headings, matched to the folders
   README.md           installation, naming conventions, recommended picks
-  renames.json        old → new folder names (see "Renaming channels or builds")
 ```
 
 Channel folders mirror the *GW Teams & Builds* Discord channels and can be copied 1:1 into the game's
@@ -24,41 +23,30 @@ Channel folders mirror the *GW Teams & Builds* Discord channels and can be copie
 
 ## Renaming channels or builds
 
-Notes, README references, old `#links` and players' saved GWToolbox settings are keyed by the folder path,
-so a rename always has four parts, in one commit with no other changes:
+Notes and README references are keyed by the folder name, so a rename has three parts, in one commit with
+no other changes:
 
 1. Rename the folder with `git mv` (for a case-only rename go through a temporary name:
    `git mv a tmp && git mv tmp A`).
-2. Rename the matching `## <channel>` / `### <build>` heading in `data/BUILD_INDEX.md`. If a build moves to
-   another channel, move its whole note section under the new `## <channel>` heading.
+2. Rename the matching `## <channel>` / `### <build>` heading in `data/BUILD_INDEX.md` and the key in
+   `data/meta.json`. If a build moves to another channel, move its whole note section under the new
+   `## <channel>` heading.
 3. Update folder references in `data/README.md` and `README.md`.
-4. Add the rename to `data/renames.json`:
-   ```json
-   {
-     "channels": {"teams-doa-reg": "elite-doa-reg"},
-     "builds": {"teams-doa-reg/Long cut-off title": "elite-doa-reg/Team DoA short title"}
-   }
-   ```
-   Build entries name the old channel on the left and the channel *after* channel renames on the right.
 
-Then run `python3 tools/check_data.py`: it reports folders without a note, notes without a folder and
-map entries that aren't applied or point to a missing folder.
+Then run `python3 tools/check_data.py`: it reports folders without a note or metadata entry, and notes or
+metadata entries without a folder.
 
-Keep every entry in `renames.json` forever. The web UI reads it from `templates.json` and moves old
-`#links` and saved GWToolbox export lists and slot settings to the new path. If a folder is renamed
-again, update the right-hand side of its existing entry too.
-
-Tell players in the PR description which channels were renamed: copying new folders next to old ones
-shows both in the game's Load dialog, so they should delete the old channel folders first. GWToolbox users
-should re-export their team list.
+Renames break old `#links` to that folder and GWToolbox export lists saved in the browser, and players
+who copied the channel folders into the game end up with both names in the Load dialog. List renamed
+folders in the PR description so they can be mentioned in the release note.
 
 ## Syncing a new Discord export
 
 There's no importer yet. Manual procedure:
 
 1. Extract the new export into a scratch folder.
-2. Rename its folders with the entries in `data/renames.json`, so folder names line up with this
-   repository.
+2. Rename its folders to the names used here (compare channel by channel; old Discord names of renamed
+   folders are listed in the PR that renamed them, e.g. #9).
 3. Diff the scratch folder against `data/Skills` and `data/BUILD_INDEX.md`; take new and changed builds
    over, keep curated edits made here.
 4. Run `python3 tools/check_data.py`.
