@@ -3,6 +3,7 @@
 /* ===================================================================== state */
 const S = {
   db: null,            // resources/skills.json
+  renames: null,       // data/renames.json: {channels: {old: new}, builds: {"ch/b": "ch/b"}}
   attrByEn: {},        // "Marksmanship" -> attribute id
   folders: [],         // [{path, files:[{name, code, tpl}], note}]
   current: null,       // folder path or "decode:<code>"
@@ -297,6 +298,26 @@ function toast(msg) {
   clearTimeout(el._t); el._t = setTimeout(() => (el.hidden = true), 1400);
 }
 
+/* ===================================================================== renamed folders */
+// data/renames.json (exported in templates.json) maps old channel / build names to new ones, so old
+// #links and saved GWToolbox settings keep working after a rename. Paths may carry a prefix such as
+// "Skills/" (the folder layout below --data); only the last two segments are channel/build.
+function movedPath(path) {
+  const r = S.renames;
+  if (!r || typeof path !== "string") return path;
+  const parts = path.split("/");
+  if (parts.length < 2) return path;
+  const prefix = parts.slice(0, -2), ch = parts[parts.length - 2], build = parts[parts.length - 1];
+  let target = r.builds?.[ch + "/" + build];
+  if (!target && r.channels?.[ch]) target = r.channels[ch] + "/" + build;
+  // A build entry may sit in a channel that was renamed first ("old-ch/b" → "new-ch/b2").
+  if (!target) {
+    const oldCh = Object.keys(r.channels || {}).find((k) => r.channels[k] === ch);
+    if (oldCh) target = r.builds?.[oldCh + "/" + build];
+  }
+  return target ? [...prefix, target].join("/") : path;
+}
+
 /* ===================================================================== wiring */
 function withTpl(file) {
   try { file.tpl = decodeTemplate(file.code); } catch { file.tpl = null; }
@@ -311,8 +332,16 @@ async function init() {
   S.db = db;
   for (const [id, a] of Object.entries(db.attributes)) S.attrByEn[a.en] = +id;
   S.folders = tree.folders.map((f) => ({ ...f, files: f.files.map(withTpl) }));
+  S.renames = tree.renames || null;
 
-  const hash = decodeURIComponent(location.hash.slice(1));
+  let hash = decodeURIComponent(location.hash.slice(1));
+  if (hash && !hash.startsWith("decode:") && !S.folders.some((f) => f.path === hash)) {
+    const moved = movedPath(hash);
+    if (moved !== hash && S.folders.some((f) => f.path === moved)) {
+      hash = moved;
+      history.replaceState(null, "", "#" + encodeURIComponent(moved));
+    }
+  }
   S.current = hash && (hash.startsWith("decode:") || S.folders.some((f) => f.path === hash)) ? hash : null;
   applyChrome();
   renderTree();

@@ -149,6 +149,10 @@ python3 tools/check_data.py --strict # warnings fail too
 code-like strings in a file, file names that don't follow `<slot> [a/b/c] <Prim-Sec> [note]` (section
 prefixes like `B-05` and `x` extras are fine, GWToolbox export reads them).
 
+Adding, renaming or syncing builds is described in [CONTRIBUTING.md](CONTRIBUTING.md). Folders are
+renamed only through `data/renames.json` + `tools/apply_renames.py`, which also fixes the notes and
+README references; the web UI reads the same map to move old `#links` and saved GWToolbox settings.
+
 ## GitHub Pages
 
 `.github/workflows/pages.yml` deploys on every push to `main`: it runs `tools/check_data.py`, then

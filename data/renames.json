@@ -1,0 +1,5 @@
+{
+  "_comment": "Old -> new names below data/Skills. Applied by tools/apply_renames.py; kept forever so old links, saved GWToolbox lists and future Discord imports can be mapped. channels: old channel folder -> new; builds: 'old-channel/old-build' -> 'new-channel/new-build'. See issue #6.",
+  "channels": {},
+  "builds": {}
+}
