@@ -9,6 +9,7 @@ const S = {
   lang: load("lang", "en"),
   view: load("view", "full"),
   filter: "",
+  facets: loadFacets(),   // sidebar filters on data/meta.json: {kind, player, content, noNeeds}
 };
 
 const T = {
@@ -16,17 +17,35 @@ const T = {
         copied: "Code copied", notes: "Original post / notes", noAttr: "No attributes",
         invalid: "Not a valid skill template", unknown: "Unknown skill", empty: "No templates match.",
         pasted: "Pasted template", elite: "Elite", otherWiki: "DE", search: "Filter builds or skills…",
-        paste: "Paste a template code…", pick: "Pick a build on the left (↑/↓ or j/k to step through)." },
+        paste: "Paste a template code…", pick: "Pick a build on the left (↑/↓ or j/k to step through).",
+        fKind: "Type", fPlayer: "Player", fContent: "Content", fNoNeeds: "No mercenaries / Zei Ri / consumables",
+        fAll: "All", fReset: "Reset", source: "Source", by: "by", needs: "Needs",
+        kind: { team: "Hero teams", elite: "Elite areas", player: "Player builds", "hero-builds": "Hero bars" },
+        playerX: { any: "Any build", melee: "Melee", caster: "Caster" },
+        content: { "general-hm": "General HM", nm: "Normal mode / new character", woc: "Winds of Change", doa: "Domain of Anguish",
+                   uw: "Underworld", fow: "Fissure of Woe", urgoz: "Urgoz's Warren", deep: "The Deep", soo: "Shards of Orr", vanquish: "Vanquishing" },
+        need: { mercenaries: "Mercenary heroes", "zei-ri": "Zei Ri", razah: "Razah", pets: "Pets", consumables: "Consumables" } },
   de: { decode: "Zeigen", viewFull: "Voll", viewConcise: "Kurz", viewBars: "Leisten", copy: "Kopieren",
         copied: "Code kopiert", notes: "Originalbeitrag / Notizen", noAttr: "Keine Attribute",
         invalid: "Keine gültige Fertigkeitenvorlage", unknown: "Unbekannte Fertigkeit", empty: "Keine Treffer.",
         pasted: "Eingefügte Vorlage", elite: "Elite", otherWiki: "EN", search: "Builds oder Fertigkeiten filtern…",
-        paste: "Vorlagen-Code einfügen…", pick: "Links einen Build wählen (↑/↓ oder j/k zum Durchblättern)." },
+        paste: "Vorlagen-Code einfügen…", pick: "Links einen Build wählen (↑/↓ oder j/k zum Durchblättern).",
+        fKind: "Art", fPlayer: "Spieler", fContent: "Inhalt", fNoNeeds: "Ohne Söldner / Zei Ri / Verbrauchsgegenstände",
+        fAll: "Alle", fReset: "Zurücksetzen", source: "Quelle", by: "von", needs: "Benötigt",
+        kind: { team: "Heldenteams", elite: "Elitegebiete", player: "Spieler-Builds", "hero-builds": "Helden-Leisten" },
+        playerX: { any: "Beliebiger Build", melee: "Nahkampf", caster: "Zauberwirker" },
+        content: { "general-hm": "Allgemein HM", nm: "Normaler Modus / neuer Charakter", woc: "Winds of Change", doa: "Domäne der Pein",
+                   uw: "Unterwelt", fow: "Riss des Leids", urgoz: "Urgoz' Bau", deep: "Die Tiefe", soo: "Splitter von Orr", vanquish: "Bezwingen" },
+        need: { mercenaries: "Söldnerhelden", "zei-ri": "Zei Ri", razah: "Razah", pets: "Tiergefährten", consumables: "Verbrauchsgegenstände" } },
 };
 const t = (k) => T[S.lang][k];
 
 function load(k, d) { try { return localStorage.getItem("gwtv." + k) || d; } catch { return d; } }
 function save(k, v) { try { localStorage.setItem("gwtv." + k, v); } catch { /* ignore */ } }
+function loadFacets() {
+  const d = { kind: "", player: "", content: "", noNeeds: false };
+  try { const v = JSON.parse(load("facets", "{}")); return { ...d, ...(v && typeof v === "object" ? v : {}) }; } catch { return d; }
+}
 const $ = (sel, el = document) => el.querySelector(sel);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -204,6 +223,8 @@ function renderMain() {
   main.innerHTML = `
     <div class="crumbs">${esc(parts.slice(0, -1).join(" / "))}</div>
     <h1>${esc(parts[parts.length - 1])}</h1>
+    ${folder.meta?.title ? `<div class="subtitle">${esc(folder.meta.title)}</div>` : ""}
+    ${metaHtml(folder.meta)}
     ${folder.note ? `<details class="note"><summary>${t("notes")}</summary><pre>${linkify(esc(folder.note))}</pre></details>` : ""}
     ${pasted ? "" : tbPanelHtml(folder)}
     <div class="cards">${folder.files.map(cardHtml).join("")}</div>`;
@@ -220,6 +241,7 @@ function renderTree() {
   const q = S.filter.trim().toLowerCase();
   const groups = new Map();
   for (const f of S.folders) {
+    if (!facetMatch(f)) continue;
     if (q && !folderMatches(f, q)) continue;
     const top = f.path.split("/").slice(0, -1).join("/") || "/";
     if (!groups.has(top)) groups.set(top, []);
@@ -230,7 +252,7 @@ function renderTree() {
   tree.innerHTML = [...groups].map(([top, fs]) => `
     <details class="channel" ${q || top === curTop ? "open" : ""}>
       <summary><span class="label" title="${esc(top)}">${esc(top.replace(/^Skills\//, ""))}</span><span class="count">${fs.length}</span></summary>
-      ${fs.map((f) => `<button class="build${f.path === S.current ? " active" : ""}" data-path="${esc(f.path)}" title="${esc(f.path)}">
+      ${fs.map((f) => `<button class="build${f.path === S.current ? " active" : ""}" data-path="${esc(f.path)}" title="${esc(f.meta?.title || f.path)}">
         <span class="label">${esc(f.path.split("/").pop())}</span><span class="count">${f.files.length}</span></button>`).join("")}
     </details>`).join("");
   const act = $(".build.active", tree);
@@ -247,9 +269,73 @@ function folderMatches(f, q) {
         if (sk) names.push(sk.name, sk.de_name || "");
       }
     }
+    const m = f.meta || {};
+    names.push(m.title || "", ...(m.tags || []), m.author || "");
     f._search = (f.path + "\n" + names.join("\n")).toLowerCase();
   }
   return q.split(/\s+/).every((w) => f._search.includes(w));
+}
+
+/* ===================================================================== metadata filters */
+// data/meta.json (README "Metadata"): folders without metadata only show while no filter is set.
+const MELEE = ["W", "A", "D"], CASTER = ["Mo", "N", "Me", "E", "Rt"];
+const PLAYERS = ["W", "R", "Mo", "N", "Me", "E", "A", "Rt", "P", "D"];
+const PROF_ID = { W: 1, R: 2, Mo: 3, N: 4, Me: 5, E: 6, A: 7, Rt: 8, P: 9, D: 10 };
+
+function facetMatch(f) {
+  const F = S.facets, m = f.meta;
+  if (!F.kind && !F.player && !F.content && !F.noNeeds) return true;
+  if (!m) return false;
+  if (F.kind && m.kind !== F.kind) return false;
+  if (F.content && !(m.content || []).includes(F.content)) return false;
+  if (F.noNeeds && (m.needs || []).length) return false;
+  if (F.player) {
+    const p = m.player || [];
+    // A team "for any build" fits every player; a melee/caster team fits those professions.
+    const ok = p.includes(F.player) || p.includes("any")
+      || (MELEE.includes(F.player) && p.includes("melee")) || (CASTER.includes(F.player) && p.includes("caster"));
+    if (!ok) return false;
+  }
+  return true;
+}
+
+function facetLabel(kind, v) {
+  if (kind === "player") return PROF_ID[v] ? (S.db.professions[PROF_ID[v]]?.[S.lang] ?? v) : (T[S.lang].playerX[v] ?? v);
+  return T[S.lang][kind]?.[v] ?? v;
+}
+
+function renderFacets() {
+  const F = S.facets, opts = (cur, vals, kind) => `<option value="">${t("fAll")}</option>` +
+    vals.map((v) => `<option value="${v}"${cur === v ? " selected" : ""}>${esc(facetLabel(kind, v))}</option>`).join("");
+  const used = (field) => [...new Set(S.folders.flatMap((f) => f.meta?.[field] || []))];
+  const contents = Object.keys(T.en.content).filter((c) => used("content").includes(c));
+  $("#facets").innerHTML = `
+    <label><span>${t("fKind")}</span><select data-facet="kind">${opts(F.kind, Object.keys(T.en.kind), "kind")}</select></label>
+    <label><span>${t("fPlayer")}</span><select data-facet="player">${opts(F.player, PLAYERS, "player")}</select></label>
+    <label><span>${t("fContent")}</span><select data-facet="content">${opts(F.content, contents, "content")}</select></label>
+    <label class="chk"><input type="checkbox" data-facet="noNeeds"${F.noNeeds ? " checked" : ""}> ${t("fNoNeeds")}</label>
+    ${F.kind || F.player || F.content || F.noNeeds ? `<button type="button" class="reset" data-facet-reset>${t("fReset")}</button>` : ""}`;
+}
+
+function onFacetChange(e) {
+  const el = e.target.closest("[data-facet]");
+  if (!el) return;
+  S.facets[el.dataset.facet] = el.type === "checkbox" ? el.checked : el.value;
+  save("facets", JSON.stringify(S.facets));
+  renderFacets(); renderTree();
+}
+
+function metaHtml(m) {
+  if (!m) return "";
+  const chips = [
+    ...(m.player || []).map((p) => `<span class="chip player">${esc(facetLabel("player", p))}</span>`),
+    ...(m.content || []).map((c) => `<span class="chip content">${esc(facetLabel("content", c))}</span>`),
+    ...(m.needs || []).map((n) => `<span class="chip need" title="${t("needs")}">${esc(facetLabel("need", n))}</span>`),
+    ...(m.tags || []).map((g) => `<span class="chip tag">${esc(g)}</span>`),
+  ].join("");
+  const src = m.source ? `<a href="${esc(m.source)}" target="_blank" rel="noopener">${t("source")}</a>` : "";
+  const by = m.author ? `${src ? " " : ""}${t("by")} ${esc(m.author)}` : "";
+  return `<div class="meta">${chips}${src || by ? `<span class="src">${src}${by}</span>` : ""}</div>`;
 }
 
 function select(path, { push = true } = {}) {
@@ -315,8 +401,16 @@ async function init() {
   const hash = decodeURIComponent(location.hash.slice(1));
   S.current = hash && (hash.startsWith("decode:") || S.folders.some((f) => f.path === hash)) ? hash : null;
   applyChrome();
+  renderFacets();
   renderTree();
   renderMain();
+  $("#facets").addEventListener("change", onFacetChange);
+  $("#facets").addEventListener("click", (e) => {
+    if (!e.target.closest("[data-facet-reset]")) return;
+    S.facets = { kind: "", player: "", content: "", noNeeds: false };
+    save("facets", JSON.stringify(S.facets));
+    renderFacets(); renderTree();
+  });
 
   $("#tree").addEventListener("click", (e) => {
     const b = e.target.closest(".build");
@@ -332,7 +426,7 @@ async function init() {
     const b = e.target.closest("button"); if (!b) return;
     S.lang = b.dataset.lang; save("lang", S.lang);
     for (const f of S.folders) delete f._search;
-    applyChrome(); renderTree(); renderMain();
+    applyChrome(); renderFacets(); renderTree(); renderMain();
   });
   $("#view-toggle").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
@@ -359,7 +453,7 @@ async function init() {
     if (e.key === "/") { e.preventDefault(); $("#search").focus(); return; }
     if (!dir) return;
     e.preventDefault();
-    const list = S.folders.filter((f) => !S.filter.trim() || folderMatches(f, S.filter.trim().toLowerCase())).map((f) => f.path);
+    const list = S.folders.filter((f) => facetMatch(f) && (!S.filter.trim() || folderMatches(f, S.filter.trim().toLowerCase()))).map((f) => f.path);
     if (!list.length) return;
     const i = list.indexOf(S.current);
     select(list[i < 0 ? 0 : Math.min(list.length - 1, Math.max(0, i + dir))]);
