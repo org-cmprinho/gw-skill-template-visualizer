@@ -1,0 +1,98 @@
+name: Build request
+description: Suggest a team or build to add, or a fix to one that's already here.
+title: "Add build: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One team or build per issue. Naming rules and metadata values: [data/README.md](https://github.com/org-cmprinho/gw-skill-template-visualizer/blob/main/data/README.md). A maintainer reviews each request; nothing is added until a maintainer merges the pull request.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options:
+        - Hero team
+        - Elite-area team
+        - Player build
+        - Hero bars
+        - Fix to an existing build
+    validations:
+      required: true
+
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: Build folder name, at most 64 characters. For a fix, the existing `<channel>/<build>` folder.
+      placeholder: Team 7H Bluey Mesmerway
+    validations:
+      required: true
+
+  - type: input
+    id: channel
+    attributes:
+      label: Channel
+      description: Channel folder under `data/Skills/`, e.g. `team-7-heroes-pve`. Leave empty if unsure.
+
+  - type: textarea
+    id: codes
+    attributes:
+      label: Template codes
+      description: "One line per slot: file name, then the code. Slot `01` is the player, `02`–`08` the heroes, `a`/`b` mark alternatives."
+      render: text
+      placeholder: |
+        01 Me-X Player.txt         OQBDArwjRhQ5A3U2gmOZALfaAA
+        02 N-Mo Minion Master.txt  OANDUshvSyBUB4BKgbhVVaR3VA
+    validations:
+      required: true
+
+  - type: input
+    id: player
+    attributes:
+      label: Player
+      description: "Who the team is for: profession codes (`W` `R` `Mo` `N` `Me` `E` `A` `Rt` `P` `D`) or `any`, `melee`, `caster`."
+      placeholder: any
+
+  - type: dropdown
+    id: content
+    attributes:
+      label: Content
+      multiple: true
+      options:
+        - general-hm (Hard Mode in general)
+        - nm (normal mode, new characters)
+        - woc (Winds of Change)
+        - doa (Domain of Anguish)
+        - uw (Underworld)
+        - fow (Fissure of Woe)
+        - urgoz (Urgoz's Warren)
+        - deep (The Deep)
+        - soo (Shards of Orr)
+        - vanquish
+
+  - type: dropdown
+    id: needs
+    attributes:
+      label: Needs
+      multiple: true
+      options:
+        - mercenaries
+        - zei-ri
+        - razah
+        - pets
+        - consumables
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Usage, equipment, swaps. Goes into `BUILD_INDEX.md`, so summarize rather than paste a whole post.
+
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Link to the original post, and its author if known.
+      placeholder: https://gwpvx.fandom.com/wiki/Build:Team_-_... by ...
