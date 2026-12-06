@@ -19,7 +19,9 @@ Folder paths point into `GW-Teams-and-Builds/Skills/` in the zip.
 3. In game: open the Skills & Attributes window (**K**) → **Load**. The channel folders show up there, and each build folder holds one template per party slot.
 4. For heroes: open the hero's panel, go to its Skills tab → **Load**, and pick that slot's file.
 
-Files are named `<slot> [a/b/c alternative] <Primary-Secondary> [note].txt`. `BUILD_INDEX.md` and this README can stay outside the game folder.
+Files are named `<slot> [a/b/c alternative] <Primary-Secondary> [note].txt`: slot `01` is the player, `02`–`08` the heroes, and `a`/`b`/`c` are alternatives for the same slot. A section prefix (`B-05`, `C-03`, …) marks another version of that slot from the same post, and an `x` (`x1`, `x2`, …) an extra option outside the default party; the GWToolbox export reads these prefixes. `BUILD_INDEX.md` and this README can stay outside the game folder.
+
+Every build folder needs a `## <channel>` / `### <build>` note heading in `BUILD_INDEX.md`. Run `python3 tools/check_data.py` from the repository root after adding or renaming builds (see the main README, "Checking the data").
 
 | Profession | Player build (concept) | Code | Hero team to pair (folder) |
 |---|---|---|---|

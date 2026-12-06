@@ -123,9 +123,35 @@ unlocked, and Razah or mercenary heroes need the profession you set under **Your
 folder to match its list whenever it saves (a team deleted there disappears from the folder too), so
 keep the originals elsewhere.
 
+## Checking the data
+
+`tools/check_data.py` validates `data/` (Python 3 only, no packages). Run it before committing new or
+renamed builds; `.github/workflows/check-data.yml` runs it on every pull request, and the Pages build
+runs it before deploying.
+
+```bash
+python3 tools/check_data.py          # list warnings + errors, exit 1 on errors
+python3 tools/check_data.py -q       # errors only (warnings counted)
+python3 tools/check_data.py --strict # warnings fail too
+```
+
+**Errors** (block the merge / deploy):
+- a `.txt` without a template code, or a code that doesn't decode (same decoder as the web UI);
+- a template that isn't at `Skills/<channel>/<build>/<file>.txt` (the game's Load dialog and
+  GWToolbox expect exactly that depth);
+- names Windows can't store (`<>:"\|?*`, trailing dot or space), names that differ only in case,
+  build folder names over 64 chars, paths over 180 chars below `Skills/`;
+- notes: every build folder needs a `## <channel>` / `### <build>` heading in a `.md` under `data/`,
+  every such heading needs a folder, and no two folders or headings may share a note key. Keys are
+  compared the way the app matches them: lowercase, only ASCII letters and digits.
+
+**Warnings** (clean-up candidates, see issue #6): non-ASCII names, identical build folders, extra
+code-like strings in a file, file names that don't follow `<slot> [a/b/c] <Prim-Sec> [note]` (section
+prefixes like `B-05` and `x` extras are fine, GWToolbox export reads them).
+
 ## GitHub Pages
 
-`.github/workflows/pages.yml` deploys on every push to `main`: it runs
+`.github/workflows/pages.yml` deploys on every push to `main`: it runs `tools/check_data.py`, then
 `python3 app.py --export _site`, which writes a static copy (UI, `resources/`, and a
 `templates.json` index of `data/`), and publishes that to GitHub Pages. To check a build locally:
 
