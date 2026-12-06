@@ -51,7 +51,10 @@ same and fetches a Python if you don't have one.
 
 **In the UI**
 - Sidebar: channels → builds. `↑`/`↓` or `j`/`k` steps through builds, `/` focuses the filter.
-- Filter matches folder names, file names, codes and skill names (EN + DE), e.g. `Psychic Instability`.
+- **Type / Player / Content** narrow the sidebar using `data/meta.json`: e.g. hero teams that fit a Monk
+  player (teams marked "any build", or "caster" for caster professions, count too), Domain of Anguish
+  teams, or "No mercenaries / Zei Ri / consumables". The choice is remembered.
+- Filter matches folder names, file names, codes, skill names (EN + DE), tags and titles, e.g. `Psychic Instability`.
 - Paste any code (or a `guildwars.magical.ch/...` link) into the top box to view it.
 - **EN/DE** switches all texts. Skills without a German page fall back to English (marked `EN`).
 - **Full / Concise / Bars** switches between full descriptions, concise descriptions, and skill bars only.
@@ -59,6 +62,8 @@ same and fetches a Python if you don't have one.
   language), the small `DE ↗` / `EN ↗` link opens the other wiki.
 - Green numbers are computed for the build's attribute rank (hover them for the 0...15 range).
   Skills that scale with a title track (Sunspear, Asura, Kurzick/Luxon…) show the range.
+- Under the build's name: player, content, requirements and tags from `data/meta.json`, plus source and author
+  where known.
 - "Original post / notes" shows the matching section from `data/BUILD_INDEX.md`.
 - "GWToolbox: hero team" turns the folder into a hero team for [GWToolbox](https://www.gwtoolbox.com/) (see below).
 
@@ -123,6 +128,20 @@ unlocked, and Razah or mercenary heroes need the profession you set under **Your
 folder to match its list whenever it saves (a team deleted there disappears from the folder too), so
 keep the originals elsewhere.
 
+## Data layout
+
+```
+data/
+  Skills/<channel>/<build>/<slot> [a/b/c] <Prim-Sec> [note].txt   templates (copy channel folders into the game)
+  BUILD_INDEX.md   notes per build ("## <channel>" / "### <build>")
+  meta.json        type, player, content, requirements, tags, source per build (sidebar filters)
+  README.md        installation, naming conventions, metadata fields, recommended picks
+```
+
+Channels are grouped by name prefix: `<profession>-builds` (player builds), `hero-builds` (hero bars),
+`team-hero-*` / `team-*` (hero teams), `elite-<area>-*` (DoA, Deep, Urgoz, SoO) and `team-7-heroes-pve`
+(curated 7-hero teams). Details in [`data/README.md`](data/README.md).
+
 ## Checking the data
 
 `tools/check_data.py` validates `data/` (Python 3 only, no packages). Run it before committing new or
@@ -143,7 +162,9 @@ python3 tools/check_data.py --strict # warnings fail too
   build folder names over 64 chars, paths over 180 chars below `Skills/`;
 - notes: every build folder needs a `## <channel>` / `### <build>` heading in a `.md` under `data/`,
   every such heading needs a folder, and no two folders or headings may share a note key. Keys are
-  compared the way the app matches them: lowercase, only ASCII letters and digits.
+  compared the way the app matches them: lowercase, only ASCII letters and digits;
+- metadata: every build folder needs an entry in `data/meta.json` and every entry a folder; fields and
+  values must follow `data/README.md`, "Metadata".
 
 **Warnings** (clean-up candidates, see issue #6): non-ASCII names, identical build folders, extra
 code-like strings in a file, file names that don't follow `<slot> [a/b/c] <Prim-Sec> [note]` (section

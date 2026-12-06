@@ -61,6 +61,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .main { flex: 1; overflow-y: auto; padding: 18px 24px 80px; }
 
+/* ---------- metadata filters */
+.facets {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; padding: 10px 12px;
+  border-bottom: 1px solid var(--line); font-size: 12px;
+}
+.facets label { display: flex; flex-direction: column; gap: 2px; color: var(--muted); min-width: 0; }
+.facets select {
+  background: var(--panel-2); border: 1px solid var(--line); color: var(--text); border-radius: 5px;
+  padding: 3px 4px; font: inherit; min-width: 0;
+}
+.facets .chk { flex-direction: row; align-items: center; grid-column: 1 / -1; gap: 6px; }
+.facets .reset {
+  grid-column: 1 / -1; justify-self: start; background: none; border: 1px solid var(--line); color: var(--muted);
+  border-radius: 5px; padding: 2px 8px; cursor: pointer; font: inherit;
+}
+.facets .reset:hover { border-color: var(--gold-dim); color: var(--text); }
+
 /* ---------- tree */
 .channel > summary {
   list-style: none; cursor: pointer; padding: 5px 12px; font-weight: 600; color: var(--gold);
@@ -255,3 +272,12 @@ p.tb-warn { margin: 6px 0 0; }
   .details { grid-template-columns: 1fr; }
   #decode-input { width: 180px; }
 }
+
+/* ---------- build metadata */
+.subtitle { color: var(--muted); margin: -4px 0 8px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 14px; font-size: 12px; }
+.chip { border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; background: var(--panel-2); }
+.chip.player { border-color: var(--gold-dim); }
+.chip.need { border-color: #8a4a3c; color: #f0b9a8; }
+.chip.tag { color: var(--muted); }
+.meta .src { color: var(--muted); margin-left: 4px; }

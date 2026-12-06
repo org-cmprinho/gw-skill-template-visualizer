@@ -27,6 +27,15 @@ WIN_ILLEGAL = re.compile(r'[<>:"\\|?*\x00-\x1f]')
 FILE_RE = re.compile(r"^(?:[A-Z]-)?x?\d{1,2}(?: [a-z])? [A-Z][a-z]?-[A-Z][a-z]?\b")
 MAX_REL_PATH = 180  # chars below the Skills/ root; leaves room for long Documents/OneDrive prefixes (Windows MAX_PATH 260)
 MAX_BUILD_NAME = 64
+# data/meta.json vocabulary (documented in data/README.md, "Metadata").
+META_ENUMS = {
+    "kind": {"team", "player", "hero-builds", "elite"},
+    "player": {"W", "R", "Mo", "N", "Me", "E", "A", "Rt", "P", "D", "any", "melee", "caster"},
+    "content": {"general-hm", "nm", "woc", "doa", "uw", "fow", "urgoz", "deep", "soo", "vanquish"},
+    "needs": {"mercenaries", "zei-ri", "razah", "pets", "consumables"},
+}
+META_FIELDS = {"kind", "player", "content", "needs", "tags", "title", "source", "author"}
+TAG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
 def decode(code):
@@ -153,6 +162,44 @@ def check(data_dir):
     for key, paths in folder_keys.items():
         if key not in headings:
             err(f"{paths[0]}: no note heading in any .md under {data_dir.name}/")
+
+    # data/meta.json: one entry per build folder, keyed "<channel>/<build>".
+    meta_file = data_dir / "meta.json"
+    if meta_file.exists():
+        try:
+            meta = json.loads(meta_file.read_text(encoding="utf-8"))
+        except ValueError as e:
+            err(f"meta.json: invalid JSON ({e})")
+            meta = {}
+        build_keys = {b.relative_to(skills_root).as_posix() for b in builds}
+        for key in sorted(build_keys - set(meta)):
+            err(f"{key}: no entry in meta.json")
+        for key in sorted(set(meta) - build_keys):
+            err(f"meta.json: entry {key!r} has no build folder")
+        for key, m in meta.items():
+            if not isinstance(m, dict):
+                err(f"meta.json: {key!r} is not an object")
+                continue
+            if set(m) != META_FIELDS:
+                missing, extra = META_FIELDS - set(m), set(m) - META_FIELDS
+                err(f"meta.json: {key!r} fields: missing {sorted(missing)}, unknown {sorted(extra)}")
+            if m.get("kind") not in META_ENUMS["kind"]:
+                err(f"meta.json: {key!r} kind {m.get('kind')!r} not in {sorted(META_ENUMS['kind'])}")
+            for field in ("player", "content", "needs"):
+                v = m.get(field)
+                if not isinstance(v, list) or any(x not in META_ENUMS[field] for x in v):
+                    err(f"meta.json: {key!r} {field} {v!r}: allowed {sorted(META_ENUMS[field])}")
+            tags = m.get("tags")
+            if not isinstance(tags, list) or any(not isinstance(t, str) or not TAG_RE.match(t) for t in tags):
+                err(f"meta.json: {key!r} tags must be lowercase-hyphen strings, got {tags!r}")
+            for field in ("title", "author"):
+                if m.get(field) is not None and not (isinstance(m[field], str) and m[field].strip()):
+                    err(f"meta.json: {key!r} {field} must be a non-empty string or null")
+            src = m.get("source")
+            if src is not None and not (isinstance(src, str) and re.match(r"^https?://\S+$", src)):
+                err(f"meta.json: {key!r} source must be an http(s) URL or null")
+    else:
+        warn("no data/meta.json")
 
     # Identical build folders (same codes in the same slots).
     sig = defaultdict(list)
