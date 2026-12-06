@@ -3,93 +3,6 @@
 Copy the folders inside Skills/ into Documents/Guild Wars/Templates/Skills/
 File names: <slot> [a/b/c = alternative] <primary-secondary> [note].  A-, B- prefixes = additional sections/variants within the same post.
 
-## team-build-test
-
-### Hi all, I am fairly noob but I am getting into team testing
-
-```
-Hi all, I am fairly noob but I am getting into team testing. My basic goal is to have 5 dps and 3 supports. Would love any feedback on my team build. Basically copied mesmerway but replaced SoS rit with a heal prot cleanse monk
-Me, E/W 7WS + conjure ice: https://guildwars.magical.ch/OQYTs4ITHi8BP6vYqRs+qYm8ZAA
-Peace and Harmony healprot monk: https://guildwars.magical.ch/OwAS8YIPKkv3FpLWPCI3VtI
-bip: https://guildwars.magical.ch/OAhjQsGWIP3hhWVV4N5GmVvLGA
-mesmer x3 with 5 soul reaping: https://guildwars.magical.ch/OQBDAWsCTnA5AmODBTPXAIg5ZA
-air ele: https://guildwars.magical.ch/OgBCgMzEgGtQ4gSj3gO03wCI
-st rit: https://guildwars.magical.ch/OACjAyhJZOYTr3jLcCNdmTuLGA
-```
-
-### Team Hero - Contagion Spike (Updated)
-
-```
-Team Hero – Contagion Spike     (Updated)
-Updated and improved version.
-The build is now more dynamic, with higher DPS, and also has additional survivability.
----
-Core Idea
-Spread conditions across entire enemy groups using Contagion, creating strong pressure, chain reactions, and massive condition spikes.
-And deal damage using Dark Aura.
----
-How it works:
-Contagion → whenever you gain a new condition, all nearby foes receive the same condition.
-,
-Fevered Dreams (Mesmer Hero) → spreads new conditions from the target to nearby enemies and can inflict Dazed if multiple conditions are present on the target.
-,
-This combination creates strong AoE condition pressure and continuous chain spreading across enemy groups.
----
-Damage Mechanic
-Foul Feast (condition transfer to self from ally)
-Transfers all conditions from an allied hero to you, while granting health and energy per condition removed.
-This makes it a reliable tool to consistently “trigger” Contagion through yourself.
-,
-Dark Aura (main damage source)
-Deals AoE damage whenever you lose health.
-This further strengthens the build’s synergy and damage loops.
-,
-Improvements in this version:
-Higher and more stable DPS
-,
-More dynamic gameplay flow
-,
-Anti-knockdown protection
-,
-Added health regeneration
-,
-Increased maximum HP via alcohol buffs
-,
-More controlled condition management through Foul Feast
-,
----
-Hero Codes:
-1) OAZEQYxGqHdzEJkAiTSTuFSHwUB (Sundering annyversaly Scythe "Sufferer" of Enchantment)
-2) OQhkAsC8gFKzJY6lDMd40hQG4iB
-3) OQhkAsB8gFK0NAC4EAJAHERQGwFD
-4) OghjgwMc4QXVLgfDgD5QhD0CXMA
-5) OAljUwGopSrBHVVBoBKgbh1Y7YA
-6) OAhjQoGYIP3hhWVV4N5imDzxJA
-7) OANCY8zkKRCYV1MBUzdlWU9A
-8) Owgj0wQc4QeRNgbE3NTfQg+D2EA
-⁠ᴛᴇᴀᴍ-ʜᴇʀᴏ-ᴄᴏɴᴛᴀɢɪᴏɴ⁠
-```
-
-### For a SoS healer player, the role is a bit too complex, but
-
-```
-For a SoS healer player, the role is a bit too complex, but it can be replaced with: OAOjEuiMpRCPTOSTrijTMTXTvgA / OAOjEuiMpRCPTOSTYMjTMTXTvgA Also, you can replace the current SoS with a Monk healer using GDW: OwAS0YITeRNgbE5gTf+Drivg Or a Resto Ritualist healer with GDW: OACiEykMJ8M5INtKSMNOxJexAA If the player wants to play an offensive SoS, then we replace him with one of the ES Mesmers instead. The hero resto setup can be changed to: OACjEuiKpSETYMMTCPTOSTjTciA
-```
-
-### Monk_Healing Burst
-
-```
-Monk_Healing Burst
-1) Owgj0wQc4QeRNg3N5gTfQgvgXMA or Owgj0wQc4QeRNg3N5gTfRgvgXMA
-2) Owgj0wQc4QeRNg3N5gTfSEvgXMA
-3) OwgT043AZyLqB8uJHc6bi4F8iBA
-4) OwgT043AZyLqB8uJHc6bT7F8iBA
-5) Owgj0wQc4QeRNgbE5gTf+DvgXMA
-6) Owgj0wQc4QeRNg3N5gTfgRvgXMA
-7) OwAS0YITeRNg3N5gTfQgSEvg or OwAS0YITeRNg3N5gTfRgSEvg
-8) OwAS0YITeRNgbE5gTfQg+Dvg or OwAS0YITeRNgbE5gTfRg+Dvg
-```
-
 ## elite-doa-tactical
 
 ### Team DOA Balance_SoS+Necro MM
@@ -911,7 +824,7 @@ Earlier versions of the team.
 ⁠sᴄʀᴇᴇɴsʜᴏᴛs-sᴛʀᴇᴀᴍs⁠
 ```
 
-### Team-hero-balance_Сasters Sos players version (upgrade)
+### Team-hero-balance_Casters Sos players version (upgrade)
 
 ```
 Team-hero-balance_Сasters/Sos players version (upgrade)
@@ -1266,6 +1179,7 @@ Team heroes_ update_Well of Power
 6) OAhjQoGYIP3hHRVV4N5kmDzxJA
 7) OAhjQoGYIPbBwWVV4N5kmDzqHA
 8) OACjAyhDJPYTr3jLcCNJnWTnJA
+Also posted in the team-hero-fevered-dreams channel as "Team heroes_ PI+FD_update_Well of Power" (identical codes).
 ```
 
 ## team-5-heroes
@@ -1972,20 +1886,6 @@ Heroes combo perfectly with the Fevered Dreams player skill, allowing you to int
 7) OAhjQoGYIP3BwWVV4N5kmDzxJA
 8) OAOjAyhCJPYTr3jLcCNdmWzWCA
 Equipment heroes: ⁠ᴇǫᴜɪᴘᴍᴇɴᴛ-ʜᴇʀᴏᴇs
-```
-
-### Team heroes_ PI+FD_update_Well of Power
-
-```
-Team heroes_ PI+FD_update_Well of Power
-1) OQZCAswUIUOwNlNopjGQbJyA
-2)OQhkAsC8gFKzJY6lDMd40hQG4iB
-3)OQhkAsC8gFKzJY6lDMd40hQG4iB
-4) OQhkAsB8gFK0NAC4EAJAHERQGwFD
-5) OAljUwGopSrBUBKg4BbhVV1Y7YA
-6) OAhjQoGYIP3hHRVV4N5kmDzxJA
-7) OAhjQoGYIPbBwWVV4N5kmDzqHA
-8) OACjAyhDJPYTr3jLcCNJnWTnJA
 ```
 
 ### Team heroes_Fevered Dreams+Awe_Well of Power
@@ -5712,7 +5612,45 @@ Equipment heroes:  ⁠ᴇǫᴜɪᴘᴍᴇɴᴛ-ʜᴇʀᴏᴇs
 ### Team-hero-Contagion spike
 
 ```
-Team-hero-Contagion spike
+Team Hero – Contagion Spike     (Updated)
+Updated and improved version.
+The build is now more dynamic, with higher DPS, and also has additional survivability.
+---
+Core Idea
+Spread conditions across entire enemy groups using Contagion, creating strong pressure, chain reactions, and massive condition spikes.
+And deal damage using Dark Aura.
+---
+How it works:
+Contagion → whenever you gain a new condition, all nearby foes receive the same condition.
+,
+Fevered Dreams (Mesmer Hero) → spreads new conditions from the target to nearby enemies and can inflict Dazed if multiple conditions are present on the target.
+,
+This combination creates strong AoE condition pressure and continuous chain spreading across enemy groups.
+---
+Damage Mechanic
+Foul Feast (condition transfer to self from ally)
+Transfers all conditions from an allied hero to you, while granting health and energy per condition removed.
+This makes it a reliable tool to consistently “trigger” Contagion through yourself.
+,
+Dark Aura (main damage source)
+Deals AoE damage whenever you lose health.
+This further strengthens the build’s synergy and damage loops.
+,
+Improvements in this version:
+Higher and more stable DPS
+,
+More dynamic gameplay flow
+,
+Anti-knockdown protection
+,
+Added health regeneration
+,
+Increased maximum HP via alcohol buffs
+,
+More controlled condition management through Foul Feast
+,
+---
+Hero Codes:
 1) OAZEQYxGqHdzEJkAiTSTuFSHwUB (Sundering annyversaly Scythe "Sufferer" of Enchantment)
 2) OQhkAsC8gFKzJY6lDMd40hQG4iB
 3) OQhkAsB8gFK0NAC4EAJAHERQGwFD
@@ -5721,6 +5659,7 @@ Team-hero-Contagion spike
 6) OAhjQoGYIP3hhWVV4N5imDzxJA
 7) OANCY8zkKRCYV1MBUzdlWU9A
 8) Owgj0wQc4QeRNgbE3NTfQg+D2EA
+⁠ᴛᴇᴀᴍ-ʜᴇʀᴏ-ᴄᴏɴᴛᴀɢɪᴏɴ⁠
 ```
 
 ## team-hero-no-bip
@@ -6514,6 +6453,13 @@ Paragon_hero builds
 OQMT404K1xuEVEKUFlihVrMPAA
 7) OQYTo0oKX6IKqoScvSpQrwWwwCA
 8) OQcTE5O/nxu4wYYHsgy4bCi7AA
+```
+
+
+### SoS healer replacement options
+
+```
+For a SoS healer player, the role is a bit too complex, but it can be replaced with: OAOjEuiMpRCPTOSTrijTMTXTvgA / OAOjEuiMpRCPTOSTYMjTMTXTvgA Also, you can replace the current SoS with a Monk healer using GDW: OwAS0YITeRNgbE5gTf+Drivg Or a Resto Ritualist healer with GDW: OACiEykMJ8M5INtKSMNOxJexAA If the player wants to play an offensive SoS, then we replace him with one of the ES Mesmers instead. The hero resto setup can be changed to: OACjEuiKpSETYMMTCPTOSTjTciA
 ```
 
 ## warrior-builds

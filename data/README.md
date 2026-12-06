@@ -28,7 +28,7 @@ Every build folder needs a `## <channel>` / `### <build>` note heading in `BUILD
 | **Warrior** | Melee frontline / Cyclone Axe spam (Zealous axe mod) | `OQASE5JThFJOiFiPvl0kXFqi` · axe: `OQASEZJTSFVi7VKFvl0kXFqi` | `team-physical-balanced/` (pairs with Hundred Blades) or `team-physical-ultimate-for-melee/` |
 | **Ranger** | Together as One! bow – Savage Shot / Distracting Shot spikes | `OgATYtLnXCM8xQ1YsmH8tkzg2AA` | `team-tao-dominance/` (top pick) · alt: `team-rangerway-ultimate-para/` |
 | **Monk** | Smite / Ray of Judgment | `Owgj4wQc4Q4VUfuE5g+MVfXMvgA` | `team-hero-rojway-smite/` (Vengeful RoJway – 4 smiters + Reversal of Damage) |
-| **Necromancer** | Contagion spike (scythe, Foul Feast + Dark Aura) | `OAZEQYxGqHdzEJkAiTSTuFSHwUB` | `team-hero-contagion/` · alt: Barbs + Mark of Pain "Barbsway" (in `team-build-test/`) |
+| **Necromancer** | Contagion spike (scythe, Foul Feast + Dark Aura) | `OAZEQYxGqHdzEJkAiTSTuFSHwUB` | `team-hero-contagion/` · alt: Barbs + Mark of Pain "Barbsway" (`team-hero-physical-pressure/Team Heroes - Barbsway`) |
 | **Mesmer** | Psychic Instability (knockdown shutdown + damage) | `OQBDArwjRhQ5A3U2gmOZALfaAA` | `team-hero-psychic-instability/` · alt: Extend Conditions `OQBDAawDSTA2U1U2kGgcQ5UtlA` → `team-hero-extend-conditions/` |
 | **Elementalist** | Invoke Lightning + Teinai's Wind spike | `OgBCgMz0CIgGOYOk3gOU4gLI` | `team-hero-invoke-spike/` · alt: Searing Flames `OgBCoMzEdTvAO4YVTDyAugLI` → `team-hero-dual-elementalist/` |
 | **Assassin** | Dagger spam | `OwFj0xfzITOMMMHMxgvl6PxZ0kA` | `team-physical-balanced/` · alt: Barbsway with Way of the Assassin frontline |

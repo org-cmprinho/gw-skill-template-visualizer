@@ -914,31 +914,7 @@ function tbOnDialogChange(e) {
   tbRenderDialog("");
 }
 
-// Folders renamed since the settings were saved (data/renames.json): move their slot settings and
-// export-list entries to the new path once, so a rename doesn't silently drop them.
-function tbMigrate() {
-  if (!S.renames) return;
-  let cfgMoved = false, listMoved = false;
-  for (const path of Object.keys(TB.cfg)) {
-    const to = movedPath(path);
-    if (to === path) continue;
-    if (!TB.cfg[to]) TB.cfg[to] = TB.cfg[path];
-    delete TB.cfg[path];
-    cfgMoved = true;
-  }
-  const list = [];
-  for (const path of TB.list) {
-    const to = movedPath(path);
-    if (to !== path) listMoved = true;
-    if (!list.includes(to)) list.push(to);
-  }
-  TB.list = list;
-  if (cfgMoved) saveTb("cfg");
-  if (listMoved) saveTb("list");
-}
-
 function tbInit() {
-  tbMigrate();
   const main = $("#main"), dlg = $("#tb-dialog");
   main.addEventListener("change", tbOnPanelChange);
   main.addEventListener("click", tbOnPanelClick);
@@ -958,7 +934,6 @@ function tbInit() {
   window.addEventListener("storage", (e) => {
     if (e.key !== null && !/^gwtv\.toolbox\.(cfg|list|heroes)$/.test(e.key)) return;   // not "open": that's per tab
     tbLoadStored();
-    tbMigrate();
     tbUpdateBadge(); tbRefreshPanel(); tbRenderDialog();
   });
   tbUpdateBadge();
