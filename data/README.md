@@ -21,7 +21,35 @@ Folder paths point into `GW-Teams-and-Builds/Skills/` in the zip.
 
 Files are named `<slot> [a/b/c alternative] <Primary-Secondary> [note].txt`: slot `01` is the player, `02`–`08` the heroes, and `a`/`b`/`c` are alternatives for the same slot. A section prefix (`B-05`, `C-03`, …) marks another version of that slot from the same post, and an `x` (`x1`, `x2`, …) an extra option outside the default party; the GWToolbox export reads these prefixes. `BUILD_INDEX.md` and this README can stay outside the game folder.
 
-Every build folder needs a `## <channel>` / `### <build>` note heading in `BUILD_INDEX.md`. Run `python3 tools/check_data.py` from the repository root after adding or renaming builds (see the main README, "Checking the data").
+Every build folder needs a `## <channel>` / `### <build>` note heading in `BUILD_INDEX.md` and an entry in `meta.json`. Run `python3 tools/check_data.py` from the repository root after adding or renaming builds (see the main README, "Checking the data").
+
+## Folder structure & naming
+
+- **Two levels only**: `Skills/<channel>/<build>/<file>.txt`, so the folders work in the game's Load dialog and in GWToolbox.
+- **Channels** (lowercase, hyphens only), grouped by prefix:
+  - `<profession>-builds`: player builds for one profession (`monk-builds`, …)
+  - `hero-builds`: collections of single hero bars
+  - `team-hero-<concept>`: hero teams built around one concept or player build; `team-<concept>`: other teams (physical, 3/5-hero, practice)
+  - `elite-<area>-<concept>`: teams for elite areas (`elite-doa-reg`, `elite-urgoz-tactical`, …)
+  - `team-7-heroes-pve`: curated 7-hero teams from PvXwiki, the Guild Wars Wiki and the Guild Wars Legacy forum
+- **Build folders**: the post's title, at most 64 characters, no prose. When the Discord title was cut off, the full title is in `meta.json` (`title`) and in the note.
+- **Notes** are matched by name: a `### <build>` heading under the `## <channel>` heading, compared lowercase with only ASCII letters and digits.
+
+## Metadata
+
+`meta.json` has one line per build folder, keyed `"<channel>/<build>"`; the web UI uses it for the sidebar filters and shows it under the build's name.
+
+| Field | Values |
+|---|---|
+| `kind` | `team` (hero team), `elite` (elite-area team), `player` (player builds of one profession), `hero-builds` (single hero bars) |
+| `player` | who the team is for: profession codes `W` `R` `Mo` `N` `Me` `E` `A` `Rt` `P` `D`, or `any`, `melee`, `caster`; empty for `hero-builds` / most `elite` |
+| `content` | `general-hm`, `nm` (normal mode / new character), `woc`, `doa`, `uw`, `fow`, `urgoz`, `deep`, `soo`, `vanquish` |
+| `needs` | `mercenaries`, `zei-ri`, `razah`, `pets`, `consumables` |
+| `tags` | free lowercase-hyphen words, e.g. `mesmerway`, `smite`, `st-prot`, `two-monks`, `minions`, `spike`, `anti-heal` |
+| `title` | full title when the folder name is cut off, else `null` |
+| `source`, `author` | link and author of the original post, or `null` (Discord posts: see the credit in the main README) |
+
+The first version was derived from folder names (player profession from "for melee", "for HR player", … or slot `01`; tags from keywords) and curated by hand for `team-7-heroes-pve`. Corrections are welcome: edit the line and run `tools/check_data.py`.
 
 | Profession | Player build (concept) | Code | Hero team to pair (folder) |
 |---|---|---|---|

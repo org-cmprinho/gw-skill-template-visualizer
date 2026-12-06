@@ -6,20 +6,25 @@ Everything players see comes from `data/`:
 data/
   Skills/<channel>/<build>/<slot> [a/b/c] <Prim-Sec> [note].txt   one template code per file
   BUILD_INDEX.md      notes: "## <channel>" / "### <build>" headings, matched to the folders
+  meta.json           one line per build: kind, player, content, needs, tags, title, source, author
   README.md           installation, naming conventions, recommended picks
 ```
 
 Channel folders mirror the *GW Teams & Builds* Discord channels and can be copied 1:1 into the game's
 `Documents/Guild Wars/Templates/Skills/` folder, so keep exactly two folder levels. File-name rules
-(slot `01` = player, `02`–`08` = heroes, `a`/`b`/`c` alternatives, `B-05` sections, `x1` extras) are in
-[`data/README.md`](data/README.md). The plan for the structure is tracked in issue #6.
+(slot `01` = player, `02`–`08` = heroes, `a`/`b`/`c` alternatives, `B-05` sections, `x1` extras), channel
+prefixes and the metadata fields are in [`data/README.md`](data/README.md). Background: issue #6.
 
 ## Adding a build or team
 
 1. Create `data/Skills/<channel>/<build>/` and one `.txt` per slot containing only the template code.
 2. Add a note to `data/BUILD_INDEX.md`: a `### <build>` heading under the `## <channel>` heading,
    followed by the original post or your notes (source, author, usage).
-3. Run `python3 tools/check_data.py` and fix every error.
+3. Add a line to `data/meta.json` (fields and values: `data/README.md`, "Metadata"), e.g.
+   ```json
+   "team-hero-gust/Team hero-Gust_ST prot- for Me Pi caster Player": {"kind": "team", "player": ["Me"], "content": ["general-hm"], "needs": [], "tags": ["st-prot"], "title": null, "source": null, "author": null},
+   ```
+4. Run `python3 tools/check_data.py` and fix every error.
 
 ## Renaming channels or builds
 
