@@ -7184,6 +7184,7 @@ GWAMM Hero Party with a Ray of Judgment smiter as the player (01) and the Flex S
 - Usage: let the Afflicted ball up, open with Panic and Ray of Judgment, kill the enemy monk or necro first and ritualists or rangers last.
 - Keep enemies bunched; don't bring heroes that scatter them.
 - Slots 02-07 are unchanged from the original team; the author names the flex slot as the first to drop for a required mission hero.
+- Slot 08 is a hero, so it has no PvE-only skills (heroes can't equip them): Heaven's Delight and Dwayna's Kiss replace Seed of Life and Selfless Spirit from the player version of this Healing Burst bar (Healing Prayers 12, Divine Favor 12, Restoration Magic 3).
 ```
 
 
@@ -7195,6 +7196,7 @@ Source: assembled for this repo from bars already in data/ plus PvX (no single s
 Anti-healer team for a Ray of Judgment smiter player (01). Afflicted mobs have monks, necros and ritualists that keep each other alive (e.g. Cleansing Shadow's Passage HM), so it uses shutdown on the enemy healers (Panic, Energy Surge, Diversion, Cry of Frustration), AoE on the clumped Afflicted, Spiritual Pain against ritualist spirits, and shouts as well as enchantments because Mesmer and Necro soul explosions strip enchantments.
 - Slots: 01 Mo/X RoJ smiter (player), 02 Me/Rt Panic, 03 Me/Rt Energy Surge, 04 Me/Rt Diversion interrupt, 05 Rt/P SoS, 06 Mo/P RoJ + shouts, 07 Mo/Rt Healing Burst, 08 Mo/X Aura of Faith prot.
 - Reused bars: 01 and 03 are from the RoJway team, 02 from team-hero-paragon-support, 05 is Xiclops' SoS, 06 is RoJway slot 06, 07 from team-hero-dual-melee (version for 8 players), 08 from monk-builds (Light prot).
+- 07 and 08 are heroes, so their PvE-only skills from the player originals are replaced (heroes can't equip PvE-only skills): 07 Heaven's Delight and Dwayna's Kiss instead of Seed of Life and Selfless Spirit; 08 Spirit Bond and Guardian instead of Seed of Life and Selfless Spirit.
 - Slot 04 (Diversion) is self-made and untested: no Diversion bar existed in data/, so it was encoded with the same algorithm as web/app.js and round-trip checked (Fast Casting 10, Domination 12, Inspiration 8, Restoration 2).
 - Swap 1: if enchantment removal hurts slot 08, use Xiclops' N/Rt Curse Healer (OAhjYgHaIPPV7wnoqKNncDzqHAA; spirit and Restoration healing, not enchantment based).
 - Swap 2: for more AoE, replace slot 04 with Xiclops' N/Me Panic Minion Master (OAVDIaxGS0AoBHVbhKgNflMVBA).

@@ -38,6 +38,25 @@ META_FIELDS = {"kind", "player", "content", "needs", "tags", "title", "source", 
 TAG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
+def load_pve_only():
+    """Skill ids heroes can't equip: title-track skills ("… rank") and other PvE-only skills."""
+    import json as _json
+    f = ROOT / "resources" / "skills.json"
+    try:
+        skills = _json.loads(f.read_text(encoding="utf-8"))["skills"]
+    except (OSError, ValueError, KeyError):
+        return {}
+    return {int(i): v["name"] for i, v in skills.items()
+            if (v.get("attr") or "").endswith(" rank") or "PvE" in (v.get("desc") or "")}
+
+
+# Hero slots: 02-08 (with optional a/b/c and section prefix), not 01 (player) and not x extras.
+HERO_SLOT_RE = re.compile(r"^(?:[A-Z]-)?(0[2-8])(?: [a-z])? ")
+HERO_CHANNELS = re.compile(r"^(team-7-heroes-pve|team-hero-)")
+CURATED_CHANNEL = "team-7-heroes-pve"
+EIGHT_PLAYERS_RE = re.compile(r"8[- ]players", re.I)  # versions for 8 human players: slots 02-08 aren't heroes
+
+
 def decode(code):
     """Same algorithm as decodeTemplate() in web/app.js; raises ValueError on a bad code."""
     code = re.sub(r"^https?://[^/]+/", "", code.strip(), flags=re.I)
@@ -99,6 +118,7 @@ def check(data_dir):
     roots = {p.relative_to(data_dir).parts[0] for p in txts}
     skills_root = data_dir / "Skills" if roots == {"Skills"} else data_dir
 
+    pve_only = load_pve_only()
     builds = defaultdict(list)  # build folder -> files
     first_code = {}  # file -> first code-like string
     for f in txts:
@@ -121,6 +141,17 @@ def check(data_dir):
                 err(f"{rel}: undecodable code {codes[0]!r} ({e})")
             if len(codes) > 1:
                 warn(f"{rel}: {len(codes)} code-like strings, the app uses the first")
+        # Heroes can't equip PvE-only skills: an error in the curated channel, a warning in other hero teams
+        # (some Discord posts are written for 8 human players and only reuse the slot numbering).
+        if (codes and HERO_SLOT_RE.match(f.name) and HERO_CHANNELS.match(rel.parts[0])
+                and not EIGHT_PLAYERS_RE.search(rel.parts[1])):
+            try:
+                bad = [pve_only[i] for i in decode(codes[0]) if i in pve_only]
+            except (ValueError, IndexError):
+                bad = []
+            if bad:
+                (err if rel.parts[0] == CURATED_CHANNEL else warn)(
+                    f"{rel}: hero slot has PvE-only skills heroes can't equip: {', '.join(bad)}")
         if not FILE_RE.match(f.stem):
             warn(f"{rel}: file name doesn't match '<slot> [a/b/c] <Prim-Sec> [note]'")
 
