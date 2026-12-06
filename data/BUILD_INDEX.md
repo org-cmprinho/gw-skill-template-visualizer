@@ -7176,7 +7176,7 @@ Domain of Anguish Hard Mode with seven Mesmer heroes (set your mercenary heroes 
 ### Team 7H GWAMM Hero Party - RoJ player
 
 ```
-Source: "Team 7H GWAMM Hero Party" by MilitaryMosquito, gw1builds.com
+Source: MilitaryMosquito, gw1builds.com
 https://www.gw1builds.com/b/TcPtcb6
 
 GWAMM Hero Party with a Ray of Judgment smiter as the player (01) and the Flex SoS ritualist replaced by a Healing Burst monk (08), so the team has a dedicated healer. Three shutdown mesmers (2x Energy Surge, Panic) plus Soul Twisting, no minions: avoids minion theft by Afflicted necros and losses to soul explosions, which suits the Winds of Change Cleansing quests in HM.
@@ -7212,7 +7212,7 @@ Afflicted notes for all Winds of Change teams (the other WoC notes below refer t
 ### Team 7H Xiclops WoC HM Easy Mode
 
 ```
-Source: "Team 8 Xiclops WoC HM "Easy Mode"" by Xiclops, gw1builds.com (2026-02-01; PvE, General, Hard Mode)
+Source: Xiclops, gw1builds.com (2026-02-01; PvE, General, Hard Mode)
 https://www.gw1builds.com/b/lmCELJA
 
 Built for Winds of Change Hard Mode with heavy mesmer shutdown (Psychic Instability, Ineptitude) plus a Panic minion master; see "Team 7H Anti-Healer RoJ" for the Afflicted kill order and usage.
@@ -7224,7 +7224,7 @@ Built for Winds of Change Hard Mode with heavy mesmer shutdown (Psychic Instabil
 ### Team 7H GWAMM Hero Party
 
 ```
-Source: "Team 7H GWAMM Hero Party" by MilitaryMosquito, gw1builds.com
+Source: MilitaryMosquito, gw1builds.com
 https://www.gw1builds.com/b/TcPtcb6
 
 The original general-purpose team; the author used it for Hard Mode mission running and two GWAMMs, and it works nearly everywhere except DoA HM and UW HM. Three shutdown mesmers (2x Energy Surge, Panic) plus Soul Twisting, no minions, which suits Afflicted content (see "Team 7H Anti-Healer RoJ"). The RoJ-player variant is "Team 7H GWAMM Hero Party - RoJ player".
