@@ -7172,3 +7172,16 @@ Domain of Anguish Hard Mode with seven Mesmer heroes (set your mercenary heroes 
 - Paragon: Centurion's insignias, +5 Soul Reaping spear, +30 Health shield.
 - A Necromancer MM can replace the 7th Mesmer: more stable, but the minions draw extra aggro.
 ```
+
+### Team 7H GWAMM Hero Party - RoJ player
+
+```
+Source: "Team 7H GWAMM Hero Party" by MilitaryMosquito, gw1builds.com
+https://www.gw1builds.com/b/TcPtcb6
+
+GWAMM Hero Party with a Ray of Judgment smiter as the player (01) and the Flex SoS ritualist replaced by a Healing Burst monk (08), so the team has a dedicated healer. Three shutdown mesmers (2x Energy Surge, Panic) plus Soul Twisting, no minions: avoids minion theft by Afflicted necros and losses to soul explosions, which suits the Winds of Change Cleansing quests in HM.
+- Slots: 01 Mo/X RoJ smiter (player), 02 N/Mo UA Prot, 03 N/Rt Healer, 04 Me/P Energy Surge, 05 Me/X Energy Surge, 06 Me/X Panic, 07 Rt/X Soul Twisting, 08 Mo/Rt Healing Burst.
+- Usage: let the Afflicted ball up, open with Panic and Ray of Judgment, kill the enemy monk or necro first and ritualists or rangers last.
+- Keep enemies bunched; don't bring heroes that scatter them.
+- Slots 02-07 are unchanged from the original team; the author names the flex slot as the first to drop for a required mission hero.
+```
