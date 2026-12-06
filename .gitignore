@@ -2,3 +2,8 @@ tools/.cache/
 __pycache__/
 *.pyc
 _site/
+
+# Claude Code: per-user permission rules, and this machine's preview config
+# (its runtimeExecutable is an absolute path on one computer)
+.claude/settings.local.json
+.claude/launch.json
