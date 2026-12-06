@@ -51,6 +51,16 @@ def read_notes(data_dir):
     return notes
 
 
+def read_meta(data_dir):
+    """data/meta.json: '<channel>/<build>' → {kind, player, content, needs, tags, title, source, author}."""
+    f = data_dir / "meta.json"
+    try:
+        meta = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    except (OSError, ValueError):
+        return {}
+    return meta if isinstance(meta, dict) else {}
+
+
 def scan(data_dir):
     """All .txt skill templates under data_dir, grouped by folder."""
     folders = {}
@@ -65,11 +75,15 @@ def scan(data_dir):
         rel = f.parent.relative_to(data_dir).as_posix()
         folders.setdefault(rel, []).append({"name": f.stem, "code": m.group(0)})
     notes = read_notes(data_dir)
+    meta = read_meta(data_dir)
     out = []
     for path, files in folders.items():
         parts = path.split("/")
         note = notes.get(norm(parts[-2]) + "/" + norm(parts[-1])) if len(parts) >= 2 else None
-        out.append({"path": path, "files": files, "note": note})
+        entry = {"path": path, "files": files, "note": note}
+        if len(parts) >= 2 and "/".join(parts[-2:]) in meta:
+            entry["meta"] = meta["/".join(parts[-2:])]
+        out.append(entry)
     return {"root": str(data_dir), "folders": out}
 
 

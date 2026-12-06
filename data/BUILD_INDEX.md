@@ -3,94 +3,7 @@
 Copy the folders inside Skills/ into Documents/Guild Wars/Templates/Skills/
 File names: <slot> [a/b/c = alternative] <primary-secondary> [note].  A-, B- prefixes = additional sections/variants within the same post.
 
-## team-build-test
-
-### Hi all, I am fairly noob but I am getting into team testing
-
-```
-Hi all, I am fairly noob but I am getting into team testing. My basic goal is to have 5 dps and 3 supports. Would love any feedback on my team build. Basically copied mesmerway but replaced SoS rit with a heal prot cleanse monk
-Me, E/W 7WS + conjure ice: https://guildwars.magical.ch/OQYTs4ITHi8BP6vYqRs+qYm8ZAA
-Peace and Harmony healprot monk: https://guildwars.magical.ch/OwAS8YIPKkv3FpLWPCI3VtI
-bip: https://guildwars.magical.ch/OAhjQsGWIP3hhWVV4N5GmVvLGA
-mesmer x3 with 5 soul reaping: https://guildwars.magical.ch/OQBDAWsCTnA5AmODBTPXAIg5ZA
-air ele: https://guildwars.magical.ch/OgBCgMzEgGtQ4gSj3gO03wCI
-st rit: https://guildwars.magical.ch/OACjAyhJZOYTr3jLcCNdmTuLGA
-```
-
-### Team Hero - Contagion Spike (Updated)
-
-```
-Team Hero – Contagion Spike     (Updated)
-Updated and improved version.
-The build is now more dynamic, with higher DPS, and also has additional survivability.
----
-Core Idea
-Spread conditions across entire enemy groups using Contagion, creating strong pressure, chain reactions, and massive condition spikes.
-And deal damage using Dark Aura.
----
-How it works:
-Contagion → whenever you gain a new condition, all nearby foes receive the same condition.
-,
-Fevered Dreams (Mesmer Hero) → spreads new conditions from the target to nearby enemies and can inflict Dazed if multiple conditions are present on the target.
-,
-This combination creates strong AoE condition pressure and continuous chain spreading across enemy groups.
----
-Damage Mechanic
-Foul Feast (condition transfer to self from ally)
-Transfers all conditions from an allied hero to you, while granting health and energy per condition removed.
-This makes it a reliable tool to consistently “trigger” Contagion through yourself.
-,
-Dark Aura (main damage source)
-Deals AoE damage whenever you lose health.
-This further strengthens the build’s synergy and damage loops.
-,
-Improvements in this version:
-Higher and more stable DPS
-,
-More dynamic gameplay flow
-,
-Anti-knockdown protection
-,
-Added health regeneration
-,
-Increased maximum HP via alcohol buffs
-,
-More controlled condition management through Foul Feast
-,
----
-Hero Codes:
-1) OAZEQYxGqHdzEJkAiTSTuFSHwUB (Sundering annyversaly Scythe "Sufferer" of Enchantment)
-2) OQhkAsC8gFKzJY6lDMd40hQG4iB
-3) OQhkAsB8gFK0NAC4EAJAHERQGwFD
-4) OghjgwMc4QXVLgfDgD5QhD0CXMA
-5) OAljUwGopSrBHVVBoBKgbh1Y7YA
-6) OAhjQoGYIP3hhWVV4N5imDzxJA
-7) OANCY8zkKRCYV1MBUzdlWU9A
-8) Owgj0wQc4QeRNgbE3NTfQg+D2EA
-⁠ᴛᴇᴀᴍ-ʜᴇʀᴏ-ᴄᴏɴᴛᴀɢɪᴏɴ⁠
-```
-
-### For a SoS healer player, the role is a bit too complex, but
-
-```
-For a SoS healer player, the role is a bit too complex, but it can be replaced with: OAOjEuiMpRCPTOSTrijTMTXTvgA / OAOjEuiMpRCPTOSTYMjTMTXTvgA Also, you can replace the current SoS with a Monk healer using GDW: OwAS0YITeRNgbE5gTf+Drivg Or a Resto Ritualist healer with GDW: OACiEykMJ8M5INtKSMNOxJexAA If the player wants to play an offensive SoS, then we replace him with one of the ES Mesmers instead. The hero resto setup can be changed to: OACjEuiKpSETYMMTCPTOSTjTciA
-```
-
-### Monk_Healing Burst
-
-```
-Monk_Healing Burst
-1) Owgj0wQc4QeRNg3N5gTfQgvgXMA or Owgj0wQc4QeRNg3N5gTfRgvgXMA
-2) Owgj0wQc4QeRNg3N5gTfSEvgXMA
-3) OwgT043AZyLqB8uJHc6bi4F8iBA
-4) OwgT043AZyLqB8uJHc6bT7F8iBA
-5) Owgj0wQc4QeRNgbE5gTf+DvgXMA
-6) Owgj0wQc4QeRNg3N5gTfgRvgXMA
-7) OwAS0YITeRNg3N5gTfQgSEvg or OwAS0YITeRNg3N5gTfRgSEvg
-8) OwAS0YITeRNgbE5gTfQg+Dvg or OwAS0YITeRNgbE5gTfRg+Dvg
-```
-
-## tactical-pve-teams-doa
+## elite-doa-tactical
 
 ### Team DOA Balance_SoS+Necro MM
 
@@ -493,7 +406,7 @@ The team needs resurrection scrolls
 8)OwAT02nCVqB0LSLKH8ua6DC8FEA
 ```
 
-## tactical-teams-urgoz
+## elite-urgoz-tactical
 
 ### tactical-teams-urgoz set 1
 
@@ -547,7 +460,7 @@ Option multi professions
 12) OwAS0YITMENgbE5gTfdRXEvg
 ```
 
-## teams-caller-interrupt-practice
+## team-caller-interrupt-practice
 
 ### PvE Team Build Caller + Interrupt practice_3
 
@@ -678,7 +591,7 @@ Team players_Order of the Vampire_Fast spike
 8) OAOj8MgMJT0gYTWPPOhTriWTOTA
 ```
 
-## teams-doa-reg
+## elite-doa-reg
 
 ### Team DOA- reg x4 mesmers
 
@@ -723,7 +636,7 @@ player)
 8) OACiAykMRDiNZ984EOBNZN5MBA /OAKjYhgMpS0gYTWPPOhTQTQHOTA ( if you use EoE for ST rit, need rune +3 Spawning Power, and staff +60hp)
 ```
 
-### Let's look at damage reduction options if the tank is not a
+### Team DoA reg_damage reduction without Defy Pain tank
 
 ```
 Let's look at damage reduction options if the tank is not a warrior with the Defy Pain skill. So that he can survive in a regular team without using the Shadow form. this is an Assassin OwFj0xfzITOMMMHMxgvl6PxZ0kA , or Dervish OgCjkqrLrSmXaXNXcXvlfb0kqiA  In this case, the position of player 2 Rit SOS and player 5 are responsible for reducing damage to the tank. How it looks in practice, SOS absorbs part of the damage with spirits, player 5 focuses on control. That is, the use of Ineptitude and Shared_Burden is strongly recommended for player 5, and it is important to explain his task to him. Also consider using a hybrid monk OwAT02nCVyLqBcjIH8ua6DC8FEA (In this case, it is recommended that another player take the resurrection skill.) What is the team composition in this case:
@@ -737,7 +650,7 @@ Let's look at damage reduction options if the tank is not a warrior with the Def
 8) OACiAykMRDiNZ984EOBNZN5MBA / OACjAyhDJT0gYTWPPOhTQTXMOTA /OAKjYhgMpS0gYTWPPOhTQTQHOTA ( if you use EoE for ST rit, need rune +3 Spawning Power, and staff +60hp)
 ```
 
-## teams-urgoz-reg
+## elite-urgoz-reg
 
 ### Team-Urgoz-reg_mm balance
 
@@ -775,7 +688,7 @@ Team-Urgoz-reg_hr balance
 12) OwAS0YITMENgbE5gTfdRXEvg
 ```
 
-## teams-deep-reg
+## elite-deep-reg
 
 ### Team-Deep-reg_balance
 
@@ -795,7 +708,7 @@ Team-Deep-reg_balance
 12) OwAS0YITMENgbE5gTfdRXEvg
 ```
 
-## teams-soo
+## elite-soo
 
 ### Team-SoO_ Star Burst spike
 
@@ -853,7 +766,7 @@ Team-SoO_Reg
 8) OACiAykMRDiNZ984EOROBN5MBA
 ```
 
-## team-heroes-st-prot-balance
+## team-hero-st-prot-balance
 
 ### Team heroes-Basic-balance (updated version)
 
@@ -911,7 +824,7 @@ Earlier versions of the team.
 ⁠sᴄʀᴇᴇɴsʜᴏᴛs-sᴛʀᴇᴀᴍs⁠
 ```
 
-### Team-hero-balance_Сasters Sos players version (upgrade)
+### Team-hero-balance_Casters Sos players version (upgrade)
 
 ```
 Team-hero-balance_Сasters/Sos players version (upgrade)
@@ -980,7 +893,7 @@ Team-hero-balance_Pi version for melee
 8)Owgj0wQc4QeRNgbE3NTfQg+D2EA / Owgj0wQc4QeRNgbE3NTfQg+DXMA
 ```
 
-## team-heroes-speed-balance
+## team-hero-speed-balance
 
 ### Team Heroes - Speed Balance
 
@@ -997,7 +910,7 @@ Team Heroes – Speed Balance
 ⁠ᴛᴇᴀᴍ-ʙᴜɪʟᴅ-ᴛᴇsᴛ⁠
 ```
 
-## team-heroes-two-monks-balance
+## team-hero-two-monks-balance
 
 ### Team-heroes-balance_two monks
 
@@ -1160,7 +1073,7 @@ Monk – Prot Life Sheath Player
 7) OwAT0mHDZaMSLqeIH8uqlwm4FEA
 ```
 
-## team-heroes-st-prot-general
+## team-hero-st-prot-general
 
 ### Team-heroes-balanced-general-aggression_for melee
 
@@ -1266,9 +1179,10 @@ Team heroes_ update_Well of Power
 6) OAhjQoGYIP3hHRVV4N5kmDzxJA
 7) OAhjQoGYIPbBwWVV4N5kmDzqHA
 8) OACjAyhDJPYTr3jLcCNJnWTnJA
+Also posted in the team-hero-fevered-dreams channel as "Team heroes_ PI+FD_update_Well of Power" (identical codes).
 ```
 
-## teams_5-heroes
+## team-5-heroes
 
 ### Team- 5 heroes for caster player_option with sos
 
@@ -1387,7 +1301,7 @@ Team- 5 heroes for melee player_option with mm
 ⁠sᴄʀᴇᴇɴsʜᴏᴛs-sᴛʀᴇᴀᴍs⁠
 ```
 
-## teams_3-heroes
+## team-3-heroes
 
 ### Team_3-hero for melee
 
@@ -1411,7 +1325,7 @@ Team_3-hero for caster
 Equipment heroes: #⁠equipment-heroes
 ```
 
-## support-team_for-prot-monk
+## team-hero-support-for-prot-monk
 
 ### Support Team_for prot monk player
 
@@ -1532,7 +1446,7 @@ Equipment heroes: ⁠ᴇǫᴜɪᴘᴍᴇɴᴛ-ʜᴇʀᴏᴇs
 ⁠ᴛᴇᴀᴍ-ʙᴜɪʟᴅ-ᴛᴇsᴛ⁠
 ```
 
-### Replace Call of Protection with Otyugh's Cry and Use Guided
+### Team Rangerway ultimate_Otyugh's Cry_Guided Weapon
 
 ```
 Replace Call of Protection with Otyugh's Cry and Use Guided Weapon if blocking is a problem.
@@ -1548,7 +1462,7 @@ Switch weapon modes when you need to.
 Equipment heroes: ⁠ᴇǫᴜɪᴘᴍᴇɴᴛ-ʜᴇʀᴏᴇs
 ```
 
-### Use Multi-weapon modes, for different enemies
+### Team Rangerway ultimate_multi-weapon modes
 
 ```
 Use Multi-weapon modes, for different enemies
@@ -1563,7 +1477,7 @@ Use Multi-weapon modes, for different enemies
 Equipment heroes: ⁠ᴇǫᴜɪᴘᴍᴇɴᴛ-ʜᴇʀᴏᴇs
 ```
 
-### Micro Find Their Weakness! for a deep wound to his enemies o
+### Team Rangerway ultimate_Find Their Weakness micro
 
 ```
 Micro "Find Their Weakness!" for a deep wound to his enemies or Just quickly change your weapon and the hero will use it on you
@@ -1974,20 +1888,6 @@ Heroes combo perfectly with the Fevered Dreams player skill, allowing you to int
 Equipment heroes: ⁠ᴇǫᴜɪᴘᴍᴇɴᴛ-ʜᴇʀᴏᴇs
 ```
 
-### Team heroes_ PI+FD_update_Well of Power
-
-```
-Team heroes_ PI+FD_update_Well of Power
-1) OQZCAswUIUOwNlNopjGQbJyA
-2)OQhkAsC8gFKzJY6lDMd40hQG4iB
-3)OQhkAsC8gFKzJY6lDMd40hQG4iB
-4) OQhkAsB8gFK0NAC4EAJAHERQGwFD
-5) OAljUwGopSrBUBKg4BbhVV1Y7YA
-6) OAhjQoGYIP3hHRVV4N5kmDzxJA
-7) OAhjQoGYIPbBwWVV4N5kmDzqHA
-8) OACjAyhDJPYTr3jLcCNJnWTnJA
-```
-
 ### Team heroes_Fevered Dreams+Awe_Well of Power
 
 ```
@@ -2152,7 +2052,7 @@ This build buffs often-hitting builds (Strength of Honor/Order of Pain/Splinter 
 Equipment heroes: ⁠ᴇǫᴜɪᴘᴍᴇɴᴛ-ʜᴇʀᴏᴇs
 ```
 
-## team_hero-compact-backline_2necro
+## team-hero-compact-backline-2necro
 
 ### Team_7 hero-compact-backline 2necro_Zei Ri version (any supp
 
@@ -2229,7 +2129,7 @@ Team_7 hero-compact-backline 2necro_mercenary Hero version
 Equipment heroes: ⁠ᴇǫᴜɪᴘᴍᴇɴᴛ-ʜᴇʀᴏᴇs
 ```
 
-## team-heroes-st-bip-hburst-compac-backline
+## team-hero-st-bip-hburst-compact-backline
 
 ### Team-heroes-st-bip-hburst-compac backline_For melee Ranger
 
@@ -2293,7 +2193,7 @@ It is recommended to utilize skills such as "You Move Like a Dwarf!" a condition
 Equipment heroes: ⁠ᴇǫᴜɪᴘᴍᴇɴᴛ-ʜᴇʀᴏᴇs
 ```
 
-## team-hero-discord_others
+## team-hero-discord-others
 
 ### Team-hero-discord_two-monks
 
@@ -2967,7 +2867,7 @@ Team Balthazar_Shockwave_for HR paragon player
 8)OAOj4ggMpOYTr3jLcaNdmuk5BA
 ```
 
-## team-hero-ele_dot
+## team-hero-ele-dot
 
 ### Team-hero-x2 Savannah Heat_x2 Unsteady Ground_DoT
 
@@ -3140,7 +3040,7 @@ Team-hero-Weapons of Three Forges_Resto player's version
 Equipment heroes: ⁠ᴇǫᴜɪᴘᴍᴇɴᴛ-ʜᴇʀᴏᴇs
 ```
 
-## team_hero-three-animate-flesh-golems
+## team-hero-three-animate-flesh-golems
 
 ### Team_hero-three-animate-flesh-golems (update)
 
@@ -3241,7 +3141,7 @@ Team Grasping Was Kuurong_for Rt
 8)OACjAyhDJPYTr3jLcCNJnWTnJA
 ```
 
-## team-hero-sos_spirits-way
+## team-hero-sos-spirits-way
 
 ### Team hero Sos_spirits-way
 
@@ -3288,7 +3188,7 @@ Team hero Spirit's Strength_Spiritway
 Equipment heroes:  ⁠ᴇǫᴜɪᴘᴍᴇɴᴛ-ʜᴇʀᴏᴇs
 ```
 
-## team-hero-vor_ss_glimmer
+## team-hero-vor-ss-glimmer
 
 ### Team heroes-st-prot-Vor+SS_for melee Player (update)
 
@@ -3358,7 +3258,7 @@ The team also has good backline support
 Equipment heroes:  ⁠ᴇǫᴜɪᴘᴍᴇɴᴛ-ʜᴇʀᴏᴇs
 ```
 
-## team-hero-paragorn-support
+## team-hero-paragon-support
 
 ### Team heroes- st prot_Bip paragon support
 
@@ -3440,7 +3340,7 @@ Team heroes-monk prot_Motivation paragon support (update)
 Equipment heroes: ⁠ᴇǫᴜɪᴘᴍᴇɴᴛ-ʜᴇʀᴏᴇs
 ```
 
-## team_physical-balanced
+## team-physical-balanced
 
 ### Team_Physical balanced_for melee
 
@@ -3615,7 +3515,7 @@ Team_Physical balanced_for Me Fevered Dreams
 8) OACjAyhDJPYTr3jLcCNdmWTqJA
 ```
 
-## teams-heroes-physical-pressure
+## team-hero-physical-pressure
 
 ### Team-7 hero-physical pressure_R_Paraway
 
@@ -4205,7 +4105,7 @@ Equipment heroes: ⁠ᴇǫᴜɪᴘᴍᴇɴᴛ-ʜᴇʀᴏᴇs
 see also ⁠ᴛᴇᴀᴍs-ʜᴇʀᴏᴇs-ᴘʜʏsɪᴄᴀʟ-ᴘʀᴇssᴜʀᴇ⁠
 ```
 
-### Team-7 hero-physical pressure_ST prot_Double rangers_Para_fo (2)
+### Team-7 hero-physical pressure_ST prot_Double rangers_Para (2)
 
 ```
 Team-7 hero-physical pressure_ST prot_Double rangers_Para_for melee player (update+)
@@ -4844,7 +4744,7 @@ Team_TaO Spearstorm
 ⁠ᴛᴇᴀᴍ-ʙᴜɪʟᴅ-ᴛᴇsᴛ⁠
 ```
 
-## team-heroes-stunning-strike
+## team-hero-stunning-strike
 
 ### Team_Stunning Strike_Ranger player_25_1
 
@@ -4916,7 +4816,7 @@ Team heroes_TAO_x2 Stunning strike_Assasin
 8)OAOj4ggMpOYTr3jLcCNdmWz5BA
 ```
 
-## teams_physical-adrenaline
+## team-physical-adrenaline
 
 ### Team_Physical adrenaline_Eviscerate
 
@@ -5079,7 +4979,7 @@ Team heroes_HR Phalanx
 8) OwUUMw2+SIOexNydb67PqH31MAA
 ```
 
-## team-hero_petway
+## team-hero-petway
 
 ### Team- 7 Hero_ x3 Petway meta back line
 
@@ -5712,7 +5612,45 @@ Equipment heroes:  ⁠ᴇǫᴜɪᴘᴍᴇɴᴛ-ʜᴇʀᴏᴇs
 ### Team-hero-Contagion spike
 
 ```
-Team-hero-Contagion spike
+Team Hero – Contagion Spike     (Updated)
+Updated and improved version.
+The build is now more dynamic, with higher DPS, and also has additional survivability.
+---
+Core Idea
+Spread conditions across entire enemy groups using Contagion, creating strong pressure, chain reactions, and massive condition spikes.
+And deal damage using Dark Aura.
+---
+How it works:
+Contagion → whenever you gain a new condition, all nearby foes receive the same condition.
+,
+Fevered Dreams (Mesmer Hero) → spreads new conditions from the target to nearby enemies and can inflict Dazed if multiple conditions are present on the target.
+,
+This combination creates strong AoE condition pressure and continuous chain spreading across enemy groups.
+---
+Damage Mechanic
+Foul Feast (condition transfer to self from ally)
+Transfers all conditions from an allied hero to you, while granting health and energy per condition removed.
+This makes it a reliable tool to consistently “trigger” Contagion through yourself.
+,
+Dark Aura (main damage source)
+Deals AoE damage whenever you lose health.
+This further strengthens the build’s synergy and damage loops.
+,
+Improvements in this version:
+Higher and more stable DPS
+,
+More dynamic gameplay flow
+,
+Anti-knockdown protection
+,
+Added health regeneration
+,
+Increased maximum HP via alcohol buffs
+,
+More controlled condition management through Foul Feast
+,
+---
+Hero Codes:
 1) OAZEQYxGqHdzEJkAiTSTuFSHwUB (Sundering annyversaly Scythe "Sufferer" of Enchantment)
 2) OQhkAsC8gFKzJY6lDMd40hQG4iB
 3) OQhkAsB8gFK0NAC4EAJAHERQGwFD
@@ -5721,6 +5659,7 @@ Team-hero-Contagion spike
 6) OAhjQoGYIP3hhWVV4N5imDzxJA
 7) OANCY8zkKRCYV1MBUzdlWU9A
 8) Owgj0wQc4QeRNgbE3NTfQg+D2EA
+⁠ᴛᴇᴀᴍ-ʜᴇʀᴏ-ᴄᴏɴᴛᴀɢɪᴏɴ⁠
 ```
 
 ## team-hero-no-bip
@@ -5994,7 +5933,7 @@ Pre-Starting Skill Set - Step 1
 8) OwAT043A5pikR2I3N6KIplIAAA
 ```
 
-### Step 2 - The next important step is group mobility, as this
+### Step 2 - Group mobility
 
 ```
 Step 2 - The next important step is group mobility, as this affects the overall speed of completing quests.
@@ -6151,7 +6090,7 @@ Customization option for Dervish
 OgCikys8cgluDYuv4G7OeH3A or AaACdgJd9ctDKuhdNeNuB
 ```
 
-### You can also replace the Caster Hero with a melee hero. For
+### Option - melee hero instead of caster hero
 
 ```
 You can also replace the Caster Hero with a melee hero. For individual missions.
@@ -6162,7 +6101,7 @@ To do this, you can use the team settings for the melee player
 5)  OQASEZJPG2oCUhqoUuKjPBA (Koss axe) consider using zealous axe mod*
 ```
 
-### Primary upgrade - Step 3. Start right after creating the tea
+### Step 3 - Primary upgrade
 
 ```
 Primary upgrade - Step 3. Start right after creating the team build.
@@ -6254,7 +6193,7 @@ Team Skills Set - Step 7
 8) Owgj0wQc4Q1VNgbE3N+DTfQgXMA
 ```
 
-### Step 8. Next build update very close. Right after Dzagonur B
+### Step 8. Update after Dzagonur Bastion
 
 ```
 Step 8. Next build update very close. Right after Dzagonur Bastion.
@@ -6383,7 +6322,7 @@ Team Skills Set - Step 9.
 ⁠ᴛᴇᴀᴍ-ʙᴜɪʟᴅ-ᴛᴇsᴛ⁠
 ```
 
-## builds-heroes
+## hero-builds
 
 ### Monk heal_hero builds
 
@@ -6514,6 +6453,13 @@ Paragon_hero builds
 OQMT404K1xuEVEKUFlihVrMPAA
 7) OQYTo0oKX6IKqoScvSpQrwWwwCA
 8) OQcTE5O/nxu4wYYHsgy4bCi7AA
+```
+
+
+### SoS healer replacement options
+
+```
+For a SoS healer player, the role is a bit too complex, but it can be replaced with: OAOjEuiMpRCPTOSTrijTMTXTvgA / OAOjEuiMpRCPTOSTYMjTMTXTvgA Also, you can replace the current SoS with a Monk healer using GDW: OwAS0YITeRNgbE5gTf+Drivg Or a Resto Ritualist healer with GDW: OACiEykMJ8M5INtKSMNOxJexAA If the player wants to play an offensive SoS, then we replace him with one of the ES Mesmers instead. The hero resto setup can be changed to: OACjEuiKpSETYMMTCPTOSTjTciA
 ```
 
 ## warrior-builds
@@ -6791,7 +6737,7 @@ Cultist's Fervor
 8) OAhjQwGooSmMGCDN0ldCriYMeTA
 ```
 
-### These are the main builds I use most often
+### Necromancer main builds
 
 ```
 These are the main builds I use most often.
@@ -6893,7 +6839,7 @@ https://wiki.guildwars.com/wiki/Arc_Lightning you can add here
 https://wiki.guildwars.com/wiki/Teinai's_Wind  If burning provided by team
 ```
 
-### Other options. Air support builds
+### Elementalist Air support options
 
 ```
 Other options. Air support builds
@@ -6912,7 +6858,7 @@ OgVCgMz0CIO43gO0Sw4gFX4A
 OgBCgMz0CIO43gO04gFX4gLI
 ```
 
-### A few build options Searing Flames that you can use as well
+### Elementalist Searing Flames options
 
 ```
 A few build options Searing Flames that you can use as well
@@ -7066,7 +7012,7 @@ Channeling Magic_support Rit
 8) OQOjUqmLqShfzgWY1bXYmR5iubA
 ```
 
-### I use my parangon like this most of the times. It is not alw
+### Paragon main builds
 
 ```
 I use my parangon like this most of the times. It is not always the most pleasant build, as you have to keep spamming you are in flame, but it is very efficient, even for high level hard mode, i'd say.
