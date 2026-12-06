@@ -1,0 +1,41 @@
+name: Claude Code
+
+# Runs Claude when someone mentions @claude in an issue, a pull request comment or a review.
+# The action only responds to users with write access to the repository.
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  issues:
+    types: [opened, assigned]
+  pull_request_review:
+    types: [submitted]
+
+jobs:
+  claude:
+    if: |
+      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
+      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
+      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||
+      (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write # Exchanged for a Claude GitHub App token
+      actions: read # Lets Claude read CI results on pull requests
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Run Claude Code
+        uses: anthropics/claude-code-action@v1
+        with:
+          # Set one of these repository secrets: ANTHROPIC_API_KEY for an API key from the Claude Console,
+          # or CLAUDE_CODE_OAUTH_TOKEN for a Claude subscription (create it with `claude setup-token`).
+          # The action uses whichever is set; an unset secret is passed as an empty string and ignored.
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
