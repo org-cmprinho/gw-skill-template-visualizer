@@ -17,6 +17,10 @@ prefixes and the metadata fields are in [`data/README.md`](data/README.md). Back
 
 ## Adding a build or team
 
+To suggest one without making the change yourself, open a
+[Build request](https://github.com/org-cmprinho/gw-skill-template-visualizer/issues/new?template=build-request.yml)
+issue. A maintainer reviews it and may ask Claude (`@claude implement this`) to follow the steps below.
+
 1. Create `data/Skills/<channel>/<build>/` and one `.txt` per slot containing only the template code.
 2. Add a note to `data/BUILD_INDEX.md`: a `### <build>` heading under the `## <channel>` heading,
    followed by the original post or your notes (source, author, usage).
