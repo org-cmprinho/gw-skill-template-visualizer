@@ -163,10 +163,13 @@ python3 tools/check_data.py --strict # warnings fail too
 - notes: every build folder needs a `## <channel>` / `### <build>` heading in a `.md` under `data/`,
   every such heading needs a folder, and no two folders or headings may share a note key. Keys are
   compared the way the app matches them: lowercase, only ASCII letters and digits;
+- hero slots (`02`–`08`) in `team-7-heroes-pve` with PvE-only skills (title skills like Seed of Life,
+  Selfless Spirit, "I Am Unstoppable!", or skills like Heroic Refrain): heroes can't equip them. In other
+  `team-hero-*` channels this is a warning, and versions "for 8 players" are skipped (those slots are people);
 - metadata: every build folder needs an entry in `data/meta.json` and every entry a folder; fields and
   values must follow `data/README.md`, "Metadata".
 
-**Warnings** (clean-up candidates, see issue #6): non-ASCII names, identical build folders, extra
+**Warnings** (clean-up candidates, see issue #6): PvE-only skills in hero slots outside `team-7-heroes-pve`, non-ASCII names, identical build folders, extra
 code-like strings in a file, file names that don't follow `<slot> [a/b/c] <Prim-Sec> [note]` (section
 prefixes like `B-05` and `x` extras are fine, GWToolbox export reads them).
 

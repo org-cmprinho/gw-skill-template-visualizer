@@ -35,7 +35,27 @@ META_ENUMS = {
     "needs": {"mercenaries", "zei-ri", "razah", "pets", "consumables"},
 }
 META_FIELDS = {"kind", "player", "content", "needs", "tags", "title", "source", "author"}
+META_OPTIONAL = {"player_bars"}  # file-name prefixes of player bars in a hero team, e.g. ["C-", "08"]
 TAG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+
+
+def load_pve_only():
+    """Skill ids heroes can't equip: title-track skills ("… rank") and other PvE-only skills."""
+    import json as _json
+    f = ROOT / "resources" / "skills.json"
+    try:
+        skills = _json.loads(f.read_text(encoding="utf-8"))["skills"]
+    except (OSError, ValueError, KeyError):
+        return {}
+    return {int(i): v["name"] for i, v in skills.items()
+            if (v.get("attr") or "").endswith(" rank") or "PvE" in (v.get("desc") or "")}
+
+
+# Hero slots: 02-08 (with optional a/b/c and section prefix), not 01 (player) and not x extras.
+HERO_SLOT_RE = re.compile(r"^(?:[A-Z]-)?(0[2-8])(?: [a-z])? ")
+HERO_CHANNELS = re.compile(r"^(team-7-heroes-pve|team-hero-)")
+CURATED_CHANNEL = "team-7-heroes-pve"
+EIGHT_PLAYERS_RE = re.compile(r"8[- ]players", re.I)  # versions for 8 human players: slots 02-08 aren't heroes
 
 
 def decode(code):
@@ -99,6 +119,12 @@ def check(data_dir):
     roots = {p.relative_to(data_dir).parts[0] for p in txts}
     skills_root = data_dir / "Skills" if roots == {"Skills"} else data_dir
 
+    pve_only = load_pve_only()
+    try:
+        _meta = json.loads((data_dir / "meta.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        _meta = {}
+    player_bars = {k: tuple(v.get("player_bars", [])) for k, v in _meta.items() if isinstance(v, dict)}
     builds = defaultdict(list)  # build folder -> files
     first_code = {}  # file -> first code-like string
     for f in txts:
@@ -121,6 +147,18 @@ def check(data_dir):
                 err(f"{rel}: undecodable code {codes[0]!r} ({e})")
             if len(codes) > 1:
                 warn(f"{rel}: {len(codes)} code-like strings, the app uses the first")
+        # Heroes can't equip PvE-only skills: an error in the curated channel, a warning in other hero teams
+        # (some Discord posts are written for 8 human players and only reuse the slot numbering).
+        if (codes and HERO_SLOT_RE.match(f.name) and HERO_CHANNELS.match(rel.parts[0])
+                and not EIGHT_PLAYERS_RE.search(rel.parts[1])
+                and not f.name.startswith(player_bars.get(f"{rel.parts[0]}/{rel.parts[1]}", ()))):
+            try:
+                bad = [pve_only[i] for i in decode(codes[0]) if i in pve_only]
+            except (ValueError, IndexError):
+                bad = []
+            if bad:
+                (err if rel.parts[0] == CURATED_CHANNEL else warn)(
+                    f"{rel}: hero slot has PvE-only skills heroes can't equip: {', '.join(bad)}")
         if not FILE_RE.match(f.stem):
             warn(f"{rel}: file name doesn't match '<slot> [a/b/c] <Prim-Sec> [note]'")
 
@@ -180,8 +218,8 @@ def check(data_dir):
             if not isinstance(m, dict):
                 err(f"meta.json: {key!r} is not an object")
                 continue
-            if set(m) != META_FIELDS:
-                missing, extra = META_FIELDS - set(m), set(m) - META_FIELDS
+            if not META_FIELDS <= set(m) <= META_FIELDS | META_OPTIONAL:
+                missing, extra = META_FIELDS - set(m), set(m) - META_FIELDS - META_OPTIONAL
                 err(f"meta.json: {key!r} fields: missing {sorted(missing)}, unknown {sorted(extra)}")
             if m.get("kind") not in META_ENUMS["kind"]:
                 err(f"meta.json: {key!r} kind {m.get('kind')!r} not in {sorted(META_ENUMS['kind'])}")
@@ -195,6 +233,9 @@ def check(data_dir):
             for field in ("title", "author"):
                 if m.get(field) is not None and not (isinstance(m[field], str) and m[field].strip()):
                     err(f"meta.json: {key!r} {field} must be a non-empty string or null")
+            pb = m.get("player_bars", [])
+            if not isinstance(pb, list) or any(not isinstance(x, str) or not x for x in pb):
+                err(f"meta.json: {key!r} player_bars must be a list of file-name prefixes")
             src = m.get("source")
             if src is not None and not (isinstance(src, str) and re.match(r"^https?://\S+$", src)):
                 err(f"meta.json: {key!r} source must be an http(s) URL or null")

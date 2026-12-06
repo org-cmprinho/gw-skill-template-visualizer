@@ -28,7 +28,9 @@ issue. A maintainer reviews it and may ask Claude (`@claude implement this`) to 
    ```json
    "team-hero-gust/Team hero-Gust_ST prot- for Me Pi caster Player": {"kind": "team", "player": ["Me"], "content": ["general-hm"], "needs": [], "tags": ["st-prot"], "title": null, "source": null, "author": null},
    ```
-4. Run `python3 tools/check_data.py` and fix every error.
+4. Run `python3 tools/check_data.py` and fix every error. Hero slots (`02`–`08`) must not contain PvE-only
+   skills (title skills such as Seed of Life or Selfless Spirit, or skills like Heroic Refrain): heroes can't
+   equip them, only the player can (at most three).
 
 ## Renaming channels or builds
 

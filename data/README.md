@@ -47,6 +47,7 @@ Every build folder needs a `## <channel>` / `### <build>` note heading in `BUILD
 | `needs` | `mercenaries`, `zei-ri`, `razah`, `pets`, `consumables` |
 | `tags` | free lowercase-hyphen words, e.g. `mesmerway`, `smite`, `st-prot`, `two-monks`, `minions`, `spike`, `anti-heal` |
 | `title` | full title when the folder name is cut off, else `null` |
+| `player_bars` | optional: file-name prefixes of bars meant for a human player inside a hero team (e.g. `["08"]`, `["C-", "D-"]`); `tools/check_data.py` then doesn't flag their PvE-only skills |
 | `source`, `author` | link and author of the original post, or `null` (Discord posts: see the credit in the main README) |
 
 The first version was derived from folder names (player profession from "for melee", "for HR player", … or slot `01`; tags from keywords) and curated by hand for `team-7-heroes-pve`. Corrections are welcome: edit the line and run `tools/check_data.py`.

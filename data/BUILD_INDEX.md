@@ -996,6 +996,11 @@ Equipment heroes: ⁠ᴇǫᴜɪᴘᴍᴇɴᴛ-ʜᴇʀᴏᴇs
 Updated version of the team is now available
 All hero codes and setup variations can be found here:
 ⁠ᴛᴇᴀᴍ-ʜᴇʀᴏᴇs-ᴛᴡᴏ-ᴍᴏɴᴋs-ʙᴀʟᴀɴᴄᴇ⁠
+
+Hero check (repo note, 2026-12-06): heroes can't equip PvE-only skills (title skills such as Seed of Life, Selfless Spirit, Great Dwarf Weapon, "I Am Unstoppable!", Cry of Pain).
+- The 08 variants are the monk player's bars (01 is the melee hero), so their PvE-only skills are fine there.
+- If a hero runs slot 08, use these versions with Guardian and Heaven's Delight instead of Seed of Life and Selfless Spirit (same attributes):
+  08 a OwAS8YIPjRtY9QgcXrJ2kuI / 08 b OwAS8YIPjRtY9QgcXbJ2kuI / 08 c OwAT0mHD5ZmoFrHCk7qCxm0FB
 ```
 
 ### Team_two-monks_Version for 8-players
@@ -1071,6 +1076,10 @@ In both cases, this serves as an alternative to the Mesmer’s Shared Burden or 
 OwUTMwHD1ZMqFrH31WyyPDYTAA
 Monk – Prot Life Sheath Player
 7) OwAT0mHDZaMSLqeIH8uqlwm4FEA
+
+Hero check (repo note, 2026-12-06): heroes can't equip PvE-only skills (title skills such as Seed of Life, Selfless Spirit, Great Dwarf Weapon, "I Am Unstoppable!", Cry of Pain).
+- The C- to G- files are the "Other roles" bars for a human player taking that role; they may use PvE-only skills.
+- If a hero fills a role, use the hero bars 1-8 at the top of this post instead; e.g. the BiP role: hero bar 6 rather than D-06, and the monks: hero bars 7 and 8 rather than D-07 / E-07 / G-07.
 ```
 
 ## team-hero-st-prot-general
@@ -3996,6 +4005,9 @@ Monk player version
 8) OwAS8YITzEaR1D5g3VKE2Evg
 ⁠ᴛᴇᴀᴍ-ʙᴜɪʟᴅ-ᴛᴇsᴛ⁠
 Equipment heroes: ⁠ᴇǫᴜɪᴘᴍᴇɴᴛ-ʜᴇʀᴏᴇs
+
+Hero check (repo note, 2026-12-06): heroes can't equip PvE-only skills (title skills such as Seed of Life, Selfless Spirit, Great Dwarf Weapon, "I Am Unstoppable!", Cry of Pain).
+- B-08 (Monk player version) is a hero but has Seed of Life and Selfless Spirit. Hero version with Guardian and Heaven's Delight instead (same attributes): OwAS8YIPzEtY9QgcXVI2kuI
 ```
 
 ### Team-heroes-x2 Ranger_Para spike_STprot- for melee
@@ -6460,6 +6472,9 @@ OQMT404K1xuEVEKUFlihVrMPAA
 
 ```
 For a SoS healer player, the role is a bit too complex, but it can be replaced with: OAOjEuiMpRCPTOSTrijTMTXTvgA / OAOjEuiMpRCPTOSTYMjTMTXTvgA Also, you can replace the current SoS with a Monk healer using GDW: OwAS0YITeRNgbE5gTf+Drivg Or a Resto Ritualist healer with GDW: OACiEykMJ8M5INtKSMNOxJexAA If the player wants to play an offensive SoS, then we replace him with one of the ES Mesmers instead. The hero resto setup can be changed to: OACjEuiKpSETYMMTCPTOSTjTciA
+
+Hero check (repo note, 2026-12-06): heroes can't equip PvE-only skills (title skills such as Seed of Life, Selfless Spirit, Great Dwarf Weapon, "I Am Unstoppable!", Cry of Pain).
+- x1 a to x1 d are bars for a human player in that role (Great Dwarf Weapon, Seed of Life, Selfless Spirit); x1 e is the hero Resto setup and has no PvE-only skills.
 ```
 
 ## warrior-builds
@@ -7184,6 +7199,7 @@ GWAMM Hero Party with a Ray of Judgment smiter as the player (01) and the Flex S
 - Usage: let the Afflicted ball up, open with Panic and Ray of Judgment, kill the enemy monk or necro first and ritualists or rangers last.
 - Keep enemies bunched; don't bring heroes that scatter them.
 - Slots 02-07 are unchanged from the original team; the author names the flex slot as the first to drop for a required mission hero.
+- Slot 08 is a hero, so it has no PvE-only skills (heroes can't equip them): Heaven's Delight and Dwayna's Kiss replace Seed of Life and Selfless Spirit from the player version of this Healing Burst bar (Healing Prayers 12, Divine Favor 12, Restoration Magic 3).
 ```
 
 
@@ -7195,6 +7211,7 @@ Source: assembled for this repo from bars already in data/ plus PvX (no single s
 Anti-healer team for a Ray of Judgment smiter player (01). Afflicted mobs have monks, necros and ritualists that keep each other alive (e.g. Cleansing Shadow's Passage HM), so it uses shutdown on the enemy healers (Panic, Energy Surge, Diversion, Cry of Frustration), AoE on the clumped Afflicted, Spiritual Pain against ritualist spirits, and shouts as well as enchantments because Mesmer and Necro soul explosions strip enchantments.
 - Slots: 01 Mo/X RoJ smiter (player), 02 Me/Rt Panic, 03 Me/Rt Energy Surge, 04 Me/Rt Diversion interrupt, 05 Rt/P SoS, 06 Mo/P RoJ + shouts, 07 Mo/Rt Healing Burst, 08 Mo/X Aura of Faith prot.
 - Reused bars: 01 and 03 are from the RoJway team, 02 from team-hero-paragon-support, 05 is Xiclops' SoS, 06 is RoJway slot 06, 07 from team-hero-dual-melee (version for 8 players), 08 from monk-builds (Light prot).
+- 07 and 08 are heroes, so their PvE-only skills from the player originals are replaced (heroes can't equip PvE-only skills): 07 Heaven's Delight and Dwayna's Kiss instead of Seed of Life and Selfless Spirit; 08 Spirit Bond and Guardian instead of Seed of Life and Selfless Spirit.
 - Slot 04 (Diversion) is self-made and untested: no Diversion bar existed in data/, so it was encoded with the same algorithm as web/app.js and round-trip checked (Fast Casting 10, Domination 12, Inspiration 8, Restoration 2).
 - Swap 1: if enchantment removal hurts slot 08, use Xiclops' N/Rt Curse Healer (OAhjYgHaIPPV7wnoqKNncDzqHAA; spirit and Restoration healing, not enchantment based).
 - Swap 2: for more AoE, replace slot 04 with Xiclops' N/Me Panic Minion Master (OAVDIaxGS0AoBHVbhKgNflMVBA).
