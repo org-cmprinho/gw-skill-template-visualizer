@@ -996,6 +996,11 @@ Equipment heroes: ⁠ᴇǫᴜɪᴘᴍᴇɴᴛ-ʜᴇʀᴏᴇs
 Updated version of the team is now available
 All hero codes and setup variations can be found here:
 ⁠ᴛᴇᴀᴍ-ʜᴇʀᴏᴇs-ᴛᴡᴏ-ᴍᴏɴᴋs-ʙᴀʟᴀɴᴄᴇ⁠
+
+Hero check (repo note, 2026-12-06): heroes can't equip PvE-only skills (title skills such as Seed of Life, Selfless Spirit, Great Dwarf Weapon, "I Am Unstoppable!", Cry of Pain).
+- The 08 variants are the monk player's bars (01 is the melee hero), so their PvE-only skills are fine there.
+- If a hero runs slot 08, use these versions with Guardian and Heaven's Delight instead of Seed of Life and Selfless Spirit (same attributes):
+  08 a OwAS8YIPjRtY9QgcXrJ2kuI / 08 b OwAS8YIPjRtY9QgcXbJ2kuI / 08 c OwAT0mHD5ZmoFrHCk7qCxm0FB
 ```
 
 ### Team_two-monks_Version for 8-players
@@ -1071,6 +1076,10 @@ In both cases, this serves as an alternative to the Mesmer’s Shared Burden or 
 OwUTMwHD1ZMqFrH31WyyPDYTAA
 Monk – Prot Life Sheath Player
 7) OwAT0mHDZaMSLqeIH8uqlwm4FEA
+
+Hero check (repo note, 2026-12-06): heroes can't equip PvE-only skills (title skills such as Seed of Life, Selfless Spirit, Great Dwarf Weapon, "I Am Unstoppable!", Cry of Pain).
+- The C- to G- files are the "Other roles" bars for a human player taking that role; they may use PvE-only skills.
+- If a hero fills a role, use the hero bars 1-8 at the top of this post instead; e.g. the BiP role: hero bar 6 rather than D-06, and the monks: hero bars 7 and 8 rather than D-07 / E-07 / G-07.
 ```
 
 ## team-hero-st-prot-general
@@ -3996,6 +4005,9 @@ Monk player version
 8) OwAS8YITzEaR1D5g3VKE2Evg
 ⁠ᴛᴇᴀᴍ-ʙᴜɪʟᴅ-ᴛᴇsᴛ⁠
 Equipment heroes: ⁠ᴇǫᴜɪᴘᴍᴇɴᴛ-ʜᴇʀᴏᴇs
+
+Hero check (repo note, 2026-12-06): heroes can't equip PvE-only skills (title skills such as Seed of Life, Selfless Spirit, Great Dwarf Weapon, "I Am Unstoppable!", Cry of Pain).
+- B-08 (Monk player version) is a hero but has Seed of Life and Selfless Spirit. Hero version with Guardian and Heaven's Delight instead (same attributes): OwAS8YIPzEtY9QgcXVI2kuI
 ```
 
 ### Team-heroes-x2 Ranger_Para spike_STprot- for melee
@@ -6460,6 +6472,9 @@ OQMT404K1xuEVEKUFlihVrMPAA
 
 ```
 For a SoS healer player, the role is a bit too complex, but it can be replaced with: OAOjEuiMpRCPTOSTrijTMTXTvgA / OAOjEuiMpRCPTOSTYMjTMTXTvgA Also, you can replace the current SoS with a Monk healer using GDW: OwAS0YITeRNgbE5gTf+Drivg Or a Resto Ritualist healer with GDW: OACiEykMJ8M5INtKSMNOxJexAA If the player wants to play an offensive SoS, then we replace him with one of the ES Mesmers instead. The hero resto setup can be changed to: OACjEuiKpSETYMMTCPTOSTjTciA
+
+Hero check (repo note, 2026-12-06): heroes can't equip PvE-only skills (title skills such as Seed of Life, Selfless Spirit, Great Dwarf Weapon, "I Am Unstoppable!", Cry of Pain).
+- x1 a to x1 d are bars for a human player in that role (Great Dwarf Weapon, Seed of Life, Selfless Spirit); x1 e is the hero Resto setup and has no PvE-only skills.
 ```
 
 ## warrior-builds

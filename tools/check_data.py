@@ -35,6 +35,7 @@ META_ENUMS = {
     "needs": {"mercenaries", "zei-ri", "razah", "pets", "consumables"},
 }
 META_FIELDS = {"kind", "player", "content", "needs", "tags", "title", "source", "author"}
+META_OPTIONAL = {"player_bars"}  # file-name prefixes of player bars in a hero team, e.g. ["C-", "08"]
 TAG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
@@ -119,6 +120,11 @@ def check(data_dir):
     skills_root = data_dir / "Skills" if roots == {"Skills"} else data_dir
 
     pve_only = load_pve_only()
+    try:
+        _meta = json.loads((data_dir / "meta.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        _meta = {}
+    player_bars = {k: tuple(v.get("player_bars", [])) for k, v in _meta.items() if isinstance(v, dict)}
     builds = defaultdict(list)  # build folder -> files
     first_code = {}  # file -> first code-like string
     for f in txts:
@@ -144,7 +150,8 @@ def check(data_dir):
         # Heroes can't equip PvE-only skills: an error in the curated channel, a warning in other hero teams
         # (some Discord posts are written for 8 human players and only reuse the slot numbering).
         if (codes and HERO_SLOT_RE.match(f.name) and HERO_CHANNELS.match(rel.parts[0])
-                and not EIGHT_PLAYERS_RE.search(rel.parts[1])):
+                and not EIGHT_PLAYERS_RE.search(rel.parts[1])
+                and not f.name.startswith(player_bars.get(f"{rel.parts[0]}/{rel.parts[1]}", ()))):
             try:
                 bad = [pve_only[i] for i in decode(codes[0]) if i in pve_only]
             except (ValueError, IndexError):
@@ -211,8 +218,8 @@ def check(data_dir):
             if not isinstance(m, dict):
                 err(f"meta.json: {key!r} is not an object")
                 continue
-            if set(m) != META_FIELDS:
-                missing, extra = META_FIELDS - set(m), set(m) - META_FIELDS
+            if not META_FIELDS <= set(m) <= META_FIELDS | META_OPTIONAL:
+                missing, extra = META_FIELDS - set(m), set(m) - META_FIELDS - META_OPTIONAL
                 err(f"meta.json: {key!r} fields: missing {sorted(missing)}, unknown {sorted(extra)}")
             if m.get("kind") not in META_ENUMS["kind"]:
                 err(f"meta.json: {key!r} kind {m.get('kind')!r} not in {sorted(META_ENUMS['kind'])}")
@@ -226,6 +233,9 @@ def check(data_dir):
             for field in ("title", "author"):
                 if m.get(field) is not None and not (isinstance(m[field], str) and m[field].strip()):
                     err(f"meta.json: {key!r} {field} must be a non-empty string or null")
+            pb = m.get("player_bars", [])
+            if not isinstance(pb, list) or any(not isinstance(x, str) or not x for x in pb):
+                err(f"meta.json: {key!r} player_bars must be a list of file-name prefixes")
             src = m.get("source")
             if src is not None and not (isinstance(src, str) and re.match(r"^https?://\S+$", src)):
                 err(f"meta.json: {key!r} source must be an http(s) URL or null")
