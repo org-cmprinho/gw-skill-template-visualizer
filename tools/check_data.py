@@ -164,14 +164,14 @@ def check(data_dir):
             m = {}
         for old, new in (m.get("channels") or {}).items():
             if (skills_root / old).is_dir() and old != new:
-                err(f"renames.json: channel {old!r} still exists, run tools/apply_renames.py --apply")
+                err(f"renames.json: channel {old!r} still exists (rename it, see CONTRIBUTING.md)")
             elif not (skills_root / new).is_dir():
                 err(f"renames.json: channel {old!r} -> {new!r}: target missing")
         for old, new in (m.get("builds") or {}).items():
             if old.count("/") != 1 or new.count("/") != 1:
                 err(f"renames.json: build entries must be 'channel/build': {old!r} -> {new!r}")
             elif (skills_root / old).is_dir() and old != new:
-                err(f"renames.json: build {old!r} still exists, run tools/apply_renames.py --apply")
+                err(f"renames.json: build {old!r} still exists (rename it, see CONTRIBUTING.md)")
             elif not (skills_root / new).is_dir():
                 err(f"renames.json: build {old!r} -> {new!r}: target missing (a later rename must update this entry)")
 
