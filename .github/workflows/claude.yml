@@ -1,41 +1,103 @@
-name: Claude Code
+name: Claude
 
-# Runs Claude when someone mentions @claude in an issue, a pull request comment or a review.
-# The action only responds to users with write access to the repository.
+# Runs Claude Code (anthropics/claude-code-action) when someone with write
+# access mentions @claude in an issue, a PR comment, an inline review comment
+# or a review. Claude answers in a comment, and for change requests pushes a
+# branch (`claude/...`) and links a PR to open; it never pushes to `main`, so
+# nothing reaches GitHub Pages until a human merges that PR like any other.
+#
+# Auth: the CLAUDE_CODE_OAUTH_TOKEN repository secret (from `claude
+# setup-token`), so usage counts against the owner's Claude subscription.
+# GitHub access goes through the Claude GitHub App, which the action
+# exchanges an OIDC token for (hence `id-token: write`).
+#
+# Runs on GitHub-hosted ubuntu-latest, never a self-hosted runner: the job
+# holds the OAuth token and a token that can push branches. It installs no
+# packages.
+#
+# The action itself refuses actors without write access (its
+# `allowed_non_write_users` is left empty); the `author_association` check
+# below just avoids starting a runner for them at all, and for the bot's own
+# comments.
+#
+# The `issues` branch also accepts CONTRIBUTOR: for an opened issue GitHub
+# reports an org member with private membership as CONTRIBUTOR (comments by
+# the same user arrive as MEMBER), so without it a new issue that mentions
+# @claude is always skipped. The action still enforces write access.
 on:
   issue_comment:
     types: [created]
   pull_request_review_comment:
     types: [created]
-  issues:
-    types: [opened, assigned]
   pull_request_review:
     types: [submitted]
+  issues:
+    types: [opened, assigned]
+
+permissions: {}
 
 jobs:
   claude:
+    # The association sits on a different object per event; a wrong path is
+    # null and silently never matches, so keep each paired with its event.
     if: |
-      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
-      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
-      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||
-      (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))
+      (github.event_name == 'issue_comment' &&
+        contains(github.event.comment.body, '@claude') &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)) ||
+      (github.event_name == 'pull_request_review_comment' &&
+        contains(github.event.comment.body, '@claude') &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)) ||
+      (github.event_name == 'pull_request_review' &&
+        contains(github.event.review.body, '@claude') &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.review.author_association)) ||
+      (github.event_name == 'issues' &&
+        (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')) &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR","CONTRIBUTOR"]'), github.event.issue.author_association))
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: write
       pull-requests: write
       issues: write
-      id-token: write # Exchanged for a Claude GitHub App token
-      actions: read # Lets Claude read CI results on pull requests
+      id-token: write
+      actions: read  # lets Claude read CI results on PRs
     steps:
-      - uses: actions/checkout@v4
+      # Keep checkout's persisted credentials: the action's first `git fetch`
+      # of a PR head uses them (`persist-credentials: false` fails with
+      # "could not read Username"). The next step lets the action remove them.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           fetch-depth: 1
 
+      # Lets the action drop checkout's GITHUB_TOKEN once its first fetch is
+      # done. checkout v6+ keeps the auth header in a file under RUNNER_TEMP
+      # that .git/config loads through `includeIf.gitdir:...path`, but the
+      # action only clears the header from files listed in `include.path`
+      # ("No existing authentication headers to remove"). The header then
+      # outranks the App token in the remote URL, so Claude pushed as
+      # github-actions[bot], and GitHub held the PR's CI run (check-data.yml
+      # here) as "action_required" instead of running it. Moving the file from
+      # `includeIf` to `include.path` makes the action strip the header from
+      # it. Move, not add: a file loaded through both sends the header twice,
+      # and GitHub rejects the fetch ("Duplicate header: Authorization").
+      - name: Expose checkout credentials to the action's cleanup
+        run: |
+          git config --local --get-regexp '^includeif\.gitdir:.*\.path$' | while read -r key file; do
+            if [ -f "$file" ]; then
+              git config --local --unset-all "$key"
+              git config --local --get-all include.path | grep -qxF "$file" || git config --local --add include.path "$file"
+            fi
+          done
+          echo "Authorization headers: $(git config --get-all http.https://github.com/.extraheader | wc -l)"
+          git config --local --get-all include.path || echo "::warning::no checkout credentials file found; Claude may push as github-actions[bot]"
+
       - name: Run Claude Code
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@e5812cd75691ca7bbfc57c0ecf4441db3a1ab7dd  # v1.0.281
         with:
-          # Set one of these repository secrets: ANTHROPIC_API_KEY for an API key from the Claude Console,
-          # or CLAUDE_CODE_OAUTH_TOKEN for a Claude subscription (create it with `claude setup-token`).
-          # The action uses whichever is set; an unset secret is passed as an empty string and ignored.
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Beyond the action's defaults, only the data check check-data.yml
+          # runs: tools/check_data.py needs nothing but the python3 that
+          # ubuntu-latest ships (stdlib only, see its docstring). Exact forms
+          # on purpose: `--data DIR` would point it at any folder.
+          claude_args: |
+            --allowedTools "Bash(python3 tools/check_data.py),Bash(python3 tools/check_data.py -q),Bash(python3 tools/check_data.py --strict)"
