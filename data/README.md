@@ -25,16 +25,16 @@ Every build folder needs a `## <channel>` / `### <build>` note heading in `BUILD
 
 | Profession | Player build (concept) | Code | Hero team to pair (folder) |
 |---|---|---|---|
-| **Warrior** | Melee frontline / Cyclone Axe spam (Zealous axe mod) | `OQASE5JThFJOiFiPvl0kXFqi` · axe: `OQASEZJTSFVi7VKFvl0kXFqi` | `team_physical-balanced/` (pairs with Hundred Blades) or `team-physical-ultimate-for-melee/` |
+| **Warrior** | Melee frontline / Cyclone Axe spam (Zealous axe mod) | `OQASE5JThFJOiFiPvl0kXFqi` · axe: `OQASEZJTSFVi7VKFvl0kXFqi` | `team-physical-balanced/` (pairs with Hundred Blades) or `team-physical-ultimate-for-melee/` |
 | **Ranger** | Together as One! bow – Savage Shot / Distracting Shot spikes | `OgATYtLnXCM8xQ1YsmH8tkzg2AA` | `team-tao-dominance/` (top pick) · alt: `team-rangerway-ultimate-para/` |
 | **Monk** | Smite / Ray of Judgment | `Owgj4wQc4Q4VUfuE5g+MVfXMvgA` | `team-hero-rojway-smite/` (Vengeful RoJway – 4 smiters + Reversal of Damage) |
 | **Necromancer** | Contagion spike (scythe, Foul Feast + Dark Aura) | `OAZEQYxGqHdzEJkAiTSTuFSHwUB` | `team-hero-contagion/` · alt: Barbs + Mark of Pain "Barbsway" (in `team-build-test/`) |
 | **Mesmer** | Psychic Instability (knockdown shutdown + damage) | `OQBDArwjRhQ5A3U2gmOZALfaAA` | `team-hero-psychic-instability/` · alt: Extend Conditions `OQBDAawDSTA2U1U2kGgcQ5UtlA` → `team-hero-extend-conditions/` |
 | **Elementalist** | Invoke Lightning + Teinai's Wind spike | `OgBCgMz0CIgGOYOk3gOU4gLI` | `team-hero-invoke-spike/` · alt: Searing Flames `OgBCoMzEdTvAO4YVTDyAugLI` → `team-hero-dual-elementalist/` |
-| **Assassin** | Dagger spam | `OwFj0xfzITOMMMHMxgvl6PxZ0kA` | `team_physical-balanced/` · alt: Barbsway with Way of the Assassin frontline |
+| **Assassin** | Dagger spam | `OwFj0xfzITOMMMHMxgvl6PxZ0kA` | `team-physical-balanced/` · alt: Barbsway with Way of the Assassin frontline |
 | **Ritualist** | Grasping Was Kuurong / melee Rt | `OAKjghiMpS0gOOVOYOMTVM3lIHA` | `team-hero-grasping-was-kuurong/` · alt: Caretaker's Charge `OAOj4oiMJS0gVTOOMTXTlT+gzDA` → `team-hero-caretakers-charge/` |
 | **Paragon** | Heroic Refrain spear | `OQGjUqmIKTFZxg9YAh7Yzbn1ubA` | `team-5-heroes-physical/` (Ebon Dust Aura) · alt: `OQGjUZlLKTPYxg9YAh8EXFn1ubA` → `team-hero-star-burst/` (x2 StarBurst) |
-| **Dervish** | Avatar of Balthazar melee | `OgCjkqrK7SuXPXBYXXaXZX0kqiA` | `team-hero-fevered-dreams/` · alt: `team-hero-vor_ss_glimmer/` (VoR) |
+| **Dervish** | Avatar of Balthazar melee | `OgCjkqrK7SuXPXBYXXaXZX0kqiA` | `team-hero-fevered-dreams/` · alt: `team-hero-vor-ss-glimmer/` (VoR) |
 
 ## Notes
 
