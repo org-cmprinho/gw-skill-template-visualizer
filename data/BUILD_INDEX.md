@@ -7176,7 +7176,7 @@ Domain of Anguish Hard Mode with seven Mesmer heroes (set your mercenary heroes 
 ### Team 7H GWAMM Hero Party - RoJ player
 
 ```
-Source: "Team 7H GWAMM Hero Party" by MilitaryMosquito, gw1builds.com
+Source: MilitaryMosquito, gw1builds.com
 https://www.gw1builds.com/b/TcPtcb6
 
 GWAMM Hero Party with a Ray of Judgment smiter as the player (01) and the Flex SoS ritualist replaced by a Healing Burst monk (08), so the team has a dedicated healer. Three shutdown mesmers (2x Energy Surge, Panic) plus Soul Twisting, no minions: avoids minion theft by Afflicted necros and losses to soul explosions, which suits the Winds of Change Cleansing quests in HM.
@@ -7184,4 +7184,51 @@ GWAMM Hero Party with a Ray of Judgment smiter as the player (01) and the Flex S
 - Usage: let the Afflicted ball up, open with Panic and Ray of Judgment, kill the enemy monk or necro first and ritualists or rangers last.
 - Keep enemies bunched; don't bring heroes that scatter them.
 - Slots 02-07 are unchanged from the original team; the author names the flex slot as the first to drop for a required mission hero.
+```
+
+
+### Team 7H Anti-Healer RoJ
+
+```
+Source: assembled for this repo from bars already in data/ plus PvX (no single source post); built for Afflicted / Winds of Change Hard Mode
+
+Anti-healer team for a Ray of Judgment smiter player (01). Afflicted mobs have monks, necros and ritualists that keep each other alive (e.g. Cleansing Shadow's Passage HM), so it uses shutdown on the enemy healers (Panic, Energy Surge, Diversion, Cry of Frustration), AoE on the clumped Afflicted, Spiritual Pain against ritualist spirits, and shouts as well as enchantments because Mesmer and Necro soul explosions strip enchantments.
+- Slots: 01 Mo/X RoJ smiter (player), 02 Me/Rt Panic, 03 Me/Rt Energy Surge, 04 Me/Rt Diversion interrupt, 05 Rt/P SoS, 06 Mo/P RoJ + shouts, 07 Mo/Rt Healing Burst, 08 Mo/X Aura of Faith prot.
+- Reused bars: 01 and 03 are from the RoJway team, 02 from team-hero-paragon-support, 05 is Xiclops' SoS, 06 is RoJway slot 06, 07 from team-hero-dual-melee (version for 8 players), 08 from monk-builds (Light prot).
+- Slot 04 (Diversion) is self-made and untested: no Diversion bar existed in data/, so it was encoded with the same algorithm as web/app.js and round-trip checked (Fast Casting 10, Domination 12, Inspiration 8, Restoration 2).
+- Swap 1: if enchantment removal hurts slot 08, use Xiclops' N/Rt Curse Healer (OAhjYgHaIPPV7wnoqKNncDzqHAA; spirit and Restoration healing, not enchantment based).
+- Swap 2: for more AoE, replace slot 04 with Xiclops' N/Me Panic Minion Master (OAVDIaxGS0AoBHVbhKgNflMVBA).
+- Similar smite-based approach already in the repo: team-hero-rojway-smite / "Team-hero- 7 Hero RoJway" (RoJ hero, Energy Surge, SoS, BiP). PvXwiki flags RoJway for review after the 2026-06-24 update.
+
+Afflicted notes for all Winds of Change teams (the other WoC notes below refer to this one):
+- Kill order (soul explosions): monk and necro first. The monk explosion heals Afflicted for 50-130 and removes a hex and a condition; the necro explosion strips enchantments and applies Disease and Weakness. Ritualist and ranger last: the ritualist explosion deals double damage to summons, the ranger explosion leaves a spring that heals Afflicted and damages your team. Elementalist explosions burn (Extinguish / Breath of the Great Dwarf help); mesmer explosions strip 2 enchantments, so non-Dervish players shouldn't rely on enchantments.
+- Afflicted come in big groups: pull with line of sight around a corner so the casters clump, wait a few seconds for them to ball up, then open with mass CC (Panic, Psychic Instability), RoJ, or Ebon Vanguard Assassin Support.
+- Call the enemy monk (Ctrl + click) before engaging, and step back as monks and necros die so the team isn't caught in explosions.
+- Minion masters are optional: one WoC guide runs two MMs for the corpses, but expect minion theft by Afflicted necros and minion losses to soul explosions. The no-minion mesmer teams (GWAMM Hero Party) avoid this. Discordway is weaker in long WoC fights.
+- HM versions unlock per quest after the NM version. Cleansing Shadow's Passage: before the third Afflicted group the Jade Brotherhood appears and fights the Afflicted; let them engage first.
+- Other options named in the sources: Flameway (Burning Barrage Paragon player) reportedly cleared WoC HM without consumables; Kway; PvX 3-Hero Balanced recommends a more specialised team for WoC.
+```
+
+### Team 7H Xiclops WoC HM Easy Mode
+
+```
+Source: Xiclops, gw1builds.com (2026-02-01; PvE, General, Hard Mode)
+https://www.gw1builds.com/b/lmCELJA
+
+Built for Winds of Change Hard Mode with heavy mesmer shutdown (Psychic Instability, Ineptitude) plus a Panic minion master; see "Team 7H Anti-Healer RoJ" for the Afflicted kill order and usage.
+- Slots: 01 W/D Scythe (player), 02 Me/Rt Psychic Instability (Illusion), 03 Me/Rt Ineptitude, 04 Me/Rt Psychic Instability (Domination), 05 Rt/P SoS Protection, 06 Rt/Mo Signet of Spirits healer, 07 N/Rt Curse healer, 08 N/Me Panic Minion Master.
+- The player slot works with other builds; with a RoJ monk player use slot 01 of "Team 7H Anti-Healer RoJ".
+- 08 is the only minion master; expect minion losses to soul explosions.
+```
+
+### Team 7H GWAMM Hero Party
+
+```
+Source: MilitaryMosquito, gw1builds.com
+https://www.gw1builds.com/b/TcPtcb6
+
+The original general-purpose team; the author used it for Hard Mode mission running and two GWAMMs, and it works nearly everywhere except DoA HM and UW HM. Three shutdown mesmers (2x Energy Surge, Panic) plus Soul Twisting, no minions, which suits Afflicted content (see "Team 7H Anti-Healer RoJ"). The RoJ-player variant is "Team 7H GWAMM Hero Party - RoJ player".
+- The player slot (01) is free; the author played Dervish and Necromancer.
+- 08 Rt/X Flex SoS is the first hero to drop when a mission requires a hero. 08 b Me/N Keystone is the optional fourth mesmer alternative for slot 08.
+- Avoid heroes that scatter foes (hurts Energy Surge and Panic); bunch enemies and ping tight groups.
 ```
